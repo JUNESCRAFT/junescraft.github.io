@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>준크래프트 목공지그 LAB — 공식 스토어 & 안내</title>
+<meta name="description" content="준크래프트 공식 스토어. 허반장이 직접 설계하고 3D로 뽑는 목공지그 — 스냅가이드, 스팬가이드 맥스, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
+<meta property="og:title" content="준크래프트 목공지그 LAB">
+<meta property="og:description" content="허반장이 직접 설계하고 3D로 뽑는 정밀지그 — 공식 스토어 & 주문 안내">
+<meta property="og:image" content="assets/spanguide.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
+<style>
+:root{
+  --bg:#141210; --bg2:#1c1916; --card:#221e1a; --line:#3a332b;
+  --text:#f2ede4; --muted:#a89a86; --amber:#e8930c; --amber2:#f7a823; --ok:#4caf6d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+a{color:var(--amber2);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+
+/* 헤더 */
+header{background:linear-gradient(180deg,#211b14 0%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:28px 0 20px;text-align:center}
+.logo{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.logo .lab{color:var(--amber)}
+.tagline{color:var(--muted);font-size:13.5px;margin-top:4px}
+.sns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sns a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text)}
+.sns a:hover{border-color:var(--amber)}
+
+/* 공지 배너 */
+.notice{margin:14px 0 4px;background:linear-gradient(90deg,#2b2013,#231d15);border:1px solid #4d3a1d;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e8d9b8}
+.notice b{color:var(--amber2)}
+
+/* 섹션 */
+section{padding:22px 0 6px}
+h2{font-size:19px;font-weight:800;margin-bottom:2px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+
+/* 상품 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.card .photo{background:#fff}
+.card img{width:100%}
+.card .body{padding:14px 16px 16px}
+.badge{display:inline-block;background:#3a2c14;color:var(--amber2);font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.pname{font-size:17.5px;font-weight:800}
+.pdesc{color:var(--muted);font-size:13.5px;margin-top:2px}
+.feat{margin:10px 0 0;padding:0;list-style:none}
+.feat li{position:relative;padding-left:16px;font-size:13.5px;color:#d8cfbf;margin-top:4px}
+.feat li::before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.prow{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.price{font-size:20px;font-weight:800;color:var(--amber2)}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.ship{font-size:11.5px;color:var(--muted)}
+.opt{margin-top:12px}
+.opt label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.opt select,.order input,.order textarea,.order select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:14.5px;font-family:inherit}
+.opt select:focus,.order input:focus,.order textarea:focus,.order select:focus{outline:none;border-color:var(--amber)}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;border:none;border-radius:11px;padding:12px 10px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.btn-cart{background:var(--amber);color:#1b1508}
+.btn-cart:active{transform:scale(.98)}
+.btn-store{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:12px 13px;font-weight:600}
+.btn-store:hover{border-color:var(--amber)}
+
+/* 도움말 ? */
+.q{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--line);color:var(--muted);font-size:11px;cursor:pointer;vertical-align:1px;user-select:none}
+.q:hover{color:var(--text)}
+.help{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.help.on{display:block}
+
+/* 하단 장바구니 바 */
+#cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(20,18,16,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+#cartbar .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+#cartbar .sum{flex:1;font-size:13px;color:var(--muted)}
+#cartbar .sum b{color:var(--text);font-size:15px}
+#cartbar button{background:var(--amber);color:#1b1508;border:none;border-radius:11px;padding:12px 22px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit}
+body{padding-bottom:76px}
+
+/* 모달 */
+#modal{position:fixed;inset:0;z-index:50;display:none}
+#modal.on{display:block}
+#modal .dim{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+#modal .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg2);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px calc(28px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+#modal h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:11px 6px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#2b2013;border-color:var(--amber);color:var(--amber2)}
+.citem{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px}
+.citem img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#fff}
+.citem .n{flex:1;font-size:13.5px;font-weight:600}
+.citem .n small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:15px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.del{background:none;border:none;color:#b25a4a;font-size:12px;cursor:pointer;padding:4px}
+.tot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:13.5px}
+.tot .row{display:flex;justify-content:space-between;margin-top:4px;color:var(--muted)}
+.tot .row.grand{color:var(--amber2);font-weight:800;font-size:16px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.order{margin-top:14px}
+.order .f{margin-bottom:10px}
+.order .f>label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.btn-main{width:100%;background:var(--amber);color:#1b1508;border:none;border-radius:12px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px}
+.btn-ghost{width:100%;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px}
+.err{color:#e07b6a;font-size:12.5px;margin-top:6px;display:none}
+.paylinks .citem{cursor:pointer}
+.paylinks .citem:hover{border-color:var(--amber)}
+.paylinks .go{color:var(--amber2);font-weight:700;font-size:13px;white-space:nowrap}
+.done{text-align:center;padding:8px 0}
+.done .big{font-size:40px}
+.done h4{font-size:17px;margin-top:6px}
+.acct{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;text-align:left}
+.acct .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}
+.acct .row span:first-child{color:var(--muted)}
+.acct .row b{color:var(--amber2)}
+.ordertxt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;color:#d8cfbf;text-align:left;white-space:pre-wrap;font-family:inherit;max-height:180px;overflow:auto}
+
+/* 푸터 */
+footer{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 30px;font-size:12px;color:var(--muted)}
+footer .biz{margin-top:8px;line-height:1.9}
+footer b{color:#cfc4b2}
+@media(min-width:560px){ .wrap{max-width:560px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">준크래프트 <span class="lab">목공지그 LAB</span></div>
+    <div class="tagline">허반장이 직접 설계하고 3D로 뽑는 정밀지그</div>
+    <div class="sns">
+      <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener">📸 인스타그램 @junescraft</a>
+      <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener">▶ 유튜브 @junescraft</a>
+      <a href="https://smartstore.naver.com/junescraft" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    🪚 <b>준크래프트 지그는 전부 주문 제작</b>입니다. 배송까지 <b>2~3주</b> 정도 걱정 없이 기다려 주세요.
+    계좌이체 주문은 수수료 0원, 카드결제는 네이버 스마트스토어로 연결됩니다.
+  </div>
+
+  <section id="products">
+    <h2>🧰 준크래프트 지그 7종</h2>
+    <div class="sub">장바구니에 담아 한 번에 주문하세요. 사진을 누르면 크게 볼 수 있어요.</div>
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <h2>🚚 배송 · A/S 안내</h2>
+    <div class="sub">알아두면 좋은 것들</div>
+    <div class="card" style="padding:16px;font-size:13.5px">
+      <div style="margin-bottom:8px">📦 <b>배송</b> — CJ대한통운, 배송비 5,000원 (제주도 8,000원). 주문 제작으로 출고까지 2~3주입니다.</div>
+      <div style="margin-bottom:8px">🔄 <b>반품 · 교환</b> — 반품비 5,000원 · 교환비 10,000원. 반품지는 경기도 안양시 동안구 경수대로544번길 32 입니다.</div>
+      <div>🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>준크래프트</b> · 주문 제작 목공지그</div>
+    <div class="biz">
+      사업자등록번호 <b>782-65-00737</b><br>
+      주소 : 경기도 안양시 동안구 경수대로544번길 32<br>
+      대표 연락처 : <a href="tel:010-3368-5507">010-3368-5507</a><br>
+      제조자 : 준크래프트 · 제조국 : 국산 · A/S 6개월 무상
+    </div>
+  </footer>
+</main>
+
+<!-- 하단 고정 장바구니 바 -->
+<div id="cartbar">
+  <div class="in">
+    <div class="sum" id="cartsum">장바구니가 비어 있어요</div>
+    <button onclick="openModal()">🧺 주문하기</button>
+  </div>
+</div>
+
+<!-- 주문서 모달 -->
+<div id="modal">
+  <div class="dim" onclick="closeModal()"></div>
+  <div class="sheet">
+    <h3 id="mtitle">🧺 장바구니 · 주문서 <span class="q" onclick="toggleHelp('h_order')">?</span></h3>
+    <div class="help" id="h_order">
+      담은 상품 수량을 바꾸거나 지울 수 있어요. 아래에서
+      <b>계좌이체(수수료 0원)</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
+    </div>
+    <div id="cartlist"></div>
+    <div class="tot" id="tottop"></div>
+
+    <div id="step1">
+      <div class="tabs">
+        <button id="tab-bank" class="on" onclick="setTab('bank')">💸 계좌이체 주문<br><small style="font-weight:400">수수료 0원</small></button>
+        <button id="tab-card" onclick="setTab('card')">💳 카드결제<br><small style="font-weight:400">스마트스토어</small></button>
+      </div>
+
+      <div id="pane-bank">
+        <div class="order">
+          <div class="f"><label>성함</label><input id="f_name" placeholder="홍길동"></div>
+          <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" placeholder="010-1234-5678"></div>
+          <div class="f"><label>배송지 주소 (도로명 주소)</label><input id="f_addr" placeholder="경기도 안양시 동안구 ○○로 00, 000동 000호"></div>
+          <div class="f"><label>제주도 배송 여부 <span class="q" onclick="toggleHelp('h_jeju')">?</span></label>
+            <select id="f_jeju">
+              <option value="no">아니요 (배송비 5,000원)</option>
+              <option value="yes">예, 제주도입니다 (배송비 8,000원)</option>
+            </select>
+            <div class="help" id="h_jeju">주소에 '제주'가 적히면 자동으로 8,000원이 적용됩니다. 도서산간 지역은 주문 후 별도 안내드려요.</div>
+          </div>
+          <div class="f"><label>현금영수증 <span class="q" onclick="toggleHelp('h_cash')">?</span></label>
+            <select id="f_receipt" onchange="receiptChanged()">
+              <option value="none">미신청</option>
+              <option value="income">소득공제용 (휴대폰번호)</option>
+              <option value="expense">지출증빙용 (사업자번호)</option>
+            </select>
+            <input id="f_receipt_val" placeholder="휴대폰번호 또는 사업자번호" style="display:none;margin-top:6px">
+            <div class="help" id="h_cash">입금 후 발급 도와드립니다. 소득공제용은 휴대폰번호, 지출증빙용은 사업자번호를 적어 주세요.</div>
+          </div>
+          <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
+          <div class="err" id="f_err"></div>
+          <button class="btn-main" onclick="confirmOrder()">✅ 주문 확정하고 입금 계좌 보기</button>
+          <div class="sub" style="margin-top:8px;text-align:center">확정해도 바로 빠져나가는 게 아니에요 — 계좌·총액을 확인한 뒤 입금하시면 됩니다.</div>
+        </div>
+      </div>
+
+      <div id="pane-card" style="display:none">
+        <div class="sub">담은 상품의 스마트스토어 페이지로 바로 이동해 카드결제하세요. <b>스마트스토어에서는 각 상품별로</b> 담아야 합니다.</div>
+        <div class="paylinks" id="cardlinks"></div>
+      </div>
+    </div>
+
+    <div id="step2" style="display:none">
+      <div class="done">
+        <div class="big">🪚</div>
+        <h4>주문이 접수되었습니다</h4>
+        <div class="sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.</div>
+        <div class="acct">
+          <div class="row"><span>입금 계좌</span><b>카카오뱅크 3333-37-0702785 (허준)</b></div>
+          <div class="row"><span>주문자</span><span id="d_name"></span></div>
+          <div class="row"><span>상품 합계</span><span id="d_goods"></span></div>
+          <div class="row"><span>배송비</span><span id="d_ship"></span></div>
+          <div class="row"><span>총 결제금액</span><b id="d_total"></b></div>
+        </div>
+        <div class="ordertxt" id="ordertxt"></div>
+        <button class="btn-main" onclick="copyOrder()">📋 주문내역 복사</button>
+        <button class="btn-ghost" onclick="smsOrder()">💬 문자로 주문서 보내기 (010-3368-5507)</button>
+        <button class="btn-ghost" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 상품 데이터 ============ */
+const STORE = 'https://smartstore.naver.com/junescraft/products/';
+const PRODUCTS = [
+  { id:'snapguide', name:'스냅가이드', pid:'13913851510', img:'assets/snapguide.jpg',
+    desc:'트리머(라우터)를 원터치로 고정하는 라운드 가이드',
+    feat:['톱날 직진·원 각도를 정확히 잡아 주는 원터치 고정','보쉬·마끼다·밀워키·디월트 트리머 호환 (디월트만 +5,000원)'],
+    options:[
+      {label:'보쉬 GKF 18V-8', price:105000},
+      {label:'마끼다 DRT50 18V / RT001 40V', price:105000},
+      {label:'밀워키 M18 FTR-0X0', price:105000},
+      {label:'디월트 DCW600N (+5,000원)', price:110000}
+    ]},
+  { id:'spanguide', name:'스팬가이드 맥스', pid:'13947288196', img:'assets/spanguide.jpg',
+    desc:'미니 테이블쏘 확장대 슬라이딩 지그',
+    feat:['확장대를 1,000mm → 1,220mm까지 늘려 줌','T볼트 고정·각재 보강·단차 없는 슬라이딩','슈나이더 테이블쏘 전 기종 (J-M01 기준)'],
+    options:null, price:165000 },
+  { id:'levelholder', name:'레벨기용 거치대', pid:'13947631823', img:'assets/levelholder.jpg',
+    desc:'봉·각재·창틀에 물리는 3D 거치대',
+    feat:['봉·각재·창틀·삼각대·테이블쏘에 거치','두 손잡이로 고정, 자석 금속판 일체','PETG 3D 출력 · A/S 6개월'],
+    options:null, price:50000 },
+  { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.jpg',
+    desc:'테이블쏘 다리에 물려 쓰는 3D 고정대',
+    feat:['슈나이더 테이블쏘 전용 (기준 모델 KACON HRF-MD23)','풋스위치 본체는 별매입니다'],
+    options:null, price:45000 },
+  { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.jpg',
+    desc:'한 개로 도어리·문선·콘센트 타공',
+    feat:['문선 가이드 · 도어리 타공 · 콘센트 타공을 하나로'],
+    options:null, price:32000 },
+  { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.jpg',
+    desc:'줄자 대신 레이저 측정기로 0.1mm 재단',
+    feat:['줄자로 잴 때 5단계 → 부착 키트 1동작','자기 보정 세팅법 영상 제공','거리측정기 본체는 별매입니다'],
+    options:null, price:30000 },
+  { id:'flatguide', name:'플랫가이드', pid:'13947707106', img:'assets/flatguide.jpg',
+    desc:'테이블쏘 마이터 슬롯을 평평하게',
+    feat:['조기대 베어링이 홈에 걸리지 않게 슬롯을 메우는 지그'],
+    options:null, price:10000 }
+];
+
+/* ============ 장바구니 ============ */
+/* cart = { "productId::optionIndex": qty } */
+let cart = {};
+
+/* [2단계 연동 지점] 구글 시트 실시간 적재:
+   Apps Script 웹앱 URL을 여기에 넣으면 주문 확정 시 JSON으로 자동 전송됩니다.
+   payload = {name, phone, address, jeju, receipt, receiptValue, memo,
+              items:[{id,name,option,qty,unitPrice}], goodsTotal, shipping, total, orderedAt} */
+const ORDER_ENDPOINT = null; // 예: 'https://script.google.com/macros/s/…/exec'
+
+const won = n => n.toLocaleString('ko-KR') + '원';
+const SHIP = 5000, SHIP_JEJU = 8000;
+
+function itemInfo(key){
+  const [pid, oi] = key.split('::');
+  const p = PRODUCTS.find(p => p.id === pid);
+  const opt = p.options ? p.options[Number(oi)] : null;
+  return { p, opt, name: p.name + (opt ? ' · ' + opt.label.split(' (+')[0] : ''), unit: opt ? opt.price : p.price };
+}
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function goodsTotal(){ let t=0; for(const k in cart) t += itemInfo(k).unit * cart[k]; return t; }
+function isJeju(){ return document.getElementById('f_jeju').value==='yes' || (document.getElementById('f_addr').value||'').includes('제주'); }
+function shipFee(){ return isJeju() ? SHIP_JEJU : SHIP; }
+
+function addToCart(id, oi){
+  const key = id + '::' + oi;
+  cart[key] = (cart[key]||0) + 1;
+  renderCart();
+  const b = document.getElementById('bar-' + id);
+  if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>b.textContent='🧺 장바구니 담기', 900); }
+}
+function chQty(key, d){
+  cart[key] = (cart[key]||0) + d;
+  if(cart[key] <= 0) delete cart[key];
+  renderCart();
+}
+function delItem(key){ delete cart[key]; renderCart(); }
+
+function renderCart(){
+  const n = cartCount(), t = goodsTotal();
+  document.getElementById('cartsum').innerHTML = n
+    ? `🧺 <b>${n}개</b> 담김 · 상품 ${won(t)} + 배송비 ${won(shipFee())}`
+    : '장바구니가 비어 있어요';
+  const list = document.getElementById('cartlist');
+  if(!n){
+    list.innerHTML = '<div class="sub" style="padding:10px 0 0">아직 담은 상품이 없어요. 상품 카드에서 담아 주세요.</div>';
+  } else {
+    list.innerHTML = Object.keys(cart).map(k=>{
+      const i = itemInfo(k);
+      return `<div class="citem">
+        <img src="${i.p.img}" alt="${i.p.name}">
+        <div class="n">${i.p.name}${i.opt?`<small>${i.opt.label}</small>`:''}<small>${won(i.unit)}</small></div>
+        <div class="qty">
+          <button onclick="chQty('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chQty('${k}',1)">+</button>
+        </div>
+        <button class="del" onclick="delItem('${k}')">삭제</button>
+      </div>`;
+    }).join('');
+  }
+  const gt = goodsTotal(), sf = n ? shipFee() : 0;
+  document.getElementById('tottop').innerHTML = `
+    <div class="row"><span>상품 합계</span><span>${won(gt)}</span></div>
+    <div class="row"><span>배송비 ${isJeju()?'(제주도)':''}</span><span>${n?won(sf):'—'}</span></div>
+    <div class="row grand"><span>총 결제금액</span><span>${won(gt+sf)}</span></div>`;
+  document.getElementById('cardlinks').innerHTML = (n
+    ? Object.keys(cart).map(k=>{ const i=itemInfo(k);
+        return cardRow(i.p, i.opt); })
+    : PRODUCTS.map(p=>cardRow(p,null))
+  ).join('') + `<div class="sub" style="margin-top:6px">🛒 스마트스토어 전체 보기: <a href="${STORE.replace('/products/','')}" target="_blank" rel="noopener">smartstore.naver.com/junescraft</a></div>`;
+  document.getElementById('d_ship').textContent = n ? won(sf) + (isJeju()?' (제주)':'') : '—';
+}
+function cardRow(p, opt){
+  return `<div class="citem" onclick="window.open('${STORE}${p.pid}','_blank')">
+    <img src="${p.img}" alt="${p.name}">
+    <div class="n">${p.name}${opt?`<small>${opt.label}</small>`:''}<small>${won(opt?opt.price:p.price)}</small></div>
+    <span class="go">💳 결제 →</span>
+  </div>`;
+}
+
+/* ============ 상품 목록 렌더 ============ */
+document.getElementById('list').innerHTML = PRODUCTS.map(p=>`
+  <div class="card">
+    <div class="photo"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="body">
+      <span class="badge">준크래프트</span>
+      <div class="pname">${p.name}</div>
+      <div class="pdesc">${p.desc}</div>
+      <ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="prow">
+        <span class="price">${won(p.options ? p.options[0].price : p.price)}${p.options?' <small>부터</small>':''}</span>
+        <span class="ship">· 배송비 5,000원 (제주 8,000원)</span>
+      </div>
+      ${p.options ? `<div class="opt">
+        <label>기종 선택 <span class="q" onclick="toggleHelp('h_${p.id}')">?</span></label>
+        <select id="sel-${p.id}">${p.options.map((o,i)=>`<option value="${i}">${o.label} — ${won(o.price)}</option>`).join('')}</select>
+        <div class="help" id="h_${p.id}">쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 5,000원이 더해집니다.</div>
+      </div>` : ''}
+      <div class="btns">
+        <button class="btn btn-cart" id="bar-${p.id}" onclick="addToCart('${p.id}', ${p.options ? `Number(document.getElementById('sel-${p.id}').value)` : '0'})">🧺 장바구니 담기</button>
+        <a class="btn btn-store" href="${STORE}${p.pid}" target="_blank" rel="noopener">💳 카드결제<br><small style="font-weight:400">(스마트스토어)</small></a>
+      </div>
+    </div>
+  </div>`).join('');
+
+/* ============ 모달 · 탭 · 주문 ============ */
+function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
+function openModal(){ renderCart(); document.getElementById('modal').classList.add('on'); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); document.getElementById('step1').style.display=''; document.getElementById('step2').style.display='none'; }
+function setTab(t){
+  document.getElementById('tab-bank').classList.toggle('on', t==='bank');
+  document.getElementById('tab-card').classList.toggle('on', t==='card');
+  document.getElementById('pane-bank').style.display = t==='bank' ? '' : 'none';
+  document.getElementById('pane-card').style.display = t==='card' ? '' : 'none';
+}
+function receiptChanged(){
+  const v = document.getElementById('f_receipt').value;
+  const inp = document.getElementById('f_receipt_val');
+  inp.style.display = v==='none' ? 'none' : '';
+  inp.placeholder = v==='expense' ? '사업자번호 (예: 782-65-00737)' : '휴대폰번호 (예: 010-1234-5678)';
+}
+function orderPayload(){
+  const items = Object.keys(cart).map(k=>{ const i=itemInfo(k); return {id:i.p.id, name:i.p.name, option:i.opt?i.opt.label:null, qty:cart[k], unitPrice:i.unit, amount:i.unit*cart[k]}; });
+  const r = document.getElementById('f_receipt').value;
+  return {
+    name: document.getElementById('f_name').value.trim(),
+    phone: document.getElementById('f_phone').value.trim(),
+    address: document.getElementById('f_addr').value.trim(),
+    jeju: isJeju(),
+    receipt: r, receiptValue: r==='none' ? '' : document.getElementById('f_receipt_val').value.trim(),
+    memo: document.getElementById('f_memo').value.trim(),
+    items, goodsTotal: goodsTotal(), shipping: shipFee(), total: goodsTotal()+shipFee(),
+    orderedAt: new Date().toISOString()
+  };
+}
+function orderText(o){
+  return `【준크래프트 주문서】
+성함: ${o.name}
+연락처: ${o.phone}
+주소: ${o.address}
+현금영수증: ${o.receipt==='none'?'미신청':(o.receipt==='income'?'소득공제용 ':'지출증빙용 ')+o.receiptValue}
+${o.memo?'요청사항: '+o.memo+'\n':''}
+구매목록:
+${o.items.map(i=>`· ${i.name}${i.option?'('+i.option+')':''} x${i.qty} — ${i.amount.toLocaleString()}원`).join('\n')}
+
+상품 합계: ${o.goodsTotal.toLocaleString()}원
+배송비: ${o.shipping.toLocaleString()}원${o.jeju?' (제주)':''}
+총 결제금액: ${o.total.toLocaleString()}원
+
+입금 계좌: 카카오뱅크 3333-37-0702785 (허준)`;
+}
+let lastOrder = null;
+async function confirmOrder(){
+  const o = orderPayload(), err = document.getElementById('f_err');
+  if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
+  if(!o.name){ err.textContent='성함을 적어 주세요.'; err.style.display='block'; return; }
+  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
+  if(!o.address){ err.textContent='배송지 주소를 적어 주세요.'; err.style.display='block'; return; }
+  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
+  err.style.display='none';
+  lastOrder = o;
+  /* [2단계 연동 지점] 구글 시트 자동 적재 — ORDER_ENDPOINT 설정 시 자동 전송 */
+  if(ORDER_ENDPOINT){
+    try{
+      await fetch(ORDER_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({type:'order', ...o}) });
+    }catch(e){ /* 전송 실패 시에도 주문 확인 화면은 그대로 보여 줍니다 */ }
+  }
+  window.__lastOrder = o; // 연동/기록용
+  document.getElementById('d_name').textContent = o.name;
+  document.getElementById('d_goods').textContent = won(o.goodsTotal);
+  document.getElementById('d_ship').textContent = won(o.shipping) + (o.jeju?' (제주)':'');
+  document.getElementById('d_total').textContent = won(o.total);
+  document.getElementById('ordertxt').textContent = orderText(o);
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='';
+}
+function copyOrder(){
+  if(!lastOrder) return;
+  const txt = orderText(lastOrder);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>{ flashCopied(); }).catch(()=>fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); flashCopied(); }catch(e){}
+  document.body.removeChild(ta);
+}
+function flashCopied(){
+  const b=document.querySelector('.btn-main');
+  if(b && b.textContent.includes('복사')){ b.textContent='복사했어요 ✓'; setTimeout(()=>b.textContent='📋 주문내역 복사',1200); }
+}
+function smsOrder(){
+  if(!lastOrder) return;
+  const body = orderText(lastOrder).replace(/\n/g,'\r\n');
+  location.href = 'sms:01033685507' + (navigator.userAgent.includes('iPhone')||navigator.userAgent.includes('Mac') ? '&' : '?') + 'body=' + encodeURIComponent(body);
+}
+
+/* 주소에 '제주' 적히면 배송비 자동 반영 + 장바구니 바 갱신 */
+document.getElementById('f_addr').addEventListener('input', ()=>{ renderCart(); });
+document.getElementById('f_jeju').addEventListener('change', ()=>{ renderCart(); });
+renderCart();
+</script>
+</body>
+</html>
