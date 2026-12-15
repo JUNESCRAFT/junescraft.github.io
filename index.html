@@ -72,6 +72,34 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .btn-store:hover{border-color:var(--amber);color:var(--amber-dark)}
 .btn-store small{font-weight:500;color:var(--muted);font-size:11.5px}
 
+/* 필수 동반 경고 */
+.warn{background:#fef2f2;border:1.5px solid #fca5a5;border-left:5px solid #dc2626;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:#7f1d1d;margin-top:13px;font-weight:700}
+.warn b{color:#b91c1c}
+.warn .warnsub{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:#991b1b;opacity:.9}
+.pairbtn{display:block;width:100%;margin-top:9px;background:#fff7ed;border:1.5px dashed #ea8b32;color:#9a3412;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center}
+.pairbtn:hover{background:#ffedd5}
+.pairbtn:active{transform:scale(.99)}
+.softnote{margin-top:11px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:10px 13px;font-size:13px;line-height:1.65;color:var(--text2)}
+
+/* 상세 정보 접기/펼치기 */
+.more{margin-top:13px;border-top:1px dashed var(--line);padding-top:2px}
+.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--amber-dark);padding:11px 0 3px;user-select:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"▾";margin-left:auto;font-size:12px;color:var(--muted);font-weight:700}
+.more[open]>summary::after{content:"▴"}
+.more ul{list-style:none;margin:9px 0 0;padding:0}
+.more li{position:relative;padding-left:17px;font-size:14px;color:var(--text2);margin-top:7px;line-height:1.7}
+.more li::before{content:"✓";position:absolute;left:0;top:0;color:#15803d;font-weight:800;font-size:12.5px}
+.spec{display:grid;gap:7px;margin-top:13px;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 13px}
+.spec .r{display:flex;gap:10px;font-size:13.5px;line-height:1.65}
+.spec .r>span:first-child{flex:0 0 58px;color:var(--muted);font-weight:800}
+.spec .r>span:last-child{flex:1;color:var(--text2)}
+
+/* 인스타 영상 */
+.igbtn{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px;background:#fff;border:1.5px solid #e7c9d5;color:#b62a6b;border-radius:13px;padding:13px 10px;font-size:14.5px;font-weight:800;text-align:center;line-height:1.4}
+.igbtn:hover{border-color:#b62a6b;background:#fdf3f7}
+.igbtn small{font-weight:600;font-size:12px;color:#9d5f78;letter-spacing:0}
+
 /* 도움말 ? */
 .q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--bg3);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;vertical-align:1px;user-select:none;border:1px solid var(--line)}
 .q:hover{color:var(--amber-dark);border-color:var(--amber-line)}
@@ -83,8 +111,13 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 #cartbar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
 #cartbar .sum{flex:1;font-size:13.5px;color:var(--muted);line-height:1.5}
 #cartbar .sum b{color:var(--text);font-size:15.5px}
+#cartbar .sum .need{display:block;color:#b91c1c;font-weight:800;font-size:12px;margin-top:2px}
 #cartbar button{background:var(--amber);color:#fff;border:none;border-radius:13px;padding:14px 24px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(180,83,9,.22);white-space:nowrap}
 #cartbar button:active{background:var(--amber-dark);transform:scale(.99)}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:70;background:rgba(24,24,27,.94);color:#fff;font-size:14px;font-weight:700;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 36px);text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 모달 */
 #modal{position:fixed;inset:0;z-index:50;display:none}
@@ -160,14 +193,33 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 #lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(24,24,27,.18)}
 #lightbox .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px;color:var(--text2);cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(24,24,27,.1)}
 
+/* 사장님 전용 방문자 배너 (?stats=...) */
+#statsbar{display:none}
+#statsbar.on{display:block;position:sticky;top:0;z-index:46;background:#18181b;color:#fcd34d;box-shadow:0 2px 12px rgba(24,24,27,.18)}
+#statsbar .in{max-width:600px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.45}
+#statsbar .tag{background:#fcd34d;color:#18181b;font-weight:800;font-size:10.5px;border-radius:5px;padding:2px 6px;letter-spacing:0}
+#statsbar b{color:#fff;font-weight:800;font-size:14px}
+#statsbar .mut{color:#a1a1aa;font-size:12px}
+#statsbar button{margin-left:auto;background:#27272a;border:1px solid #3f3f46;color:#e4e4e7;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+
 /* 푸터 */
 footer{border-top:1px solid var(--line);margin-top:28px;padding:24px 0 34px;font-size:12.5px;color:var(--muted);line-height:1.8}
 footer .biz{margin-top:9px}
 footer b{color:var(--text2)}
-@media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} }
+@media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} #statsbar .in{max-width:600px} }
 </style>
 </head>
 <body>
+
+<!-- 사장님 전용 방문자 배너: ?stats=june8404 로 들어왔을 때만 보입니다 (일반 방문자에게는 표시되지 않음) -->
+<div id="statsbar">
+  <div class="in">
+    <span class="tag">사장님</span>
+    <span>📊 쇼핑몰 방문자 · 오늘 <b id="stat_today">—</b>명 · 누적 <b id="stat_total">—</b>명</span>
+    <span class="mut" id="stat_yday"></span>
+    <button onclick="loadStats()" title="새로고침">↻ 새로고침</button>
+  </div>
+</div>
 
 <header>
   <div class="wrap">
@@ -233,6 +285,7 @@ footer b{color:var(--text2)}
       담은 상품 수량을 바꾸거나 지울 수 있어요. 아래에서
       <b>계좌이체</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
     </div>
+    <div id="cartwarn"></div>
     <div id="cartlist"></div>
     <div class="tot" id="tottop"></div>
 
@@ -316,6 +369,8 @@ footer b{color:var(--text2)}
   <img id="lightbox_img" src="" alt="">
 </div>
 
+<div id="toast"></div>
+
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"
         onload="window.__postcodeReady=true" onerror="window.__postcodeFailed=true"></script>
 <script>
@@ -324,7 +379,24 @@ const STORE = 'https://smartstore.naver.com/junescraft/products/';
 const PRODUCTS = [
   { id:'snapguide', name:'스냅가이드', pid:'13913851510', img:'assets/snapguide.jpg',
     desc:'트리머(라우터)를 원터치로 고정하는 라운드 가이드',
-    feat:['톱날 직진·원 각도를 정확히 잡아 주는 원터치 고정','보쉬·마끼다·밀워키·디월트 트리머 호환 (디월트만 +5,000원)'],
+    feat:[
+      '부싱을 갈아 끼우지 않고 원터치로 고정 — 라운드·실린더 타공을 한 지그로',
+      '넓은 베이스판 + 손잡이로 뜨지 않고 안정적으로 작업',
+      '자체 제작 부싱 포함 · PETG 출력이라 여름 차 안 열에도 변형 걱정 적음'
+    ],
+    more:[
+      '트리머 한 대로 라운드(곡선)와 부싱 작업을 모두 — 현장에 트리머 두 대 들고 다닐 필요 없음',
+      '부싱 탈부착이 쉬워 실린더 타공도 바로 됩니다',
+      '부싱이 단종돼도 자체 제작 부싱으로 계속 사용 가능',
+      '보쉬 라운드 전용 줄자와 함께 쓰면 1~2mm 단위로 잡기 편합니다'
+    ],
+    spec:[
+      ['호환','보쉬 GKF 18V-8 · 마끼다 DRT50 18V / RT001 40V · 밀워키 M18 FTR-0X0 · 디월트 DCW600N (+5,000원)'],
+      ['구성','스냅가이드 본체 + 자체 제작 부싱'],
+      ['무게','마끼다 169g · 보쉬 160g · 밀워키 176g · 디월트 203g'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/Df7C9kIIaL8/', label:'스냅가이드 라운드·부싱 사용' },
     options:[
       {label:'보쉬 GKF 18V-8', price:105000},
       {label:'마끼다 DRT50 18V / RT001 40V', price:105000},
@@ -333,27 +405,134 @@ const PRODUCTS = [
     ]},
   { id:'spanguide', name:'스팬가이드 맥스', pid:'13947288196', img:'assets/spanguide.jpg',
     desc:'미니 테이블쏘 확장대 슬라이딩 지그',
-    feat:['확장대를 1,000mm → 1,220mm까지 늘려 줌','T볼트 고정·각재 보강·단차 없는 슬라이딩','슈나이더 테이블쏘 전 기종 (J-M01 기준)'],
+    feat:[
+      '확장대를 1,000mm → 1,220mm까지 — 원장 재단이 가능해집니다',
+      'T볼트 고정 + 각재 보강으로 흔들림·단차 없이 슬라이딩',
+      '슈나이더 테이블쏘 전 기종 (J-M01 기준)'
+    ],
+    more:[
+      '무거운 일반형 대신 가벼운 미니폴더로 1,220mm까지 재단',
+      '확장대에 얹고 T볼트로 조이면 끝 — 탈부착이 빠릅니다',
+      '1세트 출력에 16시간 이상 들어가는 대형 지그, 케이블타이 서비스 동봉',
+      '세트 무게 약 852g (본체 568g + 보조 284g)'
+    ],
+    spec:[
+      ['호환','슈나이더 테이블쏘 전 기종 (J-M01 기준)'],
+      ['재단 폭','최대 1,220mm'],
+      ['구성','본체 + 보조 확장대 + 케이블타이'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/DZNOECzP6Gm/', label:'미니폴더 + 1,220mm 재단 시연' },
     options:null, price:165000 },
   { id:'levelholder', name:'레벨기용 거치대', pid:'13947631823', img:'assets/levelholder.jpg',
     desc:'봉·각재·창틀에 물리는 3D 거치대',
-    feat:['봉·각재·창틀·삼각대·테이블쏘에 거치','두 손잡이로 고정, 자석 금속판 일체','PETG 3D 출력 · A/S 6개월'],
+    feat:[
+      '봉·각재·창틀·삼각대·테이블쏘 어디에나 물려 거치',
+      '두 손잡이로 조여 흔들림 없이 고정',
+      '자석 금속판 일체 — 레벨기를 바로 붙여 사용'
+    ],
+    more:[
+      '레이저 레벨기 높이를 벽·창틀에 맞춰 잡을 때 손으로 들고 있을 필요 없음',
+      '다루끼(각재)에 걸어 두면 바닥에 내려놓지 않아도 됩니다',
+      'PETG 출력이라 현장 온도에 강합니다',
+      'PETG 3D 출력 · A/S 6개월'
+    ],
+    spec:[
+      ['거치','봉 · 각재 · 창틀 · 삼각대 · 테이블쏘'],
+      ['구성','거치대 본체 (자석 금속판 일체)'],
+      ['특징','두 손잡이 고정 방식'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/DacrY5Jvuu3/', label:'레벨기 거치대 사용 예시' },
     options:null, price:50000 },
   { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.jpg',
     desc:'테이블쏘 다리에 물려 쓰는 3D 고정대',
-    feat:['슈나이더 테이블쏘 전용 (기준 모델 KACON HRF-MD23)','풋스위치 본체는 별매입니다'],
+    warn:'⚠️ <b>거리측정기 부착 키트와 함께 사용해야 하는 제품입니다.</b><span class="warnsub">(단독 사용 불가 — 거리측정기 키트가 없으시면 꼭 같이 담아 주세요!)</span>',
+    pair:true,
+    feat:[
+      '슈나이더 테이블쏘 다리에 물려 원하는 위치에 고정',
+      '발로 잘못 눌러 오작동하는 일을 줄여 줍니다',
+      '거리측정기 부착 키트와 함께 쓰는 제품 (풋스위치 본체는 별매)'
+    ],
+    more:[
+      '기준 풋스위치 모델은 KACON HRF-MD23입니다',
+      '줄자·길이 조정 중 발이 스위치를 눌러 재단이 틀어지는 사고를 막아 줍니다',
+      '스위치를 다리 옆쪽으로 옮겨 두면 오작동이 줄어듭니다',
+      '바닥에 굴러다니지 않아 이동·보관이 편합니다',
+      'PETG 3D 출력 · A/S 6개월'
+    ],
+    spec:[
+      ['호환','슈나이더 테이블쏘 (기준 풋스위치 KACON HRF-MD23)'],
+      ['필수 동반','거리측정기 부착 키트 — 단독 사용 불가'],
+      ['구성','고정대 본체 (풋스위치 본체는 별매)'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/DYj77GbPGIz/', label:'풋스위치 고정대 사용' },
     options:null, price:45000 },
   { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.jpg',
     desc:'한 개로 도어리·문선·콘센트 타공',
-    feat:['문선 가이드 · 도어리 타공 · 콘센트 타공을 하나로'],
+    feat:[
+      '문선 가이드 · 도어리 타공 · 콘센트 타공을 하나로',
+      '38·40mm 도어다리, 10·12mm 문선 폭을 원터치로 변경',
+      '도어 한 짝에 필요한 조기대를 하나로 정리'
+    ],
+    more:[
+      '도어문틀·도어케이싱 작업을 지그 하나로 — 준비물이 줄어듭니다',
+      '쇠 스티커 4개/세트 포함 — 타공 위치를 잡아 줍니다',
+      '출고 전 꼭 봐야 할 사용법·주의사항 영상을 제공합니다',
+      'PETG 3D 출력 · A/S 6개월'
+    ],
+    spec:[
+      ['도어다리','38mm · 40mm'],
+      ['문선(케이싱)','10mm · 12mm'],
+      ['구성','도어핏가이드 본체 + 쇠 스티커 4개'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/DfM3m8SI3hI/', label:'도어핏가이드 사용설명서' },
     options:null, price:32000 },
   { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.jpg',
     desc:'줄자 대신 레이저 측정기로 0.1mm 재단',
-    feat:['줄자로 잴 때 5단계 → 부착 키트 1동작','자기 보정 세팅법 영상 제공','거리측정기 본체는 별매입니다'],
+    softnote:'ℹ️ <b>풋스위치 고정대</b>와 함께 쓰는 제품입니다. 거리측정기 본체는 별매입니다.',
+    feat:[
+      '줄자로 잴 때 5단계 → 부착 키트는 1동작',
+      '레이저 거리측정기를 조기대에 고정해 숫자만 보고 재단',
+      '세팅 3종(간편·정밀 보정·강제 세팅) 영상 제공'
+    ],
+    more:[
+      '스판가이드·조기대에 달아 재단 폭을 바로 확인 — 줄자를 다시 펼 필요 없음',
+      '간편 세팅 P01=300 / 정밀 보정 P20 초기화 → P02=1 → P03 자기 보정',
+      '거리값이 튈 때는 강제 세팅(P27)에 200·300·400·500·700·1,000mm 6지점 고정',
+      '거리측정기 본체는 별매입니다'
+    ],
+    spec:[
+      ['구성','거리측정기 부착 키트 (브래킷) — 거리측정기 본체는 별매'],
+      ['함께 사용','풋스위치 고정대'],
+      ['세팅','간편 · 정밀 보정 · 강제 세팅 3종 영상 제공'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:[
+      { url:'https://www.instagram.com/reel/DdMWLuxIMIH/', label:'거리측정기 설치영상' },
+      { url:'https://www.instagram.com/reel/Dc0wCeGoHgS/', label:'스판가이드와 함께 쓰는 모습' }
+    ],
     options:null, price:30000 },
   { id:'flatguide', name:'플랫가이드', pid:'13947707106', img:'assets/flatguide.jpg',
     desc:'테이블쏘 마이터 슬롯을 평평하게',
-    feat:['조기대 베어링이 홈에 걸리지 않게 슬롯을 메우는 지그'],
+    feat:[
+      '테이블쏘 마이터 슬롯을 평평하게 메워 조기대가 덜컹거리지 않게',
+      '조기대 베어링이 슬롯 홈에 걸려 재단이 틀어지는 문제 해결',
+      '슬라이딩이 부드러워져 원장·긴 부재 재단이 편해집니다'
+    ],
+    more:[
+      '조기대를 밀 때 베어링이 홈에 빠지며 걸리는 느낌이 사라집니다',
+      '10,000원 — 다른 지그와 같이 한 번에 담기 좋은 필수품',
+      'PETG 3D 출력 · A/S 6개월'
+    ],
+    spec:[
+      ['사용','테이블쏘 마이터 슬롯'],
+      ['구성','플랫가이드 본체'],
+      ['소재','PETG 3D 출력 · A/S 6개월']
+    ],
+    ig:{ url:'https://www.instagram.com/reel/DgeL8kfIlJb/', label:'테이블쏘 덜컹거림 해결' },
     options:null, price:10000 }
 ];
 
@@ -385,12 +564,35 @@ function fullAddress(){ return (addrBase() + ' ' + addrDetail()).trim(); }
 function isJeju(){ return /제주|서귀포/.test(addrBase()); }
 function shipFee(){ return isJeju() ? SHIP_JEJU : SHIP; }
 
+/* 풋스위치 고정대는 거리측정기 부착 키트와 함께 써야 합니다 */
+function hasFootswitch(){ return !!cart['footswitch::0']; }
+function hasDistKit(){ return Object.keys(cart).some(k => k.split('::')[0] === 'distkit'); }
+function needsPair(){ return hasFootswitch() && !hasDistKit(); }
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.innerHTML = msg;
+  t.classList.add('on');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(()=>t.classList.remove('on'), 2400);
+}
+
 function addToCart(id, oi){
   const key = id + '::' + oi;
   cart[key] = (cart[key]||0) + 1;
   renderCart();
   const b = document.getElementById('bar-' + id);
   if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>b.textContent='🧺 장바구니 담기', 900); }
+  if(id === 'footswitch' && needsPair()){
+    toast('⚠️ 풋스위치 고정대는 <b>거리측정기 부착 키트</b>와 함께 써야 해요');
+  }
+}
+/* 원클릭으로 거리측정기 부착 키트 같이 담기 */
+function addPairKit(){
+  if(!hasDistKit()){ cart['distkit::0'] = 1; }
+  renderCart();
+  toast('➕ 거리측정기 부착 키트를 같이 담았어요 ✓');
 }
 function chQty(key, d){
   cart[key] = (cart[key]||0) + d;
@@ -402,8 +604,17 @@ function delItem(key){ delete cart[key]; renderCart(); }
 function renderCart(){
   const n = cartCount(), t = goodsTotal();
   document.getElementById('cartsum').innerHTML = n
-    ? `🧺 <b>${n}개</b> 담김 · 상품 ${won(t)} + 배송비 ${won(shipFee())}`
+    ? `🧺 <b>${n}개</b> 담김 · 상품 ${won(t)} + 배송비 ${won(shipFee())}` +
+      (needsPair() ? `<span class="need">⚠️ 거리측정기 부착 키트도 함께 담아 주세요</span>` : '')
     : '장바구니가 비어 있어요';
+  const warnBox = document.getElementById('cartwarn');
+  if(warnBox){
+    warnBox.innerHTML = needsPair() ? `<div class="warn" style="margin:14px 0 12px">
+      ⚠️ <b>풋스위치 고정대</b>는 <b>거리측정기 부착 키트</b>와 함께 사용해야 하는 제품입니다.
+      <span class="warnsub">(단독 사용 불가 — 거리측정기 키트가 없으시면 꼭 같이 담아 주세요!)</span>
+      <button class="pairbtn" onclick="addPairKit()">➕ 거리측정기 키트 같이 담기 (30,000원)</button>
+    </div>` : '';
+  }
   const list = document.getElementById('cartlist');
   if(!n){
     list.innerHTML = '<div class="sub" style="padding:10px 0 0">아직 담은 상품이 없어요. 상품 카드에서 담아 주세요.</div>';
@@ -441,14 +652,24 @@ function cardRow(p, opt){
 }
 
 /* ============ 상품 목록 렌더 ============ */
-document.getElementById('list').innerHTML = PRODUCTS.map(p=>`
-  <div class="card">
+document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
+  const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
+  return `
+  <div class="card" id="card-${p.id}">
     <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><img src="${p.img}" alt="${p.name}"></div>
     <div class="body">
       <span class="badge">준크래프트</span>
       <div class="pname">${p.name}</div>
       <div class="pdesc">${p.desc}</div>
+      ${p.warn ? `<div class="warn">${p.warn}</div>` : ''}
       <ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <details class="more">
+        <summary>상세 정보 · 호환 · 구성 보기</summary>
+        <ul>${p.more.map(f=>`<li>${f}</li>`).join('')}</ul>
+        ${p.spec ? `<div class="spec">${p.spec.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>` : ''}
+      </details>
+      ${p.pair ? `<button class="pairbtn" onclick="addPairKit()">➕ 거리측정기 키트 같이 담기 (30,000원)</button>` : ''}
+      ${p.softnote ? `<div class="softnote">${p.softnote}</div>` : ''}
       <div class="prow">
         <span class="price">${won(p.options ? p.options[0].price : p.price)}${p.options?' <small>부터</small>':''}</span>
         <span class="ship">· 배송비 5,000원 (제주 8,000원)</span>
@@ -462,8 +683,9 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>`
         <button class="btn btn-cart" id="bar-${p.id}" onclick="addToCart('${p.id}', ${p.options ? `Number(document.getElementById('sel-${p.id}').value)` : '0'})">🧺 장바구니 담기</button>
         <a class="btn btn-store" href="${STORE}${p.pid}" target="_blank" rel="noopener">💳 카드결제<br><small>(스마트스토어)</small></a>
       </div>
+      ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
     </div>
-  </div>`).join('');
+  </div>`;}).join('');
 
 /* ============ 모달 · 탭 · 주문 ============ */
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
@@ -656,7 +878,88 @@ function closeLightbox(){
   else document.body.style.overflow='hidden';
 }
 
+/* ============ 방문자 수 집계 (사장님만 확인) ============
+   - 일반 방문자 화면에는 숫자가 전혀 보이지 않습니다.
+   - 페이지에 들어오면 조용히 +1 을 찍습니다(한 세션에 한 번만).
+   - 사장님은 ?stats=june8404 로 들어왔을 때만 위쪽 배너로 확인합니다.
+   - 집계는 무료 카운터(abacus.jasoncameron.dev)를 씁니다. 서버·로그인 없이 동작합니다.
+   - 사장님 본인 방문은 집계에서 빼기 위해, 사장님 모드일 때는 카운트하지 않습니다.
+   - 배너를 끄려면 ?stats=off 로 한 번 들어오면 됩니다. */
+const VISIT_API   = 'https://abacus.jasoncameron.dev';
+const VISIT_NS    = 'junescraft-lab-v1-9482a7';
+const OWNER_PARAM = 'stats';
+const OWNER_KEY   = 'june8404';
+const OWNER_LS    = 'jc_owner_v1';
+
+function kstDate(offsetDays){
+  const d = new Date(Date.now() + 9*3600*1000 + (offsetDays||0)*86400000);
+  return d.toISOString().slice(0,10);
+}
+function paramVal(name){
+  try{ return new URLSearchParams(location.search).get(name); }catch(e){ return null; }
+}
+function initOwner(){
+  const v = paramVal(OWNER_PARAM);
+  if(v === OWNER_KEY){ try{ localStorage.setItem(OWNER_LS,'1'); }catch(e){} return true; }
+  if(v === 'off' || v === '0'){ try{ localStorage.removeItem(OWNER_LS); }catch(e){} return false; }
+  try{ return localStorage.getItem(OWNER_LS) === '1'; }catch(e){ return false; }
+}
+async function visitUp(key){
+  try{
+    const r = await fetch(VISIT_API + '/hit/' + VISIT_NS + '/' + key, { keepalive:true, cache:'no-store' });
+    if(!r.ok) return null;
+    const j = await r.json();
+    return typeof j.value === 'number' ? j.value : null;
+  }catch(e){ return null; }
+}
+async function visitGet(key){
+  try{
+    const r = await fetch(VISIT_API + '/get/' + VISIT_NS + '/' + key, { cache:'no-store' });
+    if(!r.ok) return null;
+    const j = await r.json();
+    return typeof j.value === 'number' ? j.value : 0;
+  }catch(e){ return null; }
+}
+/* 조용히 방문 +1 (세션당 1회) */
+function countVisit(){
+  let done = false;
+  try{ done = sessionStorage.getItem('jc_visit') === '1'; }catch(e){}
+  if(done) return;
+  try{ sessionStorage.setItem('jc_visit','1'); }catch(e){}
+  visitUp('visits-total');
+  visitUp('visits-' + kstDate(0));
+}
+async function loadStats(){
+  const elT = document.getElementById('stat_today');
+  const elA = document.getElementById('stat_total');
+  const elY = document.getElementById('stat_yday');
+  if(!elT) return;
+  elT.textContent = '…'; elA.textContent = '…';
+  const [today, total, yday] = await Promise.all([
+    visitGet('visits-' + kstDate(0)),
+    visitGet('visits-total'),
+    visitGet('visits-' + kstDate(-1))
+  ]);
+  elT.textContent = today === null ? '—' : today.toLocaleString('ko-KR');
+  elA.textContent = total === null ? '—' : total.toLocaleString('ko-KR');
+  elY.textContent = (yday === null || yday === 0) ? '' : '· 어제 ' + yday.toLocaleString('ko-KR') + '명';
+  elT.parentElement.title = '한 세션에 한 번만 집계됩니다. 새로고침은 숫자 다시 읽기입니다.';
+}
+
+/* ============ 시작 ============ */
 renderCart();
+
+(function initVisits(){
+  let owner = false;
+  try{ owner = initOwner(); }catch(e){ owner = false; }
+  if(owner){
+    const bar = document.getElementById('statsbar');
+    if(bar) bar.classList.add('on');
+    loadStats();
+  } else {
+    countVisit();
+  }
+})();
 </script>
 </body>
 </html>
