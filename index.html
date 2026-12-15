@@ -72,13 +72,13 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .btn-store:hover{border-color:var(--amber);color:var(--amber-dark)}
 .btn-store small{font-weight:500;color:var(--muted);font-size:11.5px}
 
-/* 필수 동반 경고 */
+/* 별도 구매 안내 */
 .warn{background:#fef2f2;border:1.5px solid #fca5a5;border-left:5px solid #dc2626;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:#7f1d1d;margin-top:13px;font-weight:700}
 .warn b{color:#b91c1c}
 .warn .warnsub{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:#991b1b;opacity:.9}
-.pairbtn{display:block;width:100%;margin-top:9px;background:#fff7ed;border:1.5px dashed #ea8b32;color:#9a3412;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center}
-.pairbtn:hover{background:#ffedd5}
-.pairbtn:active{transform:scale(.99)}
+.buybtn{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;background:var(--amber);color:#fff;border:1.5px solid var(--amber);border-radius:13px;padding:13px 11px;font-size:14.5px;font-weight:800;text-align:center;line-height:1.4;box-shadow:0 2px 6px rgba(180,83,9,.18)}
+.buybtn:hover{background:var(--amber-dark);border-color:var(--amber-dark)}
+.buybtn small{font-weight:600;font-size:12px;color:#fde8cd;letter-spacing:0}
 .softnote{margin-top:11px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:10px 13px;font-size:13px;line-height:1.65;color:var(--text2)}
 
 /* 상세 정보 접기/펼치기 */
@@ -111,7 +111,6 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 #cartbar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
 #cartbar .sum{flex:1;font-size:13.5px;color:var(--muted);line-height:1.5}
 #cartbar .sum b{color:var(--text);font-size:15.5px}
-#cartbar .sum .need{display:block;color:#b91c1c;font-weight:800;font-size:12px;margin-top:2px}
 #cartbar button{background:var(--amber);color:#fff;border:none;border-radius:13px;padding:14px 24px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(180,83,9,.22);white-space:nowrap}
 #cartbar button:active{background:var(--amber-dark);transform:scale(.99)}
 
@@ -285,7 +284,6 @@ footer b{color:var(--text2)}
       담은 상품 수량을 바꾸거나 지울 수 있어요. 아래에서
       <b>계좌이체</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
     </div>
-    <div id="cartwarn"></div>
     <div id="cartlist"></div>
     <div class="tot" id="tottop"></div>
 
@@ -447,15 +445,17 @@ const PRODUCTS = [
     options:null, price:50000 },
   { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.jpg',
     desc:'테이블쏘 다리에 물려 쓰는 3D 고정대',
-    warn:'⚠️ <b>거리측정기 부착 키트와 함께 사용해야 하는 제품입니다.</b><span class="warnsub">(단독 사용 불가 — 거리측정기 키트가 없으시면 꼭 같이 담아 주세요!)</span>',
-    pair:true,
+    warn:'⚠️ <b>풋스위치 버튼(본체)은 별도 구매가 필요합니다.</b><span class="warnsub">(이 상품은 고정대만 판매합니다 — 아래 구매처에서 풋스위치 버튼을 먼저 준비해 주세요. 버튼 크기가 71mm × 134mm보다 작으면 장착됩니다.)</span>',
+    buy:{ url:'https://m.smartstore.naver.com/a9892456/products/5552504390',
+          label:'🔗 풋스위치 본체 구매처 바로가기', note:'네이버 스마트스토어' },
     feat:[
       '슈나이더 테이블쏘 다리에 물려 원하는 위치에 고정',
       '발로 잘못 눌러 오작동하는 일을 줄여 줍니다',
-      '거리측정기 부착 키트와 함께 쓰는 제품 (풋스위치 본체는 별매)'
+      '고정대만 판매 — 풋스위치 버튼(본체)은 따로 구매하셔야 합니다'
     ],
     more:[
       '기준 풋스위치 모델은 KACON HRF-MD23입니다',
+      '풋스위치 버튼 크기가 71mm × 134mm보다 작으면 장착됩니다',
       '줄자·길이 조정 중 발이 스위치를 눌러 재단이 틀어지는 사고를 막아 줍니다',
       '스위치를 다리 옆쪽으로 옮겨 두면 오작동이 줄어듭니다',
       '바닥에 굴러다니지 않아 이동·보관이 편합니다',
@@ -463,8 +463,8 @@ const PRODUCTS = [
     ],
     spec:[
       ['호환','슈나이더 테이블쏘 (기준 풋스위치 KACON HRF-MD23)'],
-      ['필수 동반','거리측정기 부착 키트 — 단독 사용 불가'],
-      ['구성','고정대 본체 (풋스위치 본체는 별매)'],
+      ['별도 구매','풋스위치 버튼(본체) — 위 구매처 링크 참고'],
+      ['구성','고정대 본체 (풋스위치 버튼은 별도 구매)'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
     ig:{ url:'https://www.instagram.com/reel/DYj77GbPGIz/', label:'풋스위치 고정대 사용' },
@@ -492,7 +492,9 @@ const PRODUCTS = [
     options:null, price:32000 },
   { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.jpg',
     desc:'줄자 대신 레이저 측정기로 0.1mm 재단',
-    softnote:'ℹ️ <b>풋스위치 고정대</b>와 함께 쓰는 제품입니다. 거리측정기 본체는 별매입니다.',
+    warn:'⚠️ <b>거리측정기 본체는 별도 구매가 필요합니다 (알리익스프레스).</b><span class="warnsub">(이 상품은 부착 키트만 판매합니다 — 아래 구매처에서 마그네틱 2m 거리측정기를 준비해 주세요.)</span>',
+    buy:{ url:'https://ko.aliexpress.com/item/1005005308138581.html',
+          label:'🔗 거리측정기 본체 구매처 바로가기', note:'알리익스프레스' },
     feat:[
       '줄자로 잴 때 5단계 → 부착 키트는 1동작',
       '레이저 거리측정기를 조기대에 고정해 숫자만 보고 재단',
@@ -502,11 +504,11 @@ const PRODUCTS = [
       '스판가이드·조기대에 달아 재단 폭을 바로 확인 — 줄자를 다시 펼 필요 없음',
       '간편 세팅 P01=300 / 정밀 보정 P20 초기화 → P02=1 → P03 자기 보정',
       '거리값이 튈 때는 강제 세팅(P27)에 200·300·400·500·700·1,000mm 6지점 고정',
-      '거리측정기 본체는 별매입니다'
+      '거리측정기 본체는 별도 구매입니다 — 마그네틱 2m 모델로 골라 주세요'
     ],
     spec:[
-      ['구성','거리측정기 부착 키트 (브래킷) — 거리측정기 본체는 별매'],
-      ['함께 사용','풋스위치 고정대'],
+      ['구성','거리측정기 부착 키트 (브래킷) — 거리측정기 본체는 별도 구매'],
+      ['별도 구매','거리측정기 본체 (마그네틱 2m · 알리익스프레스)'],
       ['세팅','간편 · 정밀 보정 · 강제 세팅 3종 영상 제공'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
@@ -564,11 +566,6 @@ function fullAddress(){ return (addrBase() + ' ' + addrDetail()).trim(); }
 function isJeju(){ return /제주|서귀포/.test(addrBase()); }
 function shipFee(){ return isJeju() ? SHIP_JEJU : SHIP; }
 
-/* 풋스위치 고정대는 거리측정기 부착 키트와 함께 써야 합니다 */
-function hasFootswitch(){ return !!cart['footswitch::0']; }
-function hasDistKit(){ return Object.keys(cart).some(k => k.split('::')[0] === 'distkit'); }
-function needsPair(){ return hasFootswitch() && !hasDistKit(); }
-
 function toast(msg){
   const t = document.getElementById('toast');
   if(!t) return;
@@ -584,15 +581,6 @@ function addToCart(id, oi){
   renderCart();
   const b = document.getElementById('bar-' + id);
   if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>b.textContent='🧺 장바구니 담기', 900); }
-  if(id === 'footswitch' && needsPair()){
-    toast('⚠️ 풋스위치 고정대는 <b>거리측정기 부착 키트</b>와 함께 써야 해요');
-  }
-}
-/* 원클릭으로 거리측정기 부착 키트 같이 담기 */
-function addPairKit(){
-  if(!hasDistKit()){ cart['distkit::0'] = 1; }
-  renderCart();
-  toast('➕ 거리측정기 부착 키트를 같이 담았어요 ✓');
 }
 function chQty(key, d){
   cart[key] = (cart[key]||0) + d;
@@ -604,17 +592,8 @@ function delItem(key){ delete cart[key]; renderCart(); }
 function renderCart(){
   const n = cartCount(), t = goodsTotal();
   document.getElementById('cartsum').innerHTML = n
-    ? `🧺 <b>${n}개</b> 담김 · 상품 ${won(t)} + 배송비 ${won(shipFee())}` +
-      (needsPair() ? `<span class="need">⚠️ 거리측정기 부착 키트도 함께 담아 주세요</span>` : '')
+    ? `🧺 <b>${n}개</b> 담김 · 상품 ${won(t)} + 배송비 ${won(shipFee())}`
     : '장바구니가 비어 있어요';
-  const warnBox = document.getElementById('cartwarn');
-  if(warnBox){
-    warnBox.innerHTML = needsPair() ? `<div class="warn" style="margin:14px 0 12px">
-      ⚠️ <b>풋스위치 고정대</b>는 <b>거리측정기 부착 키트</b>와 함께 사용해야 하는 제품입니다.
-      <span class="warnsub">(단독 사용 불가 — 거리측정기 키트가 없으시면 꼭 같이 담아 주세요!)</span>
-      <button class="pairbtn" onclick="addPairKit()">➕ 거리측정기 키트 같이 담기 (30,000원)</button>
-    </div>` : '';
-  }
   const list = document.getElementById('cartlist');
   if(!n){
     list.innerHTML = '<div class="sub" style="padding:10px 0 0">아직 담은 상품이 없어요. 상품 카드에서 담아 주세요.</div>';
@@ -664,14 +643,13 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
       <div class="pname">${p.name}</div>
       <div class="pdesc">${p.desc}</div>
       ${p.warn ? `<div class="warn">${p.warn}</div>` : ''}
+      ${p.buy ? `<a class="buybtn" href="${p.buy.url}" target="_blank" rel="noopener">${p.buy.label}<small>${p.buy.note}</small></a>` : ''}
       <ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
       <details class="more">
         <summary>상세 정보 · 호환 · 구성 보기</summary>
         <ul>${p.more.map(f=>`<li>${f}</li>`).join('')}</ul>
         ${p.spec ? `<div class="spec">${p.spec.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>` : ''}
       </details>
-      ${p.pair ? `<button class="pairbtn" onclick="addPairKit()">➕ 거리측정기 키트 같이 담기 (30,000원)</button>` : ''}
-      ${p.softnote ? `<div class="softnote">${p.softnote}</div>` : ''}
       <div class="prow">
         <span class="price">${won(p.options ? p.options[0].price : p.price)}${p.options?' <small>부터</small>':''}</span>
         <span class="ship">· 배송비 5,000원 (제주 8,000원)</span>
