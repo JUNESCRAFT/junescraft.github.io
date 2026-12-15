@@ -27,7 +27,7 @@ Daum/Kakao 우편번호 서비스(`postcode.v2.js`)를 `embed` 방식으로 주�
 
 ## 상품 상세 · 인스타 사용영상
 
-- 상품 카드마다 핵심 특징 3줄을 바로 보여 주고, **`상세 정보 · 호환 · 구성 보기`**를 누르면 체크 포인트와 스펙 표(호환 기종·구성·무게·소재)가 펼쳐집니다(`PRODUCTS`의 `feat` / `more` / `spec`).
+- 상품 카드마다 핵심 특징 3~4줄을 바로 보여 주고, **`상세 정보 · 호환 · 구성 보기`**를 누르면 체크 포인트와 스펙 표(호환 기종·구성·무게·소재)가 펼쳐집니다(`PRODUCTS`의 `feat` / `more` / `spec`).
 - 별도 구매가 필요한 상품은 카드에 안내 박스(`warn`)와 구매처 버튼(`buy`)이 함께 붙습니다.
 - 각 상품 카드의 **`🎬 인스타 사용영상 보기`**는 `@junescraft` 실제 릴스로 연결됩니다(Instagram Graph API로 확인한 게시물).
   - 스냅가이드 `Df7C9kIIaL8` · 스팬가이드 맥스 `DZNOECzP6Gm` · 레벨기용 거치대 `DacrY5Jvuu3` · 풋스위치 고정대 `DYj77GbPGIz` · 도어핏가이드 `DfM3m8SI3hI` · 거리측정기 부착 키트 `DdMWLuxIMIH`(+`Dc0wCeGoHgS`) · 플랫가이드 `DgeL8kfIlJb`
