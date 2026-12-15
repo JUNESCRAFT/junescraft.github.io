@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f7f4">
 <title>준크래프트 목공지그 LAB — 공식 스토어 & 안내</title>
 <meta name="description" content="준크래프트 공식 스토어. 허반장이 직접 설계하고 3D로 뽑는 목공지그 — 스냅가이드, 스팬가이드 맥스, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
 <meta property="og:title" content="준크래프트 목공지그 LAB">
@@ -12,117 +13,158 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
 <style>
 :root{
-  --bg:#141210; --bg2:#1c1916; --card:#221e1a; --line:#3a332b;
-  --text:#f2ede4; --muted:#a89a86; --amber:#e8930c; --amber2:#f7a823; --ok:#4caf6d;
+  --bg:#f8f7f4; --card:#ffffff; --bg2:#fbf9f5; --bg3:#f4f1ec;
+  --line:#e6e1d8; --line2:#efece6;
+  --text:#18181b; --text2:#3f3f46; --muted:#57534e;
+  --amber:#b45309; --amber-dark:#92400e; --amber-soft:#fdf3e7; --amber-line:#f0d9bd;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
-a{color:var(--amber2);text-decoration:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;padding-bottom:92px}
+a{color:var(--amber);text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
 
 /* 헤더 */
-header{background:linear-gradient(180deg,#211b14 0%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:28px 0 20px;text-align:center}
-.logo{font-size:26px;font-weight:800;letter-spacing:-.5px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0 22px;text-align:center}
+.logo{font-size:27px;font-weight:800;letter-spacing:-.7px;color:var(--text)}
 .logo .lab{color:var(--amber)}
-.tagline{color:var(--muted);font-size:13.5px;margin-top:4px}
-.sns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.sns a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text)}
-.sns a:hover{border-color:var(--amber)}
+.tagline{color:var(--muted);font-size:14px;margin-top:5px}
+.sns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.sns a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;color:var(--text2);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+.sns a:hover{border-color:var(--amber);color:var(--amber-dark)}
 
 /* 공지 배너 */
-.notice{margin:14px 0 4px;background:linear-gradient(90deg,#2b2013,#231d15);border:1px solid #4d3a1d;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e8d9b8}
-.notice b{color:var(--amber2)}
+.notice{margin:18px 0 2px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.7;color:#5b3a12}
+.notice b{color:var(--amber-dark);font-weight:800}
+.notice .shipnote{display:block;margin-top:8px;padding-top:9px;border-top:1px dashed #eccfa8;font-size:13.5px;color:#6b4a22}
 
 /* 섹션 */
-section{padding:22px 0 6px}
-h2{font-size:19px;font-weight:800;margin-bottom:2px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+section{padding:26px 0 4px}
+h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.sub{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
 
 /* 상품 카드 */
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
-.card .photo{background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+.card .photo{background:#fff;border-bottom:1px solid var(--line2);cursor:zoom-in}
 .card img{width:100%}
-.card .body{padding:14px 16px 16px}
-.badge{display:inline-block;background:#3a2c14;color:var(--amber2);font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:6px}
-.pname{font-size:17.5px;font-weight:800}
-.pdesc{color:var(--muted);font-size:13.5px;margin-top:2px}
-.feat{margin:10px 0 0;padding:0;list-style:none}
-.feat li{position:relative;padding-left:16px;font-size:13.5px;color:#d8cfbf;margin-top:4px}
-.feat li::before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
-.prow{display:flex;align-items:baseline;gap:8px;margin-top:12px}
-.price{font-size:20px;font-weight:800;color:var(--amber2)}
-.price small{font-size:12px;color:var(--muted);font-weight:400}
-.ship{font-size:11.5px;color:var(--muted)}
-.opt{margin-top:12px}
-.opt label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
-.opt select,.order input,.order textarea,.order select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:14.5px;font-family:inherit}
-.opt select:focus,.order input:focus,.order textarea:focus,.order select:focus{outline:none;border-color:var(--amber)}
-.btns{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;border:none;border-radius:11px;padding:12px 10px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
-.btn-cart{background:var(--amber);color:#1b1508}
-.btn-cart:active{transform:scale(.98)}
-.btn-store{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:12px 13px;font-weight:600}
-.btn-store:hover{border-color:var(--amber)}
+.card .body{padding:18px 18px 20px}
+.badge{display:inline-block;background:var(--amber-soft);color:var(--amber-dark);border:1px solid var(--amber-line);font-size:11.5px;font-weight:800;border-radius:7px;padding:3px 9px;margin-bottom:9px}
+.pname{font-size:19.5px;font-weight:800;letter-spacing:-.03em}
+.pdesc{color:var(--text2);font-size:15px;margin-top:4px}
+.feat{margin:12px 0 0;padding:0;list-style:none}
+.feat li{position:relative;padding-left:18px;font-size:14.5px;color:var(--text2);margin-top:6px;line-height:1.65}
+.feat li::before{content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.prow{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.price{font-size:23px;font-weight:800;color:var(--amber);letter-spacing:-.03em}
+.price small{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+.ship{font-size:12.5px;color:var(--muted)}
+.opt{margin-top:16px}
+.opt label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.opt select,.order input,.order textarea,.order select{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:11px;color:var(--text);padding:13px 14px;font-size:16px;font-family:inherit;line-height:1.5;appearance:none;-webkit-appearance:none}
+.opt select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%2357534e' stroke-width='2' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.opt select:focus,.order input:focus,.order textarea:focus,.order select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(180,83,9,.12)}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:none;border-radius:13px;padding:15px 10px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;line-height:1.35}
+.btn-cart{background:var(--amber);color:#fff;box-shadow:0 2px 6px rgba(180,83,9,.22)}
+.btn-cart:active{background:var(--amber-dark);transform:scale(.99)}
+.btn-store{flex:0 0 auto;background:#fff;border:1.5px solid var(--line);color:var(--text2);padding:15px 13px;font-weight:700;font-size:13px}
+.btn-store:hover{border-color:var(--amber);color:var(--amber-dark)}
+.btn-store small{font-weight:500;color:var(--muted);font-size:11.5px}
 
 /* 도움말 ? */
-.q{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--line);color:var(--muted);font-size:11px;cursor:pointer;vertical-align:1px;user-select:none}
-.q:hover{color:var(--text)}
-.help{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--bg3);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;vertical-align:1px;user-select:none;border:1px solid var(--line)}
+.q:hover{color:var(--amber-dark);border-color:var(--amber-line)}
+.help{display:none;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--text2);margin-top:9px}
 .help.on{display:block}
 
 /* 하단 장바구니 바 */
-#cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(20,18,16,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-#cartbar .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
-#cartbar .sum{flex:1;font-size:13px;color:var(--muted)}
-#cartbar .sum b{color:var(--text);font-size:15px}
-#cartbar button{background:var(--amber);color:#1b1508;border:none;border-radius:11px;padding:12px 22px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit}
-body{padding-bottom:76px}
+#cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(24,24,27,.07);backdrop-filter:blur(8px)}
+#cartbar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+#cartbar .sum{flex:1;font-size:13.5px;color:var(--muted);line-height:1.5}
+#cartbar .sum b{color:var(--text);font-size:15.5px}
+#cartbar button{background:var(--amber);color:#fff;border:none;border-radius:13px;padding:14px 24px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(180,83,9,.22);white-space:nowrap}
+#cartbar button:active{background:var(--amber-dark);transform:scale(.99)}
 
 /* 모달 */
 #modal{position:fixed;inset:0;z-index:50;display:none}
 #modal.on{display:block}
-#modal .dim{position:absolute;inset:0;background:rgba(0,0,0,.65)}
-#modal .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg2);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px calc(28px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
-#modal h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.tabs button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:11px 6px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.tabs button.on{background:#2b2013;border-color:var(--amber);color:var(--amber2)}
-.citem{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px}
-.citem img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#fff}
-.citem .n{flex:1;font-size:13.5px;font-weight:600}
-.citem .n small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+#modal .dim{position:absolute;inset:0;background:rgba(24,24,27,.45)}
+#modal .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(24,24,27,.16);padding:20px 18px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#modal h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.03em}
+.modal-close{margin-left:auto;background:var(--bg3);border:none;border-radius:50%;width:34px;height:34px;font-size:15px;line-height:1;color:var(--text2);cursor:pointer;font-family:inherit}
+.modal-close:hover{background:#eae5dc}
+.tabs{display:flex;gap:9px;margin:16px 0}
+.tabs button{flex:1;background:#fff;border:1.5px solid var(--line);color:var(--text2);border-radius:12px;padding:12px 6px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.4}
+.tabs button.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark)}
+.tabs button small{font-weight:600;font-size:11.5px;color:var(--muted)}
+.tabs button.on small{color:#8a5a22}
+.citem{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:9px}
+.citem img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#fff;border:1px solid var(--line2)}
+.citem .n{flex:1;font-size:14.5px;font-weight:700;line-height:1.5;min-width:0}
+.citem .n small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
 .qty{display:flex;align-items:center;gap:2px}
-.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:15px;cursor:pointer}
-.qty span{min-width:22px;text-align:center;font-weight:700}
-.del{background:none;border:none;color:#b25a4a;font-size:12px;cursor:pointer;padding:4px}
-.tot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:13.5px}
-.tot .row{display:flex;justify-content:space-between;margin-top:4px;color:var(--muted)}
-.tot .row.grand{color:var(--amber2);font-weight:800;font-size:16px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
-.order{margin-top:14px}
-.order .f{margin-bottom:10px}
-.order .f>label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
-.btn-main{width:100%;background:var(--amber);color:#1b1508;border:none;border-radius:12px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px}
-.btn-ghost{width:100%;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px}
-.err{color:#e07b6a;font-size:12.5px;margin-top:6px;display:none}
+.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;line-height:1;cursor:pointer;font-family:inherit}
+.qty button:active{background:var(--bg3)}
+.qty span{min-width:24px;text-align:center;font-weight:800;font-size:15px}
+.del{background:none;border:none;color:#b91c1c;font-size:12.5px;cursor:pointer;padding:6px 2px;font-family:inherit;font-weight:600}
+.tot{border-top:1px dashed var(--line);margin-top:14px;padding-top:13px;font-size:14.5px}
+.tot .row{display:flex;justify-content:space-between;margin-top:5px;color:var(--text2)}
+.tot .row.grand{color:var(--amber);font-weight:800;font-size:18.5px;border-top:1px solid var(--line2);padding-top:10px;margin-top:10px;letter-spacing:-.03em}
+.order{margin-top:16px}
+.order .f{margin-bottom:14px}
+.order .f>label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.btn-main{width:100%;background:var(--amber);color:#fff;border:none;border-radius:13px;padding:16px;font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:8px;box-shadow:0 2px 8px rgba(180,83,9,.22)}
+.btn-main:active{background:var(--amber-dark)}
+.btn-ghost{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--text2);border-radius:13px;padding:14px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:9px}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber-dark)}
+.err{color:#b91c1c;font-size:13px;margin:4px 0 10px;display:none;font-weight:600}
 .paylinks .citem{cursor:pointer}
 .paylinks .citem:hover{border-color:var(--amber)}
-.paylinks .go{color:var(--amber2);font-weight:700;font-size:13px;white-space:nowrap}
-.done{text-align:center;padding:8px 0}
-.done .big{font-size:40px}
-.done h4{font-size:17px;margin-top:6px}
-.acct{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;text-align:left}
-.acct .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}
+.paylinks .go{color:var(--amber);font-weight:800;font-size:13.5px;white-space:nowrap}
+.done{text-align:center;padding:6px 0}
+.done .big{font-size:42px;line-height:1.2}
+.done h4{font-size:18px;margin-top:8px;letter-spacing:-.03em}
+.acct{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px;margin:16px 0;text-align:left}
+.acct .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;line-height:1.6}
 .acct .row span:first-child{color:var(--muted)}
-.acct .row b{color:var(--amber2)}
-.ordertxt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;color:#d8cfbf;text-align:left;white-space:pre-wrap;font-family:inherit;max-height:180px;overflow:auto}
+.acct .row b{color:var(--amber-dark)}
+.ordertxt{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:13px;font-size:13px;line-height:1.7;color:var(--text2);text-align:left;white-space:pre-wrap;font-family:inherit;max-height:190px;overflow:auto}
+
+/* 주소 입력 */
+.addrrow{display:flex;gap:8px;align-items:stretch}
+.addrrow input{flex:1;min-width:0;background:var(--bg3)!important;color:var(--text)}
+.addrrow input[readonly]{cursor:default}
+.addrrow input.manual{background:#fff!important}
+.btn-addr{flex:0 0 auto;background:#fff;border:1.5px solid var(--amber);color:var(--amber-dark);border-radius:11px;padding:0 14px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-addr:hover{background:var(--amber-soft)}
+.btn-addr:active{transform:scale(.98)}
+#f_addr_detail{margin-top:9px}
+.pcnote{display:none;color:var(--amber-dark);background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;margin-top:9px}
+.pcnote.on{display:block}
+.shipinfo{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* 주소 검색 레이어 */
+#pclayer{position:fixed;inset:0;z-index:80;background:#fff;display:none;flex-direction:column}
+#pclayer.on{display:flex}
+#pclayer .pchead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+#pclayer .pchead b{font-size:16px;letter-spacing:-.03em}
+#pclayer .pcclose{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:800;color:var(--text2);cursor:pointer;font-family:inherit}
+#pclayer .pcclose:hover{border-color:var(--amber);color:var(--amber-dark)}
+#pcembed{flex:1 1 auto;min-height:0;position:relative;background:#fff}
+#pcembed iframe{width:100%!important;height:100%!important;border:0!important;display:block}
+
+/* 사진 확대 */
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(24,24,27,.18)}
+#lightbox .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:16px;color:var(--text2);cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(24,24,27,.1)}
 
 /* 푸터 */
-footer{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 30px;font-size:12px;color:var(--muted)}
-footer .biz{margin-top:8px;line-height:1.9}
-footer b{color:#cfc4b2}
-@media(min-width:560px){ .wrap{max-width:560px} }
+footer{border-top:1px solid var(--line);margin-top:28px;padding:24px 0 34px;font-size:12.5px;color:var(--muted);line-height:1.8}
+footer .biz{margin-top:9px}
+footer b{color:var(--text2)}
+@media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} }
 </style>
 </head>
 <body>
@@ -141,8 +183,8 @@ footer b{color:#cfc4b2}
 
 <main class="wrap">
   <div class="notice">
-    🪚 <b>준크래프트 지그는 전부 주문 제작</b>입니다. 배송까지 <b>2~3주</b> 정도 걱정 없이 기다려 주세요.
-    계좌이체 주문은 수수료 0원, 카드결제는 네이버 스마트스토어로 연결됩니다.
+    🪚 <b>준크래프트 지그는 전부 주문 제작</b>입니다. 배송까지 <b>2~3주</b> 정도 여유 있게 기다려 주세요.
+    <span class="shipnote">🚚 배송비 <b>일반 5,000원 · 제주도 8,000원</b> — 주소를 검색하면 제주도는 자동으로 계산됩니다.</span>
   </div>
 
   <section id="products">
@@ -154,9 +196,9 @@ footer b{color:#cfc4b2}
   <section>
     <h2>🚚 배송 · A/S 안내</h2>
     <div class="sub">알아두면 좋은 것들</div>
-    <div class="card" style="padding:16px;font-size:13.5px">
-      <div style="margin-bottom:8px">📦 <b>배송</b> — CJ대한통운, 배송비 5,000원 (제주도 8,000원). 주문 제작으로 출고까지 2~3주입니다.</div>
-      <div style="margin-bottom:8px">🔄 <b>반품 · 교환</b> — 반품비 5,000원 · 교환비 10,000원. 반품지는 경기도 안양시 동안구 경수대로544번길 32 입니다.</div>
+    <div class="card" style="padding:18px;font-size:14.5px;line-height:1.8;color:var(--text2)">
+      <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운, 배송비 5,000원 (제주도 8,000원). 주문 제작으로 출고까지 2~3주입니다.</div>
+      <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 반품비 5,000원 · 교환비 10,000원. 반품지는 경기도 안양시 동안구 경수대로544번길 32 입니다.</div>
       <div>🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
     </div>
   </section>
@@ -184,50 +226,56 @@ footer b{color:#cfc4b2}
 <div id="modal">
   <div class="dim" onclick="closeModal()"></div>
   <div class="sheet">
-    <h3 id="mtitle">🧺 장바구니 · 주문서 <span class="q" onclick="toggleHelp('h_order')">?</span></h3>
+    <h3 id="mtitle">🧺 장바구니 · 주문서 <span class="q" onclick="toggleHelp('h_order')">?</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
+    </h3>
     <div class="help" id="h_order">
       담은 상품 수량을 바꾸거나 지울 수 있어요. 아래에서
-      <b>계좌이체(수수료 0원)</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
+      <b>계좌이체</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
     </div>
     <div id="cartlist"></div>
     <div class="tot" id="tottop"></div>
 
     <div id="step1">
       <div class="tabs">
-        <button id="tab-bank" class="on" onclick="setTab('bank')">💸 계좌이체 주문<br><small style="font-weight:400">수수료 0원</small></button>
-        <button id="tab-card" onclick="setTab('card')">💳 카드결제<br><small style="font-weight:400">스마트스토어</small></button>
+        <button id="tab-bank" class="on" onclick="setTab('bank')">💸 계좌이체 주문<br><small>입금 계좌 안내</small></button>
+        <button id="tab-card" onclick="setTab('card')">💳 카드결제<br><small>스마트스토어</small></button>
       </div>
 
       <div id="pane-bank">
         <div class="order">
           <div class="f"><label>성함</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" placeholder="010-1234-5678"></div>
-          <div class="f"><label>배송지 주소 (도로명 주소)</label><input id="f_addr" placeholder="경기도 안양시 동안구 ○○로 00, 000동 000호"></div>
-          <div class="f"><label>제주도 배송 여부 <span class="q" onclick="toggleHelp('h_jeju')">?</span></label>
-            <select id="f_jeju">
-              <option value="no">아니요 (배송비 5,000원)</option>
-              <option value="yes">예, 제주도입니다 (배송비 8,000원)</option>
-            </select>
-            <div class="help" id="h_jeju">주소에 '제주'가 적히면 자동으로 8,000원이 적용됩니다. 도서산간 지역은 주문 후 별도 안내드려요.</div>
+
+          <div class="f">
+            <label>배송지 주소</label>
+            <div class="addrrow">
+              <input id="f_addr" readonly placeholder="🔍 주소 검색을 눌러 주세요">
+              <button type="button" class="btn-addr" onclick="openPostcode()">🔍 주소 검색</button>
+            </div>
+            <input id="f_addr_detail" placeholder="상세주소 (동·호수)" autocomplete="off">
+            <div class="pcnote" id="pc_note"></div>
+            <div class="shipinfo">배송비 <b>일반 5,000원 · 제주도 8,000원</b> — 제주 주소는 자동으로 8,000원이 적용됩니다.</div>
           </div>
+
           <div class="f"><label>현금영수증 <span class="q" onclick="toggleHelp('h_cash')">?</span></label>
             <select id="f_receipt" onchange="receiptChanged()">
               <option value="none">미신청</option>
               <option value="income">소득공제용 (휴대폰번호)</option>
               <option value="expense">지출증빙용 (사업자번호)</option>
             </select>
-            <input id="f_receipt_val" placeholder="휴대폰번호 또는 사업자번호" style="display:none;margin-top:6px">
+            <input id="f_receipt_val" placeholder="휴대폰번호 또는 사업자번호" style="display:none;margin-top:9px">
             <div class="help" id="h_cash">입금 후 발급 도와드립니다. 소득공제용은 휴대폰번호, 지출증빙용은 사업자번호를 적어 주세요.</div>
           </div>
           <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
           <div class="err" id="f_err"></div>
           <button class="btn-main" onclick="confirmOrder()">✅ 주문 확정하고 입금 계좌 보기</button>
-          <div class="sub" style="margin-top:8px;text-align:center">확정해도 바로 빠져나가는 게 아니에요 — 계좌·총액을 확인한 뒤 입금하시면 됩니다.</div>
+          <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px">확정해도 바로 빠져나가는 게 아니에요 — 계좌·총액을 확인한 뒤 입금하시면 됩니다.</div>
         </div>
       </div>
 
       <div id="pane-card" style="display:none">
-        <div class="sub">담은 상품의 스마트스토어 페이지로 바로 이동해 카드결제하세요. <b>스마트스토어에서는 각 상품별로</b> 담아야 합니다.</div>
+        <div class="sub">담은 상품의 스마트스토어 페이지로 바로 이동해 카드결제하세요. <b style="color:var(--text)">스마트스토어에서는 각 상품별로</b> 담아야 합니다.</div>
         <div class="paylinks" id="cardlinks"></div>
       </div>
     </div>
@@ -253,6 +301,23 @@ footer b{color:#cfc4b2}
   </div>
 </div>
 
+<!-- 주소 검색 레이어 (다음/카카오 우편번호 서비스 embed) -->
+<div id="pclayer">
+  <div class="pchead">
+    <b>🔍 주소 검색</b>
+    <button class="pcclose" onclick="closePostcode()">닫기 ✕</button>
+  </div>
+  <div id="pcembed"></div>
+</div>
+
+<!-- 사진 확대 -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="x" onclick="closeLightbox()" aria-label="닫기">✕</button>
+  <img id="lightbox_img" src="" alt="">
+</div>
+
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"
+        onload="window.__postcodeReady=true" onerror="window.__postcodeFailed=true"></script>
 <script>
 /* ============ 상품 데이터 ============ */
 const STORE = 'https://smartstore.naver.com/junescraft/products/';
@@ -313,7 +378,11 @@ function itemInfo(key){
 }
 function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function goodsTotal(){ let t=0; for(const k in cart) t += itemInfo(k).unit * cart[k]; return t; }
-function isJeju(){ return document.getElementById('f_jeju').value==='yes' || (document.getElementById('f_addr').value||'').includes('제주'); }
+function addrBase(){ return (document.getElementById('f_addr').value || '').trim(); }
+function addrDetail(){ return (document.getElementById('f_addr_detail').value || '').trim(); }
+function fullAddress(){ return (addrBase() + ' ' + addrDetail()).trim(); }
+/* 주소에 제주(제주시·서귀포 포함)가 들어 있으면 제주 배송비 */
+function isJeju(){ return /제주|서귀포/.test(addrBase()); }
 function shipFee(){ return isJeju() ? SHIP_JEJU : SHIP; }
 
 function addToCart(id, oi){
@@ -354,7 +423,7 @@ function renderCart(){
   const gt = goodsTotal(), sf = n ? shipFee() : 0;
   document.getElementById('tottop').innerHTML = `
     <div class="row"><span>상품 합계</span><span>${won(gt)}</span></div>
-    <div class="row"><span>배송비 ${isJeju()?'(제주도)':''}</span><span>${n?won(sf):'—'}</span></div>
+    <div class="row"><span>배송비 ${isJeju()?'(제주도)':'<small style="color:var(--muted)">일반 5,000원 · 제주 8,000원</small>'}</span><span>${n?won(sf):'—'}</span></div>
     <div class="row grand"><span>총 결제금액</span><span>${won(gt+sf)}</span></div>`;
   document.getElementById('cardlinks').innerHTML = (n
     ? Object.keys(cart).map(k=>{ const i=itemInfo(k);
@@ -374,7 +443,7 @@ function cardRow(p, opt){
 /* ============ 상품 목록 렌더 ============ */
 document.getElementById('list').innerHTML = PRODUCTS.map(p=>`
   <div class="card">
-    <div class="photo"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><img src="${p.img}" alt="${p.name}"></div>
     <div class="body">
       <span class="badge">준크래프트</span>
       <div class="pname">${p.name}</div>
@@ -391,15 +460,21 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>`
       </div>` : ''}
       <div class="btns">
         <button class="btn btn-cart" id="bar-${p.id}" onclick="addToCart('${p.id}', ${p.options ? `Number(document.getElementById('sel-${p.id}').value)` : '0'})">🧺 장바구니 담기</button>
-        <a class="btn btn-store" href="${STORE}${p.pid}" target="_blank" rel="noopener">💳 카드결제<br><small style="font-weight:400">(스마트스토어)</small></a>
+        <a class="btn btn-store" href="${STORE}${p.pid}" target="_blank" rel="noopener">💳 카드결제<br><small>(스마트스토어)</small></a>
       </div>
     </div>
   </div>`).join('');
 
 /* ============ 모달 · 탭 · 주문 ============ */
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
-function openModal(){ renderCart(); document.getElementById('modal').classList.add('on'); }
-function closeModal(){ document.getElementById('modal').classList.remove('on'); document.getElementById('step1').style.display=''; document.getElementById('step2').style.display='none'; }
+function openModal(){ renderCart(); document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+  closePostcode();
+  document.body.style.overflow='';
+  document.getElementById('step1').style.display='';
+  document.getElementById('step2').style.display='none';
+}
 function setTab(t){
   document.getElementById('tab-bank').classList.toggle('on', t==='bank');
   document.getElementById('tab-card').classList.toggle('on', t==='card');
@@ -418,7 +493,7 @@ function orderPayload(){
   return {
     name: document.getElementById('f_name').value.trim(),
     phone: document.getElementById('f_phone').value.trim(),
-    address: document.getElementById('f_addr').value.trim(),
+    address: fullAddress(),
     jeju: isJeju(),
     receipt: r, receiptValue: r==='none' ? '' : document.getElementById('f_receipt_val').value.trim(),
     memo: document.getElementById('f_memo').value.trim(),
@@ -448,7 +523,7 @@ async function confirmOrder(){
   if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
   if(!o.name){ err.textContent='성함을 적어 주세요.'; err.style.display='block'; return; }
   if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
-  if(!o.address){ err.textContent='배송지 주소를 적어 주세요.'; err.style.display='block'; return; }
+  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
   if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
   err.style.display='none';
   lastOrder = o;
@@ -489,9 +564,93 @@ function smsOrder(){
   location.href = 'sms:01033685507' + (navigator.userAgent.includes('iPhone')||navigator.userAgent.includes('Mac') ? '&' : '?') + 'body=' + encodeURIComponent(body);
 }
 
-/* 주소에 '제주' 적히면 배송비 자동 반영 + 장바구니 바 갱신 */
+/* ============ 주소 검색 (다음/카카오 우편번호 서비스) ============ */
+/* 스크립트를 못 불러왔을 때만 직접 입력으로 전환 */
+function enableManualAddress(msg){
+  const a = document.getElementById('f_addr');
+  a.readOnly = false;
+  a.classList.add('manual');
+  a.placeholder = '도로명 주소를 직접 입력해 주세요';
+  const note = document.getElementById('pc_note');
+  note.textContent = msg;
+  note.classList.add('on');
+  a.focus();
+}
+function postcodeAvailable(){
+  return typeof window.daum !== 'undefined' && window.daum && typeof window.daum.Postcode === 'function';
+}
+function openPostcode(){
+  if(!postcodeAvailable()){
+    enableManualAddress('주소 검색 서비스를 불러오지 못했어요. 번거롭지만 배송지 주소를 직접 입력해 주세요.');
+    return;
+  }
+  const layer = document.getElementById('pclayer');
+  const box = document.getElementById('pcembed');
+  box.innerHTML = '';
+  layer.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  const w = box.clientWidth || document.documentElement.clientWidth;
+  const h = box.clientHeight || (window.innerHeight - 60);
+  try{
+    new daum.Postcode({
+      oncomplete: function(data){ applyAddress(data); },
+      onclose: function(state){ if(state === 'COMPLETE_CLOSE') closePostcode(); },
+      width: w, height: h, autoClose: false
+    }).embed(box);
+    const ifr = box.querySelector('iframe');
+    if(ifr){ ifr.style.width='100%'; ifr.style.height='100%'; ifr.style.border='0'; }
+  }catch(e){
+    closePostcode();
+    enableManualAddress('주소 검색 창을 열지 못했어요. 번거롭지만 배송지 주소를 직접 입력해 주세요.');
+  }
+}
+function closePostcode(){
+  const layer = document.getElementById('pclayer');
+  if(!layer) return;
+  layer.classList.remove('on');
+  if(!document.getElementById('modal').classList.contains('on')) document.body.style.overflow='';
+  else document.body.style.overflow='hidden';
+}
+function applyAddress(data){
+  const zone = data.zonecode || '';
+  const base = data.address || (data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress) || '';
+  let line = zone ? '(' + zone + ') ' + base : base;
+  if(data.userSelectedType === 'R' && data.buildingName){ line += ' (' + data.buildingName + ')'; }
+  const a = document.getElementById('f_addr');
+  a.value = line;
+  a.readOnly = true;
+  a.classList.remove('manual');
+  document.getElementById('pc_note').classList.remove('on');
+  closePostcode();
+  renderCart();
+  const d = document.getElementById('f_addr_detail');
+  if(d){ d.focus(); }
+}
+/* 주소가 바뀌면(직접 입력 포함) 배송비 즉시 반영 */
 document.getElementById('f_addr').addEventListener('input', ()=>{ renderCart(); });
-document.getElementById('f_jeju').addEventListener('change', ()=>{ renderCart(); });
+document.getElementById('f_addr_detail').addEventListener('input', ()=>{ renderCart(); });
+
+/* 스크립트 자체가 실패한 경우 미리 직접 입력으로 열어 둠 */
+window.addEventListener('load', function(){
+  if(!postcodeAvailable()){
+    enableManualAddress('주소 검색 서비스를 불러오지 못했어요. 번거롭지만 배송지 주소를 직접 입력해 주세요.');
+  }
+});
+
+/* ============ 사진 확대 ============ */
+function openLightbox(src, alt){
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox_img');
+  img.src = src; img.alt = alt || '';
+  lb.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('on');
+  if(!document.getElementById('modal').classList.contains('on')) document.body.style.overflow='';
+  else document.body.style.overflow='hidden';
+}
+
 renderCart();
 </script>
 </body>
