@@ -546,7 +546,7 @@ let cart = {};
               items:[{id,name,option,qty,unitPrice}], goodsTotal, shipping, total, orderedAt} */
 const ORDER_ENDPOINT = null; // 예: 'https://script.google.com/macros/s/…/exec'
 
-const won = n => n.toLocaleString('ko-KR') + '원';
+const won = n => (n == null ? 0 : n).toLocaleString('ko-KR') + '원';
 const SHIP = 5000, SHIP_JEJU = 8000;
 
 function itemInfo(key){
@@ -644,9 +644,11 @@ function renderCart(){
   document.getElementById('d_ship').textContent = n ? won(sf) + (isJeju()?' (제주)':'') : '—';
 }
 function cardRow(p, opt){
+  /* 옵션이 있는 상품은 p.price가 없으므로 첫 옵션 가격을 씁니다 (빈 장바구니일 때 오류 방지) */
+  const unit = opt ? opt.price : (p.price != null ? p.price : (p.options ? p.options[0].price : 0));
   return `<div class="citem" onclick="window.open('${STORE}${p.pid}','_blank')">
     <img src="${p.img}" alt="${p.name}">
-    <div class="n">${p.name}${opt?`<small>${opt.label}</small>`:''}<small>${won(opt?opt.price:p.price)}</small></div>
+    <div class="n">${p.name}${opt?`<small>${opt.label}</small>`:''}<small>${won(unit)}</small></div>
     <span class="go">💳 결제 →</span>
   </div>`;
 }
@@ -947,18 +949,18 @@ async function loadStats(){
 }
 
 /* ============ 시작 ============ */
-renderCart();
+try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계를 막지 않게 */ }
 
 (function initVisits(){
-  let owner = false;
-  try{ owner = initOwner(); }catch(e){ owner = false; }
-  if(owner){
-    const bar = document.getElementById('statsbar');
-    if(bar) bar.classList.add('on');
-    loadStats();
-  } else {
-    countVisit();
-  }
+  try{
+    if(initOwner()){
+      const bar = document.getElementById('statsbar');
+      if(bar) bar.classList.add('on');
+      loadStats();
+    } else {
+      countVisit();
+    }
+  }catch(e){}
 })();
 </script>
 </body>
