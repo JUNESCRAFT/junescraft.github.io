@@ -226,9 +226,9 @@ footer .biz{margin-top:9px}
 footer b{color:var(--text2)}
 
 /* 보기 전환 탭 (전체 상품 / 추천 세트) — 공지 배너 바로 아래, 스크롤해도 상단 고정 */
-.viewtabs{position:sticky;top:0;z-index:44;margin:14px calc(50% - 50vw) 0;padding:8px calc(50vw - 50%);background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.viewtabs{position:sticky;top:0;z-index:44;margin:14px -18px 0;padding:8px 18px;background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 body:has(#statsbar.on) .viewtabs{top:38px}
-.vtrack{display:flex;gap:8px;max-width:524px;margin:0 auto}
+.vtrack{display:flex;gap:8px;max-width:560px;margin:0 auto}
 .vtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 6px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--text2);font-family:inherit;cursor:pointer;line-height:1.25;box-shadow:0 1px 2px rgba(24,24,27,.04)}
 .vtab .vt-main{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;letter-spacing:-.03em}
 .vtab .vt-main b{font-size:11.5px;font-weight:800;background:var(--bg3);color:var(--muted);border-radius:999px;padding:1px 7px;letter-spacing:0}
@@ -265,7 +265,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .sns a{padding:5px 11px;font-size:12px}
   .notice{margin:10px 0 0;padding:10px 12px;font-size:12.5px;line-height:1.55;border-radius:12px}
   .notice .shipnote{margin-top:5px;padding-top:5px;font-size:11.5px}
-  .viewtabs{margin-top:8px;padding-top:6px;padding-bottom:6px}
+  .viewtabs{margin:8px -14px 0;padding:6px 14px}
   .vtrack{max-width:100%}
   .vtab{padding:7px 4px;border-radius:12px}
   .vtab .vt-main{font-size:13.5px;gap:5px}
@@ -963,8 +963,10 @@ function showView(v, fromClick){
     try{ history.replaceState(null, '', isSets ? '#sets' : location.pathname + location.search); }catch(e){}
     try{
       const nav = document.getElementById('viewtabs');
-      const y = nav.getBoundingClientRect().top + window.scrollY - 2;
-      if(window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      const sec = document.getElementById(isSets ? 'sets' : 'products');
+      const secTop = sec.getBoundingClientRect().top + window.scrollY;
+      const target = Math.max(0, secTop - nav.offsetHeight - 4);
+      if(window.scrollY > target + 4) window.scrollTo({ top: target, behavior: 'smooth' });
     }catch(e){}
   }
 }
