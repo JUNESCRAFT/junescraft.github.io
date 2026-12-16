@@ -45,6 +45,10 @@ header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0
 .setname{font-size:18.5px;font-weight:800;letter-spacing:-.03em;margin-top:0;color:var(--text)}
 .setdesc{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.6}
 .setnote{margin-top:8px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.55;color:#6b4a22;font-weight:600}
+.setwarn{margin-top:8px;background:#fef2f2;border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.55;color:#7f1d1d;font-weight:700}
+.setlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.setlink{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;background:#fff;border:1.5px solid var(--amber);color:var(--amber-dark);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:800;line-height:1.35;text-align:center;letter-spacing:-.02em;word-break:keep-all;box-shadow:0 1px 2px rgba(180,83,9,.10)}
+.setlink:hover{background:var(--amber-soft)}
 .setprow{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .setreg{font-size:13.5px;color:var(--muted)}
 .setreg s{text-decoration:line-through}
@@ -285,6 +289,9 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .setplus{font-size:12px;padding-top:13px;margin:0}
   .setwhy{margin-top:7px;padding:7px 9px;font-size:12px;line-height:1.5;border-radius:9px}
   .setnote{margin-top:6px;padding:5px 8px;font-size:11px;line-height:1.45}
+  .setwarn{margin-top:6px;padding:5px 8px;font-size:11px;line-height:1.45;border-radius:9px;border-left-width:4px}
+  .setlinks{gap:5px;margin-top:5px}
+  .setlink{padding:7px 6px;font-size:11.5px;border-radius:9px}
   .opt{margin-top:8px}
   .opt label{font-size:12px;margin-bottom:4px}
   .opt select{padding:9px 12px;font-size:14.5px;border-radius:10px}
@@ -519,6 +526,9 @@ const STORE = 'https://smartstore.naver.com/junescraft/products/';
 const PRODUCTS = [
   { id:'snapguide', name:'스냅가이드', pid:'13913851510', img:'assets/snapguide.jpg',
     desc:'트리머(라우터)를 원터치로 고정하는 라운드 가이드',
+    warn:'⚠️ <b>라운드 작업용 \'보쉬 KS 3000 + FSN SA 세트\' 줄자는 별도 구매입니다.</b><span class="warnsub">자주 품절되는 상품이라 보쉬 매장 백오더(예약주문)로 구매하실 수 있습니다(보쉬 고객센터 080-955-0909로 가까운 대리점 안내). 줄자 품절은 지그 본체 반품·환불 사유가 되지 않습니다.</span>',
+    buy:{ url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000',
+          label:'🔗 보쉬 KS 3000 네이버 검색 바로가기', note:'네이버 쇼핑' },
     feat:[
       '부싱을 갈아 끼우지 않고 원터치로 고정 — 라운드·실린더 타공을 한 지그로',
       '넓은 베이스판 + 손잡이로 뜨지 않고 안정적으로 작업',
@@ -528,10 +538,11 @@ const PRODUCTS = [
       '트리머 한 대로 라운드(곡선)와 부싱 작업을 모두 — 현장에 트리머 두 대 들고 다닐 필요 없음',
       '부싱 탈부착이 쉬워 실린더 타공도 바로 됩니다',
       '부싱이 단종돼도 자체 제작 부싱으로 계속 사용 가능',
-      '보쉬 라운드 전용 줄자와 함께 쓰면 1~2mm 단위로 잡기 편합니다'
+      '보쉬 라운드 전용 줄자(보쉬 KS 3000 + FSN SA)와 함께 쓰면 1~2mm 단위로 잡기 편합니다 — 줄자는 별도 구매, 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문'
     ],
     spec:[
       ['호환','보쉬 GKF 18V-8 · 마끼다 DRT50 18V / RT001 40V · 밀워키 M18 FTR-0X0 · 디월트 DCW600N (+5,000원)'],
+      ['별도 구매','보쉬 KS 3000 + FSN SA 세트 (라운드 작업용 줄자) — 위 네이버 쇼핑 검색 링크 참고'],
       ['구성','스냅가이드 본체 + 자체 제작 부싱'],
       ['무게','마끼다 169g · 보쉬 160g · 밀워키 176g · 디월트 203g'],
       ['소재','PETG 3D 출력 · A/S 6개월']
@@ -690,19 +701,35 @@ const SETS = [
     desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트',
     why:'원장 재단(스판) + 발로 안전 제어(풋스위치) + 줄자 없이 치수 확인(거리측정기)까지 <b>세 가지가 한 흐름으로 맞물려</b> 미니폴더 작업 속도가 배로 빨라집니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
+    links:[
+      {url:'https://m.smartstore.naver.com/a9892456/products/5552504390', label:'🔗 풋스위치 본체 구매처'},
+      {url:'https://ko.aliexpress.com/item/1005005308138581.html', label:'🔗 거리측정기 본체 구매처'}
+    ],
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'}] },
   { id:'mini4', emoji:'🪚', name:'슈나이더 미니 4종 풀세트',
     desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
     why:'위 3종에 마이터 슬롯 걸림을 잡아주는 <b>플랫가이드</b>까지 더해, 슈나이더 미니폴더에 쓰는 지그를 <b>한 번에 풀세팅</b>하고 추가 택배비 없이 끝내는 구성입니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
+    links:[
+      {url:'https://m.smartstore.naver.com/a9892456/products/5552504390', label:'🔗 풋스위치 본체 구매처'},
+      {url:'https://ko.aliexpress.com/item/1005005308138581.html', label:'🔗 거리측정기 본체 구매처'}
+    ],
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'},{id:'flatguide'}] },
   { id:'best2', emoji:'🏆', name:'현장 베스트 2종 세트',
     desc:'스냅가이드 + 스팬가이드 맥스',
     why:'1~11차 공구에서 <b>목수분들이 가장 많이 함께 구매한 1위 조합</b>입니다. 현장에서 제일 자주 쓰는 트리머(스냅)와 테이블쏘(스판) 작업을 한 번에 해결해요.',
+    warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
+    links:[
+      {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
+    ],
     parts:[{id:'snapguide', brand:true},{id:'spanguide'}] },
   { id:'door3', emoji:'🚪', name:'도어·마감 3종 세트',
     desc:'스냅가이드 + 도어핏가이드 + 플랫가이드',
     why:'문틀·도어다리·콘센트 타공(도어핏)과 트리머(스냅) 마감에 테이블쏘 평탄화(플랫)까지, <b>마감 현장에서 실제로 가장 많이 같이 담는 조합</b>입니다.',
+    warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
+    links:[
+      {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
+    ],
     parts:[{id:'snapguide', brand:true},{id:'doorfit'},{id:'flatguide'}] }
 ];
 const SHORT = { snapguide:'스냅가이드', spanguide:'스팬가이드 맥스', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
@@ -926,6 +953,8 @@ function renderSets(){
       <div class="setthumbs">${thumbs}</div>
       <div class="setwhy"><b>💡 왜 이 세트?</b> ${s.why}</div>
       ${s.note ? `<div class="setnote">※ ${s.note}</div>` : ''}
+      ${s.warn ? `<div class="setwarn">${s.warn}</div>` : ''}
+      ${s.links ? `<div class="setlinks">${s.links.map(l=>`<a class="setlink" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
       ${brandOpts ? `<div class="opt">
         <label>스냅가이드 기종 선택</label>
         <select id="setsel-${s.id}" onchange="updateSetPrice('${s.id}')">${brandOpts.map((o,i)=>`<option value="${i}">${optLabel(o)} — ${won(setPrice(s,i))}</option>`).join('')}</select>
