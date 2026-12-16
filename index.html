@@ -224,7 +224,108 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 footer{border-top:1px solid var(--line);margin-top:28px;padding:24px 0 34px;font-size:12.5px;color:var(--muted);line-height:1.8}
 footer .biz{margin-top:9px}
 footer b{color:var(--text2)}
+
+/* 보기 전환 탭 (전체 상품 / 추천 세트) — 공지 배너 바로 아래, 스크롤해도 상단 고정 */
+.viewtabs{position:sticky;top:0;z-index:44;margin:14px calc(50% - 50vw) 0;padding:8px calc(50vw - 50%);background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+body:has(#statsbar.on) .viewtabs{top:38px}
+.vtrack{display:flex;gap:8px;max-width:524px;margin:0 auto}
+.vtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 6px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--text2);font-family:inherit;cursor:pointer;line-height:1.25;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+.vtab .vt-main{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;letter-spacing:-.03em}
+.vtab .vt-main b{font-size:11.5px;font-weight:800;background:var(--bg3);color:var(--muted);border-radius:999px;padding:1px 7px;letter-spacing:0}
+.vtab .vt-sub{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+#vtab-sets .vt-sub{color:#047857}
+.vtab.on{background:var(--amber);border-color:var(--amber);color:#fff;box-shadow:0 2px 8px rgba(180,83,9,.22)}
+.vtab.on .vt-main b{background:rgba(255,255,255,.24);color:#fff}
+.vtab.on .vt-sub{color:#fde8cd}
+
+/* 추천 세트 카드: 구성 썸네일 · 왜 이 세트 · 가격/버튼 한 줄 */
+.setthumbs{display:flex;align-items:flex-start;flex-wrap:wrap;gap:2px;margin-top:10px}
+.sth{display:flex;flex-direction:column;align-items:center;gap:3px;width:68px}
+.sth img{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--line2);box-shadow:0 1px 3px rgba(24,24,27,.12);background:#fff}
+.sth em{font-style:normal;font-size:10.5px;line-height:1.3;color:var(--muted);font-weight:700;text-align:center;letter-spacing:-.02em;word-break:keep-all}
+.setplus{color:var(--muted);font-weight:800;font-size:13px;padding-top:13px;margin:0 1px}
+.setwhy{margin-top:10px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:9px 11px;font-size:13.5px;line-height:1.6;color:var(--text2)}
+.setwhy b{color:var(--amber-dark);font-weight:800}
+.setbuy{display:flex;align-items:center;gap:10px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.setbuy .setprow{flex:1;min-width:0;margin:0;padding:0;border:0}
+.setbuy .setreg{font-size:12.5px}
+.setbuy .setprice{font-size:21px}
+.setbuy .btn{flex:0 0 auto;padding:12px 15px;font-size:14.5px;border-radius:12px;white-space:nowrap}
+
 @media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} #statsbar .in{max-width:600px} }
+
+/* 모바일 컴팩트 (390px 기준) — 세로 여백·글씨·사진 높이를 줄여 스크롤을 짧게 */
+@media(max-width:640px){
+  body{padding-bottom:84px}
+  .wrap{padding:0 14px}
+  header{padding:12px 0 10px}
+  .logo{font-size:21px}
+  .tagline{font-size:12px;margin-top:2px}
+  .sns{margin-top:8px;gap:6px}
+  .sns a{padding:5px 11px;font-size:12px}
+  .notice{margin:10px 0 0;padding:10px 12px;font-size:12.5px;line-height:1.55;border-radius:12px}
+  .notice .shipnote{margin-top:5px;padding-top:5px;font-size:11.5px}
+  .viewtabs{margin-top:8px;padding-top:6px;padding-bottom:6px}
+  .vtrack{max-width:100%}
+  .vtab{padding:7px 4px;border-radius:12px}
+  .vtab .vt-main{font-size:13.5px;gap:5px}
+  .vtab .vt-sub{font-size:10px}
+  section{padding:13px 0 2px}
+  h2{font-size:18px}
+  .sub{font-size:12.5px;margin:3px 0 9px;line-height:1.5}
+  .setgrid{gap:9px}
+  .setcard{padding:11px 12px 12px;border-radius:15px}
+  .setbadge{font-size:10.5px;padding:2px 8px}
+  .setname{font-size:16px;margin-top:5px}
+  .setdesc{font-size:12px;margin-top:2px;line-height:1.45}
+  .setthumbs{margin-top:8px}
+  .sth{width:58px}
+  .sth img{width:42px;height:42px;border-radius:9px}
+  .sth em{font-size:9.5px;line-height:1.25}
+  .setplus{font-size:12px;padding-top:13px;margin:0}
+  .setwhy{margin-top:7px;padding:7px 9px;font-size:12px;line-height:1.5;border-radius:9px}
+  .setnote{margin-top:6px;padding:5px 8px;font-size:11px;line-height:1.45}
+  .opt{margin-top:8px}
+  .opt label{font-size:12px;margin-bottom:4px}
+  .opt select{padding:9px 12px;font-size:14.5px;border-radius:10px}
+  .setbuy{margin-top:8px;padding-top:8px;gap:8px}
+  .setbuy .btn{padding:10px 12px;font-size:13.5px;border-radius:11px}
+  .setbuy .setprice{font-size:19px}
+  .setbuy .setreg,.setbuy .setarrow{font-size:11.5px}
+  .card{margin-bottom:12px;border-radius:15px}
+  .card .photo img{width:100%;height:auto}
+  .card .body{padding:11px 12px 13px}
+  .badge{margin-bottom:4px;font-size:10.5px;padding:2px 7px;border-radius:6px}
+  .pname{font-size:17px}
+  .pdesc{font-size:13px;margin-top:1px;line-height:1.5}
+  .feat{margin-top:7px}
+  .feat li{font-size:12.5px;margin-top:3px;line-height:1.5;padding-left:14px}
+  .feat li::before{left:2px;top:.62em;width:4px;height:4px}
+  .warn{margin-top:7px;padding:7px 9px;font-size:11.5px;line-height:1.5;border-radius:10px;border-left-width:4px}
+  .warn .warnsub{margin-top:3px;font-size:10.5px}
+  .buybtn,.igbtn{margin-top:6px;padding:9px 8px;font-size:12.5px;border-radius:11px}
+  .buybtn small,.igbtn small{font-size:10.5px}
+  .more{margin-top:7px}
+  .more>summary{padding:8px 0 2px;font-size:12.5px}
+  .more ul{margin-top:5px}
+  .more li{font-size:12px;margin-top:4px;line-height:1.55}
+  .spec{padding:9px 10px;gap:5px;margin-top:9px}
+  .spec .r{font-size:12px;line-height:1.5;gap:8px}
+  .spec .r>span:first-child{flex-basis:52px}
+  .prow{margin-top:8px;padding-top:7px;gap:5px}
+  .price{font-size:19px}
+  .ship{font-size:11px;line-height:1.4}
+  .btns{gap:7px;margin-top:8px}
+  .btn{padding:10px 8px;font-size:14px;border-radius:11px}
+  .btn-store{padding:10px 8px;font-size:11px}
+  .btn-store small{font-size:10px}
+  #cartbar .in{padding:9px 14px calc(9px + env(safe-area-inset-bottom));gap:8px}
+  #cartbar .sum{font-size:12px}
+  #cartbar .sum b{font-size:14px}
+  #cartbar button{padding:11px 16px;font-size:14px;border-radius:11px}
+  #modal .sheet{padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+  footer{margin-top:16px;padding:14px 0 20px;font-size:11.5px;line-height:1.7}
+}
 </style>
 </head>
 <body>
@@ -256,6 +357,19 @@ footer b{color:var(--text2)}
     🪚 <b>준크래프트 지그는 전부 주문 제작</b>입니다. 배송까지 <b>2~3주</b> 정도 여유 있게 기다려 주세요.
     <span class="shipnote">🚚 배송비 <b>일반 5,000원 · 제주도 8,000원</b> — <b>2종 이상 + 상품 합계 100,000원 이상</b>이면 <b>무료배송</b>(제주는 +3,000원). 주소를 검색하면 제주도는 자동으로 계산됩니다.</span>
   </div>
+
+  <nav class="viewtabs" id="viewtabs" aria-label="상품 보기 전환">
+    <div class="vtrack" role="tablist">
+      <button type="button" class="vtab on" id="vtab-products" role="tab" aria-selected="true" aria-controls="products" onclick="switchView('products')">
+        <span class="vt-main">🧰 전체 상품 <b>7</b></span>
+        <span class="vt-sub">지그 7종 한눈에</span>
+      </button>
+      <button type="button" class="vtab" id="vtab-sets" role="tab" aria-selected="false" aria-controls="sets" onclick="switchView('sets')">
+        <span class="vt-main">🎁 추천 세트 <b>4</b></span>
+        <span class="vt-sub">무료배송 + 5,000원 할인</span>
+      </button>
+    </div>
+  </nav>
 
   <section id="sets">
     <h2>🎁 추천 세트 메뉴</h2>
@@ -572,19 +686,26 @@ const SET_DISCOUNT = 5000;
 const SETS = [
   { id:'mini3', emoji:'🪚', name:'슈나이더 미니 3종 세트',
     desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트',
+    why:'원장 재단(스판) + 발로 안전 제어(풋스위치) + 줄자 없이 치수 확인(거리측정기)까지 <b>세 가지가 한 흐름으로 맞물려</b> 미니폴더 작업 속도가 배로 빨라집니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'}] },
   { id:'mini4', emoji:'🪚', name:'슈나이더 미니 4종 풀세트',
     desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
+    why:'위 3종에 마이터 슬롯 걸림을 잡아주는 <b>플랫가이드</b>까지 더해, 슈나이더 미니폴더에 쓰는 지그를 <b>한 번에 풀세팅</b>하고 추가 택배비 없이 끝내는 구성입니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'},{id:'flatguide'}] },
   { id:'best2', emoji:'🏆', name:'현장 베스트 2종 세트',
     desc:'스냅가이드 + 스팬가이드 맥스',
+    why:'1~11차 공구에서 <b>목수분들이 가장 많이 함께 구매한 1위 조합</b>입니다. 현장에서 제일 자주 쓰는 트리머(스냅)와 테이블쏘(스판) 작업을 한 번에 해결해요.',
     parts:[{id:'snapguide', brand:true},{id:'spanguide'}] },
   { id:'door3', emoji:'🚪', name:'도어·마감 3종 세트',
     desc:'스냅가이드 + 도어핏가이드 + 플랫가이드',
+    why:'문틀·도어다리·콘센트 타공(도어핏)과 트리머(스냅) 마감에 테이블쏘 평탄화(플랫)까지, <b>마감 현장에서 실제로 가장 많이 같이 담는 조합</b>입니다.',
     parts:[{id:'snapguide', brand:true},{id:'doorfit'},{id:'flatguide'}] }
 ];
+const SHORT = { snapguide:'스냅가이드', spanguide:'스팬가이드 맥스', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
+const thumbOf = p => 'assets/thumbs/' + p.id + '.jpg';
+const mobileImgOf = p => 'assets/m/' + p.id + '.jpg';
 function optLabel(o){ return o.label.replace(/\s*\(\+[\d,]+원\)\s*$/,''); }
 function setParts(s, oi){
   return s.parts.map(part=>{
@@ -622,12 +743,12 @@ function itemInfo(key){
     const regular = parts.reduce((a,x)=>a+x.unit, 0);
     const sub = parts.map(x=>x.p.name + (x.opt ? ' (' + optLabel(x.opt) + ')' : '')).join(' + ');
     return { set:s, parts, opt: brand ? brand.opt : null, name: s.emoji + ' ' + s.name, sub,
-             img: parts[0].p.img, unit: regular, sale: regular - SET_DISCOUNT };
+             img: parts[0].p.img, thumb: thumbOf(parts[0].p), unit: regular, sale: regular - SET_DISCOUNT };
   }
   const [pid, oi] = key.split('::');
   const p = PRODUCTS.find(p => p.id === pid);
   const opt = p.options ? p.options[Number(oi)] : null;
-  return { p, opt, name: p.name + (opt ? ' · ' + optLabel(opt) : ''), img: p.img, unit: opt ? opt.price : p.price };
+  return { p, opt, name: p.name + (opt ? ' · ' + optLabel(opt) : ''), img: p.img, thumb: thumbOf(p), unit: opt ? opt.price : p.price };
 }
 function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 /* 서로 다른 상품 종류 수 (세트는 구성 상품 종류를 모두 셈, 같은 상품의 기종·수량은 1종) */
@@ -716,7 +837,7 @@ function renderCart(){
       const i = itemInfo(k);
       if(i.set){
         return `<div class="citem">
-          <img src="${i.img}" alt="${i.set.name}">
+          <img src="${i.thumb}" alt="${i.set.name}">
           <div class="n">${i.set.emoji} ${i.set.name}<small>${i.sub}</small><small>정가 ${won(i.unit)} · 세트 할인 −${won(SET_DISCOUNT)}</small></div>
           <div class="qty">
             <button onclick="chQty('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chQty('${k}',1)">+</button>
@@ -725,7 +846,7 @@ function renderCart(){
         </div>`;
       }
       return `<div class="citem">
-        <img src="${i.img}" alt="${i.p.name}">
+        <img src="${i.thumb}" alt="${i.p.name}">
         <div class="n">${i.p.name}${i.opt?`<small>${i.opt.label}</small>`:''}<small>${won(i.unit)}</small></div>
         <div class="qty">
           <button onclick="chQty('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chQty('${k}',1)">+</button>
@@ -779,7 +900,7 @@ function cardRow(p, opt){
   /* 옵션이 있는 상품은 p.price가 없으므로 첫 옵션 가격을 씁니다 (빈 장바구니일 때 오류 방지) */
   const unit = opt ? opt.price : (p.price != null ? p.price : (p.options ? p.options[0].price : 0));
   return `<div class="citem" onclick="window.open('${STORE}${p.pid}','_blank')">
-    <img src="${p.img}" alt="${p.name}">
+    <img src="${thumbOf(p)}" alt="${p.name}">
     <div class="n">${p.name}${opt?`<small>${opt.label}</small>`:''}<small>${won(unit)}</small></div>
     <span class="go">💳 결제 →</span>
   </div>`;
@@ -792,21 +913,29 @@ function renderSets(){
   box.innerHTML = SETS.map(s=>{
     const brandPart = s.parts.find(x=>x.brand);
     const brandOpts = brandPart ? PRODUCTS.find(p=>p.id===brandPart.id).options : null;
+    const thumbs = s.parts.map((pt,i)=>{
+      const p = PRODUCTS.find(x=>x.id===pt.id);
+      return `${i?'<span class="setplus" aria-hidden="true">+</span>':''}<span class="sth"><img src="${thumbOf(p)}" alt="${p.name}" width="42" height="42" loading="lazy"><em>${SHORT[p.id]||p.name}</em></span>`;
+    }).join('');
     return `<div class="setcard" id="set-${s.id}">
       <span class="setbadge">무료배송 + 5,000원 할인</span>
       <div class="setname">${s.emoji} ${s.name}</div>
       <div class="setdesc">${s.desc}</div>
+      <div class="setthumbs">${thumbs}</div>
+      <div class="setwhy"><b>💡 왜 이 세트?</b> ${s.why}</div>
       ${s.note ? `<div class="setnote">※ ${s.note}</div>` : ''}
       ${brandOpts ? `<div class="opt">
         <label>스냅가이드 기종 선택</label>
         <select id="setsel-${s.id}" onchange="updateSetPrice('${s.id}')">${brandOpts.map((o,i)=>`<option value="${i}">${optLabel(o)} — ${won(setPrice(s,i))}</option>`).join('')}</select>
       </div>` : ''}
-      <div class="setprow">
-        <span class="setreg">정가 <s id="setreg-${s.id}">${won(setRegular(s,0))}</s></span>
-        <span class="setarrow">→</span>
-        <span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span>
+      <div class="setbuy">
+        <div class="setprow">
+          <span class="setreg">정가 <s id="setreg-${s.id}">${won(setRegular(s,0))}</s></span>
+          <span class="setarrow">→</span>
+          <span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span>
+        </div>
+        <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button>
       </div>
-      <div class="btns"><button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button></div>
     </div>`;
   }).join('');
 }
@@ -821,12 +950,33 @@ function updateSetPrice(sid){
 }
 renderSets();
 
+/* ============ 보기 전환 탭 (전체 상품 ↔ 추천 세트) — 한 번에 한 섹션만 보여 모바일 스크롤을 줄임 ============ */
+function showView(v, fromClick){
+  const isSets = v === 'sets';
+  const setsSec = document.getElementById('sets'), prodSec = document.getElementById('products');
+  if(setsSec) setsSec.style.display = isSets ? '' : 'none';
+  if(prodSec) prodSec.style.display = isSets ? 'none' : '';
+  const tb = document.getElementById('vtab-sets'), tp = document.getElementById('vtab-products');
+  if(tb){ tb.classList.toggle('on', isSets); tb.setAttribute('aria-selected', isSets ? 'true' : 'false'); }
+  if(tp){ tp.classList.toggle('on', !isSets); tp.setAttribute('aria-selected', isSets ? 'false' : 'true'); }
+  if(fromClick){
+    try{ history.replaceState(null, '', isSets ? '#sets' : location.pathname + location.search); }catch(e){}
+    try{
+      const nav = document.getElementById('viewtabs');
+      const y = nav.getBoundingClientRect().top + window.scrollY - 2;
+      if(window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }catch(e){}
+  }
+}
+function switchView(v){ showView(v, true); }
+try{ showView(location.hash === '#sets' ? 'sets' : 'products'); }catch(e){}
+
 /* ============ 상품 목록 렌더 ============ */
 document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
   const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
   return `
   <div class="card" id="card-${p.id}">
-    <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><picture><source media="(max-width:640px)" srcset="${mobileImgOf(p)}"><img src="${p.img}" alt="${p.name}" loading="lazy"></picture></div>
     <div class="body">
       <span class="badge">준크래프트</span>
       <div class="pname">${p.name}</div>
