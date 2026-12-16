@@ -42,17 +42,16 @@ header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0
 /* 추천 세트 메뉴 */
 .setgrid{display:grid;gap:13px;margin-top:4px}
 .setcard{background:var(--card);border:1.5px solid var(--amber-line);border-radius:18px;padding:16px 16px 18px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
-.setbadge{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:-.01em}
-.setname{font-size:18.5px;font-weight:800;letter-spacing:-.03em;margin-top:8px;color:var(--text)}
+.setname{font-size:18.5px;font-weight:800;letter-spacing:-.03em;margin-top:0;color:var(--text)}
 .setdesc{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.6}
 .setnote{margin-top:8px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.55;color:#6b4a22;font-weight:600}
 .setprow{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .setreg{font-size:13.5px;color:var(--muted)}
 .setreg s{text-decoration:line-through}
 .setarrow{color:var(--muted);font-size:13px}
-.setprice{font-size:23px;font-weight:800;color:var(--amber);letter-spacing:-.03em}
-.setnow{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.setfree{display:inline-flex;align-items:center;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+.setprice{font-size:23px;font-weight:800;color:var(--amber);letter-spacing:-.03em;white-space:nowrap}
+.setnow{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}
+.setperk{display:inline-flex;align-items:center;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
 .setcard .btns{margin-top:12px}
 
 /* 장바구니 무료배송 안내 줄 */
@@ -277,8 +276,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .sub{font-size:12.5px;margin:3px 0 9px;line-height:1.5}
   .setgrid{gap:9px}
   .setcard{padding:11px 12px 12px;border-radius:15px}
-  .setbadge{font-size:10.5px;padding:2px 8px}
-  .setname{font-size:16px;margin-top:5px}
+  .setname{font-size:16px;margin-top:0}
   .setdesc{font-size:12px;margin-top:2px;line-height:1.45}
   .setthumbs{margin-top:8px}
   .sth{width:58px}
@@ -293,8 +291,8 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .setbuy{margin-top:8px;padding-top:8px;gap:8px}
   .setbuy .btn{padding:10px 12px;font-size:13.5px;border-radius:11px}
   .setbuy .setprice{font-size:19px}
-  .setbuy .setnow{gap:5px}
-  .setbuy .setfree{font-size:10.5px;padding:1px 6px}
+  .setbuy .setnow{gap:4px}
+  .setbuy .setperk{font-size:10px;padding:1px 6px;letter-spacing:-.02em}
   .setbuy .setreg,.setbuy .setarrow{font-size:11.5px}
   .card{margin-bottom:12px;border-radius:15px}
   .card .photo img{width:100%;height:auto}
@@ -917,12 +915,12 @@ function renderSets(){
   box.innerHTML = SETS.map(s=>{
     const brandPart = s.parts.find(x=>x.brand);
     const brandOpts = brandPart ? PRODUCTS.find(p=>p.id===brandPart.id).options : null;
+    const disc = setRegular(s,0) - setPrice(s,0);
     const thumbs = s.parts.map((pt,i)=>{
       const p = PRODUCTS.find(x=>x.id===pt.id);
       return `${i?'<span class="setplus" aria-hidden="true">+</span>':''}<span class="sth"><img src="${thumbOf(p)}" alt="${p.name}" width="42" height="42" loading="lazy"><em>${SHORT[p.id]||p.name}</em></span>`;
     }).join('');
     return `<div class="setcard" id="set-${s.id}">
-      <span class="setbadge">무료배송 + 5,000원 할인</span>
       <div class="setname">${s.emoji} ${s.name}</div>
       <div class="setdesc">${s.desc}</div>
       <div class="setthumbs">${thumbs}</div>
@@ -936,7 +934,7 @@ function renderSets(){
         <div class="setprow">
           <span class="setreg">정가 <s id="setreg-${s.id}">${won(setRegular(s,0))}</s></span>
           <span class="setarrow">→</span>
-          <span class="setnow"><span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span><span class="setfree">무료배송</span></span>
+          <span class="setnow"><span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span><span class="setperk" id="setperk-${s.id}">${won(disc)} 할인 · 무료배송</span></span>
         </div>
         <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button>
       </div>
@@ -949,6 +947,8 @@ function updateSetPrice(sid){
   const oi = sel ? Number(sel.value) : 0;
   document.getElementById('setreg-' + sid).textContent = won(setRegular(s, oi));
   document.getElementById('setprice-' + sid).textContent = won(setPrice(s, oi));
+  const perk = document.getElementById('setperk-' + sid);
+  if(perk) perk.textContent = won(setRegular(s, oi) - setPrice(s, oi)) + ' 할인 · 무료배송';
   const b = document.getElementById('setbtn-' + sid);
   if(b) b.textContent = '🧺 세트 담기';
 }
