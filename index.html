@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f7f4">
-<title>준크래프트 목공지그 LAB — 공식 스토어 & 안내</title>
+<title>준크래프트 12차 신년특별판매 주문서 — 2027.01.08(금) 19:00 오픈</title>
 <meta name="description" content="준크래프트 공식 스토어. 허반장이 직접 설계하고 3D로 뽑는 목공지그 — 스냅가이드, 스팬가이드 맥스, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
 <meta property="og:title" content="준크래프트 목공지그 LAB">
 <meta property="og:description" content="허반장이 직접 설계하고 3D로 뽑는 정밀지그 — 공식 스토어 & 주문 안내">
-<meta property="og:image" content="assets/spanguide.jpg">
+<meta property="og:image" content="assets/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
 <style>
@@ -356,15 +356,16 @@ body:has(#statsbar.on) .viewtabs{top:38px}
     <div class="sns">
       <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener">📸 인스타그램 @junescraft</a>
       <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener">▶ 유튜브 @junescraft</a>
-      <a href="https://smartstore.naver.com/junescraft" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
+      <a href="#notice">🎁 12차 신년특별판매</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="notice">
-    🪚 <b>준크래프트 지그는 전부 주문 제작</b>입니다. 배송까지 <b>2~3주</b> 정도 여유 있게 기다려 주세요.
-    <span class="shipnote">🚚 배송비 <b>일반 5,000원 · 제주도 8,000원</b> — <b>2종 이상 + 상품 합계 100,000원 이상</b>이면 <b>무료배송</b>(제주는 +3,000원). 주소를 검색하면 제주도는 자동으로 계산됩니다.</span>
+  <div class="notice" id="notice">
+    <b>🎉 12차 신년특별판매</b> · 📅 <b>2027.01.08(금) 19:00 오픈</b><br>
+    ⏳ 선주문 후 제작(발송까지 <b>2~3주</b> 소요) · 줄자 거치대 품절 · 한정 수량으로 조기 마감될 수 있어요
+    <span class="shipnote">🎁 <b>세트 3종</b>은 <b>5,000원 할인 + 무료배송</b>(제주 +3,000원) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 120,000원 이상</b>일 때 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
   </div>
 
   <nav class="viewtabs" id="viewtabs" aria-label="상품 보기 전환">
@@ -374,21 +375,21 @@ body:has(#statsbar.on) .viewtabs{top:38px}
         <span class="vt-sub">지그 7종 한눈에</span>
       </button>
       <button type="button" class="vtab" id="vtab-sets" role="tab" aria-selected="false" aria-controls="sets" onclick="switchView('sets')">
-        <span class="vt-main">🎁 추천 세트 <b>4</b></span>
-        <span class="vt-sub">무료배송 + 5,000원 할인</span>
+        <span class="vt-main">🎁 추천 세트 <b>3</b></span>
+        <span class="vt-sub">5,000원 할인 + 무료배송</span>
       </button>
     </div>
   </nav>
 
   <section id="sets">
-    <h2>🎁 추천 세트 메뉴</h2>
-    <div class="sub">딱 맞는 조합으로 한 번에 담으세요. 세트마다 <b>무료배송 + 5,000원 할인</b>이 자동 적용됩니다.</div>
+    <h2>🎁 12차 추천 세트 3종</h2>
+    <div class="sub">스마트스토어와 같은 구성·가격입니다. 세트마다 <b>5,000원 할인 + 무료배송</b>이 자동 적용됩니다.</div>
     <div class="setgrid" id="setlist"></div>
   </section>
 
   <section id="products">
-    <h2>🧰 준크래프트 지그 7종</h2>
-    <div class="sub">장바구니에 담아 한 번에 주문하세요. 사진을 누르면 크게 볼 수 있어요.</div>
+    <h2>🧰 준크래프트 지그 단품 7종</h2>
+    <div class="sub">10차 정가 그대로(할인 없음) · 장바구니에 담아 한 번에 주문하세요. 사진을 누르면 크게 볼 수 있어요.</div>
     <div id="list"></div>
   </section>
 
@@ -396,7 +397,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
     <h2>🚚 배송 · A/S 안내</h2>
     <div class="sub">알아두면 좋은 것들</div>
     <div class="card" style="padding:18px;font-size:14.5px;line-height:1.8;color:var(--text2)">
-      <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운, 배송비 5,000원 (제주도 8,000원). <b>2종 이상 + 상품 합계 100,000원 이상</b>이면 무료배송(제주는 +3,000원). 주문 제작으로 출고까지 2~3주입니다.</div>
+      <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운. <b>세트가 포함되면 무료배송</b>(제주 +3,000원), <b>단품만</b> 담았을 때는 <b>총 수량 2개 이상 &amp; 상품 합계 120,000원 이상</b>이면 무료배송입니다(그 외 5,000원 · 제주 8,000원). 선주문 후 제작으로 출고까지 2~3주 걸립니다.</div>
       <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 반품비 5,000원 · 교환비 10,000원. 반품지는 경기도 안양시 동안구 경수대로544번길 32 입니다.</div>
       <div>🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
     </div>
@@ -429,22 +430,19 @@ body:has(#statsbar.on) .viewtabs{top:38px}
       <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
     </h3>
     <div class="help" id="h_order">
-      담은 상품 수량을 바꾸거나 지울 수 있어요. 아래에서
-      <b>계좌이체</b> 또는 <b>카드결제(스마트스토어)</b> 중 골라 주문하면 됩니다.
+      담은 상품 수량을 바꾸거나 지울 수 있어요. 주문서를 채우고 <b>주문 완료</b>를 누르면
+      주문이 바로 접수되고 입금 계좌가 나옵니다 — <b>계좌이체</b>로 입금해 주세요.
     </div>
     <div id="cartlist"></div>
     <div class="tot" id="tottop"></div>
 
     <div id="step1">
-      <div class="tabs">
-        <button id="tab-bank" class="on" onclick="setTab('bank')">💸 계좌이체 주문<br><small>입금 계좌 안내</small></button>
-        <button id="tab-card" onclick="setTab('card')">💳 카드결제<br><small>스마트스토어</small></button>
-      </div>
-
-      <div id="pane-bank">
         <div class="order">
-          <div class="f"><label>성함</label><input id="f_name" placeholder="홍길동"></div>
+          <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" placeholder="010-1234-5678"></div>
+          <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
+            <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
+          </div>
 
           <div class="f">
             <label>배송지 주소</label>
@@ -454,7 +452,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
             </div>
             <input id="f_addr_detail" placeholder="상세주소 (동·호수)" autocomplete="off">
             <div class="pcnote" id="pc_note"></div>
-            <div class="shipinfo">배송비 <b>일반 5,000원 · 제주도 8,000원</b> — 2종 이상 + 상품 합계 100,000원 이상이면 무료배송(제주는 +3,000원). 제주 주소는 자동으로 계산됩니다.</div>
+            <div class="shipinfo">배송비 <b>일반 5,000원 · 제주도 8,000원</b> — 세트 포함 시 무료배송, 단품만이면 <b>2개 이상 &amp; 12만 원 이상</b>일 때 무료배송(제주는 +3,000원). 제주 주소는 자동으로 계산됩니다.</div>
           </div>
 
           <div class="f"><label>현금영수증 <span class="q" onclick="toggleHelp('h_cash')">?</span></label>
@@ -468,15 +466,9 @@ body:has(#statsbar.on) .viewtabs{top:38px}
           </div>
           <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
           <div class="err" id="f_err"></div>
-          <button class="btn-main" onclick="confirmOrder()">✅ 주문 확정하고 입금 계좌 보기</button>
-          <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px">확정해도 바로 빠져나가는 게 아니에요 — 계좌·총액을 확인한 뒤 입금하시면 됩니다.</div>
+          <button class="btn-main" onclick="confirmOrder()">✅ 주문 완료</button>
+          <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px">주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.</div>
         </div>
-      </div>
-
-      <div id="pane-card" style="display:none">
-        <div class="sub">담은 상품의 스마트스토어 페이지로 바로 이동해 카드결제하세요. <b style="color:var(--text)">스마트스토어에서는 각 상품별로</b> 담아야 합니다.</div>
-        <div class="paylinks" id="cardlinks"></div>
-      </div>
     </div>
 
     <div id="step2" style="display:none">
@@ -484,6 +476,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
         <div class="big">🪚</div>
         <h4>주문이 접수되었습니다</h4>
         <div class="sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.</div>
+        <div class="shipstat ok" id="save_state" style="text-align:left;margin:10px 0 0"></div>
         <div class="acct">
           <div class="row"><span>입금 계좌</span><b>카카오뱅크 3333-37-0702785 (허준)</b></div>
           <div class="row"><span>주문자</span><span id="d_name"></span></div>
@@ -524,7 +517,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 /* ============ 상품 데이터 ============ */
 const STORE = 'https://smartstore.naver.com/junescraft/products/';
 const PRODUCTS = [
-  { id:'snapguide', name:'스냅가이드', pid:'13913851510', img:'assets/snapguide.jpg',
+  { id:'snapguide', name:'스냅가이드', pid:'13913851510', img:'assets/snapguide.webp',
     desc:'트리머(라우터)를 원터치로 고정하는 라운드 가이드',
     warn:'⚠️ <b>라운드 작업용 \'보쉬 KS 3000 + FSN SA 세트\' 줄자는 별도 구매입니다.</b><span class="warnsub">자주 품절되는 상품이라 보쉬 매장 백오더(예약주문)로 구매하실 수 있습니다(보쉬 고객센터 080-955-0909로 가까운 대리점 안내). 줄자 품절은 지그 본체 반품·환불 사유가 되지 않습니다.</span>',
     buy:{ url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000',
@@ -554,7 +547,7 @@ const PRODUCTS = [
       {label:'밀워키 M18 FTR-0X0', price:105000},
       {label:'디월트 DCW600N (+5,000원)', price:110000}
     ]},
-  { id:'spanguide', name:'스팬가이드 맥스', pid:'13947288196', img:'assets/spanguide.jpg',
+  { id:'spanguide', name:'스팬가이드 맥스', pid:'13947288196', img:'assets/spanguide.webp',
     desc:'미니 테이블쏘 확장대 슬라이딩 지그',
     feat:[
       '확장대를 1,000mm → 1,220mm까지 — 원장 재단이 가능해집니다',
@@ -575,7 +568,7 @@ const PRODUCTS = [
     ],
     ig:{ url:'https://www.instagram.com/reel/Dc0wCeGoHgS/', label:'미니폴더 + 1,220mm 재단 시연' },
     options:null, price:165000 },
-  { id:'levelholder', name:'레벨기용 거치대', pid:'13947631823', img:'assets/levelholder.jpg',
+  { id:'levelholder', name:'레벨기용 거치대', pid:'13947631823', img:'assets/levelholder.webp',
     desc:'봉·각재·창틀에 물리는 3D 거치대',
     feat:[
       '봉·각재·창틀·삼각대·테이블쏘 어디에나 물려 거치',
@@ -596,7 +589,7 @@ const PRODUCTS = [
     ],
     ig:{ url:'https://www.instagram.com/reel/DYHepgEP3xC/', label:'레벨기 거치대 사용 예시' },
     options:null, price:50000 },
-  { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.jpg',
+  { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.webp',
     desc:'테이블쏘 다리에 물려 쓰는 3D 고정대',
     warn:'⚠️ <b>풋스위치 버튼(본체)은 별도 구매가 필요합니다.</b><span class="warnsub">(이 상품은 고정대만 판매합니다 — 아래 구매처에서 풋스위치 버튼을 먼저 준비해 주세요. 버튼 크기가 71mm × 134mm보다 작으면 장착됩니다.)</span>',
     buy:{ url:'https://m.smartstore.naver.com/a9892456/products/5552504390',
@@ -622,7 +615,7 @@ const PRODUCTS = [
     ],
     ig:{ url:'https://www.instagram.com/reel/DYj77GbPGIz/', label:'풋스위치 고정대 사용' },
     options:null, price:45000 },
-  { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.jpg',
+  { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.webp',
     desc:'한 개로 도어리·문선·콘센트 타공',
     feat:[
       '문선 가이드 · 도어리 타공 · 콘센트 타공을 하나로',
@@ -645,7 +638,7 @@ const PRODUCTS = [
     ],
     ig:{ url:'https://www.instagram.com/reel/DfM3m8SI3hI/', label:'도어핏가이드 사용설명서' },
     options:null, price:32000 },
-  { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.jpg',
+  { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.webp',
     desc:'줄자 대신 레이저 측정기로 0.1mm 재단',
     warn:'⚠️ <b>거리측정기 본체는 별도 구매가 필요합니다 (알리익스프레스).</b><span class="warnsub">(이 상품은 부착 키트만 판매합니다 — 아래 구매처에서 마그네틱 2m 거리측정기를 준비해 주세요.)</span>',
     buy:{ url:'https://ko.aliexpress.com/item/1005005308138581.html',
@@ -672,7 +665,7 @@ const PRODUCTS = [
       { url:'https://www.instagram.com/reel/Dc0wCeGoHgS/', label:'스판가이드와 함께 쓰는 모습' }
     ],
     options:null, price:30000 },
-  { id:'flatguide', name:'플랫가이드', pid:'13947707106', img:'assets/flatguide.jpg',
+  { id:'flatguide', name:'플랫가이드', pid:'13947707106', img:'assets/flatguide.webp',
     desc:'테이블쏘 마이터 슬롯을 평평하게',
     feat:[
       '테이블쏘 마이터 슬롯을 평평하게 메워 조기대가 덜컹거리지 않게',
@@ -694,21 +687,12 @@ const PRODUCTS = [
 ];
 
 /* ============ 추천 세트 데이터 ============ */
-/* 세트 가격 = 구성 상품 정가 합계 − 5,000원 (SET_DISCOUNT). 모든 세트는 2종 이상·10만 원 이상이라 무료배송 조건도 자동 충족됩니다. */
+/* 세트 가격 = 구성 상품 정가 합계 − 5,000원 (SET_DISCOUNT). 12차는 세트 3종(미니 4종 풀세트·현장 베스트 2종·도어·마감 2종)이다. */
 const SET_DISCOUNT = 5000;
 const SETS = [
-  { id:'mini3', emoji:'🪚', name:'슈나이더 미니 3종 세트',
-    desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트',
-    why:'원장 재단(스판) + 발로 안전 제어(풋스위치) + 줄자 없이 치수 확인(거리측정기)까지 <b>세 가지가 한 흐름으로 맞물려</b> 미니폴더 작업 속도가 배로 빨라집니다.',
-    note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
-    links:[
-      {url:'https://m.smartstore.naver.com/a9892456/products/5552504390', label:'🔗 풋스위치 본체 구매처'},
-      {url:'https://ko.aliexpress.com/item/1005005308138581.html', label:'🔗 거리측정기 본체 구매처'}
-    ],
-    parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'}] },
   { id:'mini4', emoji:'🪚', name:'슈나이더 미니 4종 풀세트',
     desc:'스팬가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
-    why:'위 3종에 마이터 슬롯 걸림을 잡아주는 <b>플랫가이드</b>까지 더해, 슈나이더 미니폴더에 쓰는 지그를 <b>한 번에 풀세팅</b>하고 추가 택배비 없이 끝내는 구성입니다.',
+    why:'원장 재단(스판) + 발로 안전 제어(풋스위치) + 줄자 없이 치수 확인(거리측정기) + 마이터 슬롯 평탄화(플랫)까지 — 슈나이더 미니폴더에 쓰는 지그를 <b>한 번에 풀세팅</b>하는 구성입니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
     links:[
       {url:'https://m.smartstore.naver.com/a9892456/products/5552504390', label:'🔗 풋스위치 본체 구매처'},
@@ -723,18 +707,18 @@ const SETS = [
       {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
     ],
     parts:[{id:'snapguide', brand:true},{id:'spanguide'}] },
-  { id:'door3', emoji:'🚪', name:'도어·마감 3종 세트',
-    desc:'스냅가이드 + 도어핏가이드 + 플랫가이드',
-    why:'문틀·도어다리·콘센트 타공(도어핏)과 트리머(스냅) 마감에 테이블쏘 평탄화(플랫)까지, <b>마감 현장에서 실제로 가장 많이 같이 담는 조합</b>입니다.',
+  { id:'door2', emoji:'🚪', name:'도어·마감 2종 세트',
+    desc:'스냅가이드 + 도어핏가이드',
+    why:'문틀·도어다리·콘센트 타공(도어핏)과 트리머 마감(스냅)을 한 번에 — <b>마감 현장에서 실제로 가장 많이 같이 담는 2종 조합</b>입니다.',
     warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
     links:[
       {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
     ],
-    parts:[{id:'snapguide', brand:true},{id:'doorfit'},{id:'flatguide'}] }
+    parts:[{id:'snapguide', brand:true},{id:'doorfit'}] }
 ];
 const SHORT = { snapguide:'스냅가이드', spanguide:'스팬가이드 맥스', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
 const thumbOf = p => 'assets/thumbs/' + p.id + '.jpg';
-const mobileImgOf = p => 'assets/m/' + p.id + '.jpg';
+const mobileImgOf = p => 'assets/m/' + p.id + '.webp';
 function optLabel(o){ return o.label.replace(/\s*\(\+[\d,]+원\)\s*$/,''); }
 function setParts(s, oi){
   return s.parts.map(part=>{
@@ -751,15 +735,13 @@ function setPrice(s, oi){ return setRegular(s, oi) - SET_DISCOUNT; }
 /* cart = { "productId::optionIndex": qty } */
 let cart = {};
 
-/* [2단계 연동 지점] 구글 시트 실시간 적재:
-   Apps Script 웹앱 URL을 여기에 넣으면 주문 확정 시 JSON으로 자동 전송됩니다.
-   payload = {name, phone, address, jeju, receipt, receiptValue, memo,
-              items:[{id,name,option,qty,unitPrice}], goodsTotal, shipping, total, orderedAt} */
-const ORDER_ENDPOINT = null; // 예: 'https://script.google.com/macros/s/…/exec'
+/* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
+   Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
+const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDyFS1qoVXrIR2IIMvzZWnG7sxlnzCDV8pA8W65mrs8UJpSjgoVHcOXlpJXr3Uck2G/exec';
 
 const won = n => (n == null ? 0 : n).toLocaleString('ko-KR') + '원';
 const SHIP = 5000, SHIP_JEJU = 8000, SHIP_JEJU_FREE = 3000;
-const FREE_SHIP_MIN = 100000, FREE_SHIP_TYPES = 2;
+const FREE_SHIP_MIN = 120000, FREE_SHIP_QTY = 2;
 
 function itemInfo(key){
   // 세트 키: 'SET__<세트id>::<스냅가이드 옵션번호>'
@@ -802,15 +784,20 @@ function addrDetail(){ return (document.getElementById('f_addr_detail').value ||
 function fullAddress(){ return (addrBase() + ' ' + addrDetail()).trim(); }
 /* 주소에 제주(제주시·서귀포 포함)가 들어 있으면 제주 배송비 */
 function isJeju(){ return /제주|서귀포/.test(addrBase()); }
-/* 무료배송: 서로 다른 상품 2종 이상 + 할인 후 상품 합계 100,000원 이상 */
-function freeShipEligible(){ return cartCount() > 0 && cartTypes() >= FREE_SHIP_TYPES && goodsTotal() >= FREE_SHIP_MIN; }
+/* 무료배송(2026-12-17 확정): 세트가 하나라도 있으면 무료 / 단품만이면 총 수량 2개 이상 + 상품 합계 120,000원 이상 */
+function hasSet(){ for(const k in cart){ if(cart[k] && k.indexOf('SET__')===0) return true; } return false; }
+function freeShipEligible(){
+  if(!cartCount()) return false;
+  if(hasSet()) return true;
+  return cartCount() >= FREE_SHIP_QTY && goodsTotal() >= FREE_SHIP_MIN;
+}
 function freeShipHint(){
-  const needTypes = Math.max(0, FREE_SHIP_TYPES - cartTypes());
+  const needQty = Math.max(0, FREE_SHIP_QTY - cartCount());
   const needAmt = Math.max(0, FREE_SHIP_MIN - goodsTotal());
   const parts = [];
-  if(needTypes > 0) parts.push(needTypes + '종 더 담기');
-  if(needAmt > 0) parts.push(won(needAmt) + ' 더 담기');
-  return parts.join(' + ');
+  if(needQty > 0) parts.push(needQty + '개 더');
+  if(needAmt > 0) parts.push(won(needAmt) + ' 더');
+  return parts.join(' & ');
 }
 /* 무료배송이면 기본 5,000원 면제 — 제주도는 추가 3,000원만 */
 function shipFee(){
@@ -888,35 +875,14 @@ function renderCart(){
     ? (isJeju() ? '배송비 <small style="color:#047857;font-weight:800">무료배송</small> (제주 +3,000원)' : '배송비 <small style="color:#047857;font-weight:800">무료배송</small>')
     : (isJeju() ? '배송비 (제주도)' : '배송비 <small style="color:var(--muted)">일반 5,000원 · 제주 8,000원</small>');
   const shipStat = !n ? '' : (free
-    ? `<div class="shipstat ok">✓ 무료배송 적용됨 (2종 이상 · 10만 원 이상)${isJeju() ? ' · 제주 +3,000원' : ''}</div>`
-    : `<div class="shipstat">🚚 무료배송까지 ${freeShipHint()} (2종 이상 · 10만 원 이상)</div>`);
+    ? `<div class="shipstat ok">✓ ${hasSet() ? '세트 무료배송 적용됨' : '무료배송 적용됨 (단품 2개 이상 · 12만 원 이상)'}${isJeju() ? ' · 제주 +3,000원' : ''}</div>`
+    : `<div class="shipstat">🚚 무료배송까지 <b>${freeShipHint()}</b> 담으면 무료배송 (단품 2개 이상 · 12만 원 이상)</div>`);
   document.getElementById('tottop').innerHTML = `
     <div class="row"><span>상품 합계</span><span>${won(gross)}</span></div>
     ${disc ? `<div class="row disc"><span>세트 할인</span><span>−${won(disc)}</span></div>` : ''}
     <div class="row"><span>${sfLabel}</span><span>${n?won(sf):'—'}</span></div>
     ${shipStat}
     <div class="row grand"><span>총 결제금액</span><span>${won(gt+sf)}</span></div>`;
-  /* 카드결제(스마트스토어) 링크: 세트는 구성 상품을 펼쳐 보여 주고 중복은 한 번만 */
-  const cardRows = [];
-  if(n){
-    const seen = new Set();
-    Object.keys(cart).forEach(k=>{
-      const i = itemInfo(k);
-      const parts = i.set ? i.parts : [{ p:i.p, opt:i.opt }];
-      parts.forEach(x=>{
-        const ck = x.p.id + '::' + (x.opt ? optLabel(x.opt) : '');
-        if(seen.has(ck)) return;
-        seen.add(ck);
-        cardRows.push(cardRow(x.p, x.opt));
-      });
-    });
-  } else {
-    PRODUCTS.forEach(p=>cardRows.push(cardRow(p, null)));
-  }
-  const hasSet = Object.keys(cart).some(k=>itemInfo(k).set);
-  document.getElementById('cardlinks').innerHTML = (hasSet
-    ? `<div class="shipstat" style="margin:0 0 10px">🎁 세트 할인·무료배송은 이 사이트의 계좌이체 주문에 자동 적용됩니다. 스마트스토어에서는 구성 상품을 하나씩 담아 주세요.</div>`
-    : '') + cardRows.join('') + `<div class="sub" style="margin-top:6px">🛒 스마트스토어 전체 보기: <a href="${STORE.replace('/products/','')}" target="_blank" rel="noopener">smartstore.naver.com/junescraft</a></div>`;
   document.getElementById('d_goods').textContent = won(gross);
   const dDiscRow = document.getElementById('d_disc_row');
   if(dDiscRow){ dDiscRow.style.display = disc ? '' : 'none'; document.getElementById('d_disc').textContent = '−' + won(disc); }
@@ -926,12 +892,11 @@ function renderCart(){
   document.getElementById('d_total').textContent = won(gt + sf);
 }
 function cardRow(p, opt){
-  /* 옵션이 있는 상품은 p.price가 없으므로 첫 옵션 가격을 씁니다 (빈 장바구니일 때 오류 방지) */
+  /* (12차부터 스마트스토어 카드결제 링크는 쓰지 않는다 — 계좌이체 주문서 중심) */
   const unit = opt ? opt.price : (p.price != null ? p.price : (p.options ? p.options[0].price : 0));
-  return `<div class="citem" onclick="window.open('${STORE}${p.pid}','_blank')">
+  return `<div class="citem">
     <img src="${thumbOf(p)}" alt="${p.name}">
     <div class="n">${p.name}${opt?`<small>${opt.label}</small>`:''}<small>${won(unit)}</small></div>
-    <span class="go">💳 결제 →</span>
   </div>`;
 }
 
@@ -1026,7 +991,7 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
       </details>
       <div class="prow">
         <span class="price">${won(p.options ? p.options[0].price : p.price)}${p.options?' <small>부터</small>':''}</span>
-        <span class="ship">· 배송비 5,000원 (제주 8,000원) · 2종 이상 10만 원 이상 무료배송</span>
+        <span class="ship">· 세트 포함 또는 단품 2개 이상 &amp; 12만 원 이상이면 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
       </div>
       ${p.options ? `<div class="opt">
         <label>기종 선택 <span class="q" onclick="toggleHelp('h_${p.id}')">?</span></label>
@@ -1035,7 +1000,6 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
       </div>` : ''}
       <div class="btns">
         <button class="btn btn-cart" id="bar-${p.id}" onclick="addToCart('${p.id}', ${p.options ? `Number(document.getElementById('sel-${p.id}').value)` : '0'})">🧺 장바구니 담기</button>
-        <a class="btn btn-store" href="${STORE}${p.pid}" target="_blank" rel="noopener">💳 카드결제<br><small>(스마트스토어)</small></a>
       </div>
       ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
     </div>
@@ -1051,12 +1015,6 @@ function closeModal(){
   document.getElementById('step1').style.display='';
   document.getElementById('step2').style.display='none';
 }
-function setTab(t){
-  document.getElementById('tab-bank').classList.toggle('on', t==='bank');
-  document.getElementById('tab-card').classList.toggle('on', t==='card');
-  document.getElementById('pane-bank').style.display = t==='bank' ? '' : 'none';
-  document.getElementById('pane-card').style.display = t==='card' ? '' : 'none';
-}
 function receiptChanged(){
   const v = document.getElementById('f_receipt').value;
   const inp = document.getElementById('f_receipt_val');
@@ -1068,22 +1026,30 @@ function orderPayload(){
     const i = itemInfo(k);
     if(i.set) return {id:'set-' + i.set.id, name:i.set.name, option:i.opt ? optLabel(i.opt) : null, set:true,
       parts:i.parts.map(x=>x.p.name + (x.opt ? ' (' + optLabel(x.opt) + ')' : '')),
-      qty:cart[k], unitPrice:i.unit, salePrice:i.sale, setDiscount:SET_DISCOUNT * cart[k], amount:i.unit * cart[k]};
-    return {id:i.p.id, name:i.p.name, option:i.opt?i.opt.label:null, qty:cart[k], unitPrice:i.unit, amount:i.unit*cart[k]};
+      qty:cart[k], unitPrice:i.sale, regular:i.unit, setDiscount:SET_DISCOUNT * cart[k], amount:i.sale * cart[k]};
+    return {id:i.p.id, name:i.p.name, option:i.opt?optLabel(i.opt):null, qty:cart[k], unitPrice:i.unit, amount:i.unit*cart[k]};
   });
   const r = document.getElementById('f_receipt').value;
   const gross = grossTotal(), disc = setDiscountTotal(), gt = goodsTotal(), sf = shipFee();
-  return {
+  const o = {
     name: document.getElementById('f_name').value.trim(),
     phone: document.getElementById('f_phone').value.trim(),
-    address: fullAddress(),
-    jeju: isJeju(),
+    insta: document.getElementById('f_insta').value.trim(),
+    addrBase: addrBase(), addrDetail: addrDetail(), address: fullAddress(), jeju: isJeju(),
     receipt: r, receiptValue: r==='none' ? '' : document.getElementById('f_receipt_val').value.trim(),
     memo: document.getElementById('f_memo').value.trim(),
-    items, goodsRegular: gross, setDiscount: disc, goodsTotal: gt,
+    items, qty: cartCount(), summary: '', goodsRegular: gross, setDiscount: disc, goodsTotal: gt,
     freeShipping: freeShipEligible(), shipping: sf, total: gt + sf,
     orderedAt: new Date().toISOString()
   };
+  o.summary = itemsSummary(o);
+  return o;
+}
+function itemsSummary(o){
+  return o.items.map(i=>{
+    const opt = i.option ? '(' + i.option.replace(/\s*\(\+[\d,]+원\)\s*$/,'') + ')' : '';
+    return i.name + opt + ' x' + i.qty + ' = ' + (i.amount||0).toLocaleString('ko-KR') + '원';
+  }).join(' / ');
 }
 function orderText(o){
   const lines = o.items.map(i=>{
@@ -1096,6 +1062,7 @@ function orderText(o){
   return `【준크래프트 주문서】
 성함: ${o.name}
 연락처: ${o.phone}
+인스타: ${o.insta || '-'}
 주소: ${o.address}
 현금영수증: ${o.receipt==='none'?'미신청':(o.receipt==='income'?'소득공제용 ':'지출증빙용 ')+o.receiptValue}
 ${o.memo?'요청사항: '+o.memo+'\n':''}
@@ -1110,21 +1077,38 @@ ${o.setDiscount?`세트 할인: -${o.setDiscount.toLocaleString()}원
 입금 계좌: 카카오뱅크 3333-37-0702785 (허준)`;
 }
 let lastOrder = null;
+function makeOrderNo(){ return 'H' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random()*90+10); }
+async function saveOrder(o){
+  if(!ORDER_ENDPOINT) return {state:'off'};
+  o.orderNo = makeOrderNo();
+  try{
+    await fetch(ORDER_ENDPOINT, { method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({type:'order'}, o)) });
+  }catch(e){ return {state:'fail', orderNo:o.orderNo}; }
+  /* 시트에 실제로 들어갔는지 접수번호로 확인 (Apps Script doGet) */
+  for(let i=0;i<3;i++){
+    try{
+      const r = await fetch(ORDER_ENDPOINT + '?check=' + encodeURIComponent(o.orderNo), { cache:'no-store' });
+      if(r.ok){ const j = await r.json(); if(j && j.found) return {state:'ok', orderNo:o.orderNo, row:j.row}; }
+    }catch(e){ /* 확인 실패는 접수 실패가 아니다 */ }
+    await new Promise(res=>setTimeout(res, 1000));
+  }
+  return {state:'sent', orderNo:o.orderNo};
+}
 async function confirmOrder(){
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
-  if(!o.name){ err.textContent='성함을 적어 주세요.'; err.style.display='block'; return; }
+  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
   if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
   if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
   if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
   err.style.display='none';
   lastOrder = o;
-  /* [2단계 연동 지점] 구글 시트 자동 적재 — ORDER_ENDPOINT 설정 시 자동 전송 */
-  if(ORDER_ENDPOINT){
-    try{
-      await fetch(ORDER_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({type:'order', ...o}) });
-    }catch(e){ /* 전송 실패 시에도 주문 확인 화면은 그대로 보여 줍니다 */ }
-  }
+  const btn = document.querySelector('#step1 .btn-main');
+  if(btn){ btn.disabled = true; btn.textContent = '주문서 접수 중…'; }
+  const res = await saveOrder(o);
+  if(btn){ btn.disabled = false; btn.textContent = '✅ 주문 완료'; }
   window.__lastOrder = o; // 연동/기록용
   document.getElementById('d_name').textContent = o.name;
   document.getElementById('d_goods').textContent = won(o.goodsRegular);
@@ -1135,6 +1119,15 @@ async function confirmOrder(){
     : won(o.shipping) + (o.jeju ? ' (제주)' : '');
   document.getElementById('d_total').textContent = won(o.total);
   document.getElementById('ordertxt').textContent = orderText(o);
+  const sv = document.getElementById('save_state');
+  if(sv){
+    sv.style.display = '';
+    sv.style.background = ''; sv.style.borderColor = ''; sv.style.color = '';
+    if(res.state === 'ok'){ sv.className='shipstat ok'; sv.innerHTML = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
+    else if(res.state === 'sent'){ sv.className='shipstat ok'; sv.innerHTML = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
+    else if(res.state === 'fail'){ sv.className='shipstat'; sv.style.background='#fef2f2'; sv.style.borderColor='#fca5a5'; sv.style.color='#7f1d1d'; sv.innerHTML='⚠️ 자동 접수가 안 됐어요 — 아래 <b>💬 문자로 주문서 보내기</b>를 눌러 주세요'; }
+    else { sv.style.display='none'; }
+  }
   document.getElementById('step1').style.display='none';
   document.getElementById('step2').style.display='';
 }
