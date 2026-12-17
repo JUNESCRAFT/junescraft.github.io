@@ -14,5 +14,9 @@
 <body>
   <div class="bar">iPhone 390 × 844 미리보기</div>
   <div class="phone"><iframe src="./index.html?preview=390&stats=off" title="준크래프트 12차 주문서 390px 미리보기"></iframe></div>
+  <script>
+    /* 캐시에 걸린 예전 화면이 아닌 지금 배포본을 보도록 매번 새 주소로 엽니다 */
+    document.querySelector('iframe').src = './index.html?preview=390&stats=off&t=' + Date.now();
+  </script>
 </body>
 </html>
