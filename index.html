@@ -184,8 +184,17 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .done h4{font-size:18px;margin-top:8px;letter-spacing:-.03em}
 .acct{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px;margin:16px 0;text-align:left}
 .acct .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;line-height:1.6}
-.acct .row span:first-child{color:var(--muted)}
+.acct .row span:first-child{color:var(--muted);white-space:nowrap}
 .acct .row b{color:var(--amber-dark)}
+.acct .acctval{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
+.acct .acctval b{white-space:nowrap}
+.acct .acct-copy{font-family:inherit;font-size:12px;font-weight:800;color:var(--amber-dark);background:#fff;border:1px solid var(--amber-line);border-radius:8px;padding:4px 9px;cursor:pointer;white-space:nowrap;line-height:1.5}
+.acct .acct-copy:active{background:var(--amber-soft)}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn-main:disabled:active{background:var(--amber)}
+.btn-cart:disabled,.btn:disabled{background:#a8a29e;color:#fff;box-shadow:none;cursor:not-allowed;transform:none}
+.sub.locknote{color:var(--amber-dark);font-weight:800}
+.depname{display:block;margin-top:3px;color:var(--amber-dark);font-weight:700}
 .ordertxt{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:13px;font-size:13px;line-height:1.7;color:var(--text2);text-align:left;white-space:pre-wrap;font-family:inherit;max-height:190px;overflow:auto}
 
 /* 주소 입력 */
@@ -419,7 +428,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 <main class="wrap">
   <div class="notice" id="notice">
     <b>🎉 12차 신년특별판매</b> · 📅 <b>2027.01.08(금) 19:00 오픈</b><br>
-    ⏳ 선주문 후 제작(발송까지 <b>2~3주</b> 소요) · 줄자 거치대 품절 · 한정 수량으로 조기 마감될 수 있어요
+    ⏳ 선주문 후 제작(발송까지 <b>2~3주</b> 소요) · 한정 수량으로 조기 마감될 수 있어요
     <span class="shipnote">🎁 <b>세트 3종</b>은 <b>5,000원 할인 + 무료배송</b>(제주 +3,000원) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 120,000원 이상</b>일 때 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
   </div>
 
@@ -552,10 +561,10 @@ body:has(#statsbar.on) .viewtabs{top:38px}
       <div class="done">
         <div class="big">🪚</div>
         <h4 id="done_title">주문이 접수되었습니다</h4>
-        <div class="sub" id="done_sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.</div>
+        <div class="sub" id="done_sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span></div>
         <div class="shipstat ok" id="save_state" style="text-align:left;margin:10px 0 0"></div>
         <div class="acct">
-          <div class="row"><span>입금 계좌</span><b>카카오뱅크 3333-37-0702785 (허준)</b></div>
+          <div class="row"><span>입금 계좌</span><span class="acctval"><b>카카오뱅크 3333-37-0702785 (허준)</b><button type="button" class="acct-copy" id="acct_copy" onclick="copyAccount()">계좌 복사</button></span></div>
           <div class="row"><span>주문자</span><span id="d_name"></span></div>
           <div class="row"><span>상품 합계</span><span id="d_goods"></span></div>
           <div class="row" id="d_disc_row" style="display:none"><span>세트 할인</span><span id="d_disc"></span></div>
@@ -820,6 +829,74 @@ let cancelArm = null;                           // '주문 취소' 두 번 누�
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
 const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDyFS1qoVXrIR2IIMvzZWnG7sxlnzCDV8pA8W65mrs8UJpSjgoVHcOXlpJXr3Uck2G/exec';
 
+/* ============ 12차 판매 오픈·마감·품절 스위치 ============ */
+/* 오픈 전에는 장바구니 담기·금액 계산·미리보기·내 주문 조회/수정이 그대로 되고,
+   주문서 모달의 [✅ 주문 완료] 버튼만 잠근다. 오픈 시각이 지나면 자동으로 풀린다. */
+const OPEN_AT = '2027-01-08T19:00:00+09:00';   // 2027.01.08(금) 19:00 오픈
+const SALE_CLOSED = false;                     // true = 전체 공구 마감(주문 완료 버튼 잠김)
+const SOLD_OUT_IDS = new Set();                // 품절로 막을 상품/세트 id (예: new Set(['snapguide', 'mini4']))
+const OPEN_LOCK_MSG = '📅 2027.01.08(금) 19:00 오픈 후 주문 가능합니다';
+const SALE_CLOSED_MSG = '🚫 이번 공구는 마감되었습니다. 다음 공구를 기다려 주세요.';
+const ORDER_NOTE_DEFAULT = '주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.';
+const ACCOUNT_NUMBER = '3333-37-0702785';      // 계좌 복사 버튼이 복사하는 번호만
+function isOwnerMode(){
+  try{ if(new URLSearchParams(location.search).get('stats') === 'june8404') return true; }catch(e){}
+  try{ return localStorage.getItem('jc_owner_v1') === '1'; }catch(e){ return false; }
+}
+function saleLocked(){
+  if(SALE_CLOSED) return true;
+  if(isOwnerMode()) return false;   // 사장님 모드(?stats=june8404)는 테스트할 수 있게 예외
+  const t = Date.parse(OPEN_AT);
+  return !isNaN(t) && Date.now() < t;
+}
+function isSoldOut(id){
+  if(!id) return false;
+  return SOLD_OUT_IDS.has(id) || SOLD_OUT_IDS.has('SET__' + id);
+}
+function orderLockMessage(){
+  if(SALE_CLOSED) return SALE_CLOSED_MSG;
+  if(saleLocked()) return OPEN_LOCK_MSG;
+  return '';
+}
+function applyOrderLock(){
+  const btn = document.getElementById('order_main_btn');
+  const note = document.getElementById('order_main_note');
+  if(!btn || !note) return;
+  if(editingOrder){ btn.disabled = false; return; }   // 내 주문 수정 저장은 오픈 전에도 그대로
+  const msg = orderLockMessage();
+  if(msg){
+    btn.disabled = true;
+    btn.textContent = SALE_CLOSED ? '🚫 공구 마감' : '✅ 주문 완료';
+    note.textContent = msg;
+    note.classList.add('locknote');
+  } else {
+    btn.disabled = false;
+    btn.textContent = '✅ 주문 완료';
+    note.textContent = ORDER_NOTE_DEFAULT;
+    note.classList.remove('locknote');
+  }
+}
+function scheduleOpenUnlock(){
+  const t = Date.parse(OPEN_AT);
+  if(isNaN(t)) return;
+  const ms = t - Date.now();
+  if(ms > 0 && ms < 2147000000) setTimeout(()=>{ try{ applyOrderLock(); }catch(e){} }, ms + 200);
+}
+function copyAccount(){
+  const done = ()=>toast('계좌번호를 복사했어요');
+  const fallback = ()=>{
+    const ta = document.createElement('textarea');
+    ta.value = ACCOUNT_NUMBER; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ACCOUNT_NUMBER).then(done).catch(()=>{ fallback(); done(); });
+  } else { fallback(); done(); }
+}
+
 const won = n => (n == null ? 0 : n).toLocaleString('ko-KR') + '원';
 const SHIP = 5000, SHIP_JEJU = 8000, SHIP_JEJU_FREE = 3000;
 const FREE_SHIP_MIN = 120000, FREE_SHIP_QTY = 2;
@@ -911,6 +988,7 @@ function takePick(k){
   return n;
 }
 function addToCart(id, oi, n){
+  if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
   const key = id + '::' + oi;
   const q = Math.max(1, Number(n) || 1);
   cart[key] = (cart[key]||0) + q;
@@ -946,6 +1024,7 @@ function changeCartOpt(key, val){
   renderCart();
 }
 function addSet(sid){
+  if(isSoldOut(sid)){ toast('품절된 상품이에요.'); return; }
   const s = SETS.find(x=>x.id===sid);
   const sel = document.getElementById('setsel-' + sid);
   const oi = sel ? Number(sel.value) : 0;
@@ -1031,6 +1110,7 @@ function renderSets(){
   const box = document.getElementById('setlist');
   if(!box) return;
   box.innerHTML = SETS.map(s=>{
+    const so = isSoldOut(s.id);
     const brandPart = s.parts.find(x=>x.brand);
     const brandOpts = brandPart ? PRODUCTS.find(p=>p.id===brandPart.id).options : null;
     const disc = setRegular(s,0) - setPrice(s,0);
@@ -1062,7 +1142,7 @@ function renderSets(){
             <span id="pq-s-${s.id}">1</span>
             <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기">+</button>
           </div>
-          <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button>
+          <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 세트 담기'}</button>
         </div>
       </div>
     </div>`;
@@ -1077,7 +1157,7 @@ function updateSetPrice(sid){
   const perk = document.getElementById('setperk-' + sid);
   if(perk) perk.textContent = won(setRegular(s, oi) - setPrice(s, oi)) + ' 할인 · 무료배송';
   const b = document.getElementById('setbtn-' + sid);
-  if(b) b.textContent = '🧺 세트 담기';
+  if(b && !isSoldOut(sid)) b.textContent = '🧺 세트 담기';
 }
 renderSets();
 
@@ -1107,6 +1187,7 @@ try{ showView(location.hash === '#sets' ? 'sets' : 'products'); }catch(e){}
 /* ============ 상품 목록 렌더 ============ */
 document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
   const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
+  const so = isSoldOut(p.id);
   return `
   <div class="card" id="card-${p.id}">
     <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><picture><source media="(max-width:640px)" srcset="${mobileImgOf(p)}"><img src="${p.img}" alt="${p.name}" loading="lazy"></picture></div>
@@ -1137,7 +1218,7 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
           <span id="pq-p-${p.id}">1</span>
           <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기">+</button>
         </div>
-        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')">🧺 장바구니 담기</button>
+        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
       </div>
       ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
     </div>
@@ -1153,6 +1234,7 @@ function showStep(which){
 function openModal(step){
   renderCart(); document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden';
   showStep(step === 'lookup' ? 'lookup' : 'step1');
+  applyOrderLock();
   if(step === 'lookup') setTimeout(()=>{ const n = document.getElementById('l_name'); if(n) n.focus(); }, 80);
 }
 function closeModal(){
@@ -1422,6 +1504,7 @@ function startEdit(o){
   document.getElementById('f_receipt_val').value = rc.val || '';
   document.getElementById('edit_no').textContent = o.orderNo;
   document.getElementById('editbar').style.display = '';
+  document.getElementById('order_main_btn').disabled = false;
   document.getElementById('order_main_btn').textContent = '💾 수정 저장';
   document.getElementById('order_main_note').textContent = '수정 저장을 누르면 기존 접수번호의 주문이 바뀌고, 새 주문이 추가되지는 않아요.';
   const ferr = document.getElementById('f_err'); if(ferr) ferr.style.display = 'none';
@@ -1433,8 +1516,7 @@ function startEdit(o){
 function cancelEdit(){
   editingOrder = null; editingAuth = null;
   document.getElementById('editbar').style.display = 'none';
-  document.getElementById('order_main_btn').textContent = '✅ 주문 완료';
-  document.getElementById('order_main_note').textContent = '주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.';
+  applyOrderLock();
   cart = {};
   renderCart();
   showStep('step1');
@@ -1444,6 +1526,11 @@ function receiptChanged(){
   const inp = document.getElementById('f_receipt_val');
   inp.style.display = v==='none' ? 'none' : '';
   inp.placeholder = v==='expense' ? '사업자번호 (예: 782-65-00737)' : '휴대폰번호 (예: 010-1234-5678)';
+  /* 소득공제용을 골랐을 때 번호 칸이 비어 있으면 위 연락처 입력값을 채워 넣는다(직접 고칠 수 있음) */
+  if(v === 'income' && !inp.value.trim()){
+    const ph = (document.getElementById('f_phone').value || '').trim();
+    if(ph) inp.value = ph;
+  }
 }
 function orderPayload(){
   const items = Object.keys(cart).map(k=>{
@@ -1542,6 +1629,7 @@ function showDone(o, stateHtml, stateClass){
 }
 async function confirmOrder(){
   if(editingOrder) return submitUpdate();
+  if(saleLocked()){ applyOrderLock(); return; }
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
   if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
@@ -1553,9 +1641,9 @@ async function confirmOrder(){
   const btn = document.getElementById('order_main_btn') || document.querySelector('#step1 .btn-main');
   if(btn){ btn.disabled = true; btn.textContent = '주문서 접수 중…'; }
   const res = await saveOrder(o);
-  if(btn){ btn.disabled = false; btn.textContent = '✅ 주문 완료'; }
+  applyOrderLock();
   document.getElementById('done_title').textContent = '주문이 접수되었습니다';
-  document.getElementById('done_sub').textContent = '아래 계좌로 입금해 주시면 제작에 들어갑니다.';
+  document.getElementById('done_sub').innerHTML = '아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span>';
   let html = '', cls = 'shipstat ok';
   if(res.state === 'ok'){ html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
   else if(res.state === 'sent'){ html = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
@@ -1599,12 +1687,11 @@ async function submitUpdate(){
   lastOrder = o;
   editingOrder = null; editingAuth = null;
   document.getElementById('editbar').style.display = 'none';
-  document.getElementById('order_main_btn').textContent = '✅ 주문 완료';
-  document.getElementById('order_main_note').textContent = '주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.';
+  applyOrderLock();
   cart = {};
   renderCart();
   document.getElementById('done_title').textContent = '주문이 수정되었습니다';
-  document.getElementById('done_sub').textContent = '수정한 내용으로 주문서가 업데이트되었어요. 아래 계좌로 입금해 주시면 제작에 들어갑니다.';
+  document.getElementById('done_sub').innerHTML = '수정한 내용으로 주문서가 업데이트되었어요. 아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span>';
   showDone(o, '✅ 주문이 수정되었습니다 · 접수번호 <b>' + origNo + '</b>', 'shipstat ok');
 }
 function copyOrder(){
@@ -1791,6 +1878,8 @@ async function loadStats(){
 
 /* ============ 시작 ============ */
 try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계를 막지 않게 */ }
+try{ applyOrderLock(); scheduleOpenUnlock(); }catch(e){}
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} } });
 
 (function initVisits(){
   try{
