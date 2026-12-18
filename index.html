@@ -197,6 +197,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .btn-ghost{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--text2);border-radius:13px;padding:14px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:9px}
 .btn-ghost:hover{border-color:var(--amber);color:var(--amber-dark)}
 .err{color:#b91c1c;font-size:13px;margin:4px 0 10px;display:none;font-weight:600}
+/* 전화번호 자동 하이픈 · 형식 안내 */
+.phone-hint{color:var(--muted);font-size:12px;font-weight:600;line-height:1.45;margin-top:5px;letter-spacing:-.01em}
+.phone-hint:empty{display:none}
+.phone-hint.bad{color:#b91c1c;font-weight:700}
+.order input.bad,.order input.bad:focus{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important;background:#fffafa!important}
 .paylinks .citem{cursor:pointer}
 .paylinks .citem:hover{border-color:var(--amber)}
 .paylinks .go{color:var(--amber);font-weight:800;font-size:13.5px;white-space:nowrap}
@@ -583,7 +588,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
       <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.</div>
       <div class="order">
         <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
-        <div class="f"><label>연락처 (하이픈 유무 상관없음)</label><input id="l_phone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="off"></div>
+        <div class="f"><label>연락처 (하이픈 없이 숫자만 쳐도 돼요)</label><input id="l_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="off"><div class="phone-hint" id="l_phone_hint"></div></div>
         <div class="err" id="l_err"></div>
         <button class="btn-main" id="l_btn" onclick="doLookup()">🔍 주문 찾기</button>
         <button class="btn-ghost" onclick="closeLookup()">← 돌아가기</button>
@@ -611,7 +616,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
         </div>
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
-          <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" placeholder="010-1234-5678"></div>
+          <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
             <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
           </div>
@@ -633,7 +638,8 @@ body:has(#statsbar.on) .viewtabs{top:38px}
               <option value="income">소득공제용 (휴대폰번호)</option>
               <option value="expense">지출증빙용 (사업자번호)</option>
             </select>
-            <input id="f_receipt_val" placeholder="휴대폰번호 또는 사업자번호" style="display:none;margin-top:9px">
+            <input id="f_receipt_val" maxlength="13" placeholder="휴대폰번호 또는 사업자번호" style="display:none;margin-top:9px">
+            <div class="phone-hint" id="f_receipt_val_hint"></div>
             <div class="help" id="h_cash">입금 후 발급 도와드립니다. 소득공제용은 휴대폰번호, 지출증빙용은 사업자번호를 적어 주세요.</div>
           </div>
           <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
@@ -1412,6 +1418,183 @@ function closeModal(){
   showStep('step1');
 }
 
+/* ============ 전화번호 · 사업자번호 자동 하이픈 & 형식 검증 ============ */
+function digitsOnly(v){ return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+
+/* 숫자만 뽑아 전화번호 형식으로 하이픈을 넣는다.
+   - 010 11자리: 010-1234-5678
+   - 011/016/017/018/019: 10자리 011-123-4567, 11자리 011-1234-5678
+   - 02: 9자리 02-123-4567, 10자리 02-1234-5678
+   - 031 등 지역번호·070: 10자리 031-123-4567, 11자리 031-1234-5678
+   - 시트에서 숫자로 저장돼 0이 잘린 휴대폰(1033685507)은 010-3368-5507로 복원 */
+function formatPhoneInput(val){
+  let d = digitsOnly(val);
+  if(!d) return '';
+  if(d.length === 10 && /^10[0-9]{8}$/.test(d)) d = '0' + d;
+  if(d.charAt(0) !== '0') return d.slice(0, 13); /* 0으로 시작하지 않으면 하이픈 없이 두고 검증에서 에러 */
+  if(d.indexOf('02') === 0){
+    d = d.slice(0, 10);
+    if(d.length <= 2) return d;
+    if(d.length <= 5) return d.slice(0,2) + '-' + d.slice(2);
+    if(d.length <= 9) return d.slice(0,2) + '-' + d.slice(2,5) + '-' + d.slice(5);
+    return d.slice(0,2) + '-' + d.slice(2,6) + '-' + d.slice(6);
+  }
+  if(d.indexOf('010') === 0){
+    d = d.slice(0, 11);
+    if(d.length <= 3) return d;
+    if(d.length <= 7) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  if(d.indexOf('01') === 0){
+    d = d.slice(0, 11);
+    if(d.length <= 3) return d;
+    if(d.length <= 6) return d.slice(0,3) + '-' + d.slice(3);
+    if(d.length <= 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  d = d.slice(0, 11);
+  if(d.length <= 3) return d;
+  if(d.length <= 6) return d.slice(0,3) + '-' + d.slice(3);
+  if(d.length <= 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+  return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+}
+/* 사업자번호 000-00-00000 */
+function formatBizInput(val){
+  let d = digitsOnly(val).slice(0, 10);
+  if(!d) return '';
+  if(d.length <= 3) return d;
+  if(d.length <= 5) return d.slice(0,3) + '-' + d.slice(3);
+  return d.slice(0,3) + '-' + d.slice(3,5) + '-' + d.slice(5);
+}
+function isValidPhone(val){
+  const d = digitsOnly(val);
+  if(!d || d.charAt(0) !== '0') return false;
+  if(d.indexOf('010') === 0) return d.length === 11;
+  if(/^01[16789]/.test(d)) return d.length === 10 || d.length === 11;
+  if(d.indexOf('02') === 0) return d.length === 9 || d.length === 10;
+  if(/^0(3[1-3]|4[1-4]|5[1-5]|6[1-4]|50|60|70|80)/.test(d)) return d.length === 10 || d.length === 11;
+  return false;
+}
+function isValidBizNo(val){ return digitsOnly(val).length === 10; }
+
+/* 하이픈을 넣어도 커서가 입력하던 자리에 남도록 값과 커서를 함께 맞춘다 */
+function setPhoneInputValue(el, next){
+  const prev = el.value;
+  const focused = document.activeElement === el;
+  const atEnd = focused && el.selectionStart === prev.length;
+  let digitsBefore = 0;
+  if(focused && typeof el.selectionStart === 'number') digitsBefore = digitsOnly(prev.slice(0, el.selectionStart)).length;
+  const pd = digitsOnly(prev), nd = digitsOnly(next);
+  if(pd.length === nd.length - 1 && pd.charAt(0) !== '0' && nd.charAt(0) === '0') digitsBefore += 1; /* 0 복원 보정 */
+  el.value = next;
+  if(!focused) return;
+  if(atEnd){ try{ el.setSelectionRange(next.length, next.length); }catch(e){} return; }
+  let idx = 0, seen = 0;
+  while(idx < next.length && seen < digitsBefore){ const c = next.charAt(idx); if(c >= '0' && c <= '9') seen++; idx++; }
+  try{ el.setSelectionRange(idx, idx); }catch(e){}
+}
+function applyPhoneFormat(el){
+  if(!el) return;
+  const useBiz = el.id === 'f_receipt_val' && document.getElementById('f_receipt').value === 'expense';
+  const next = useBiz ? formatBizInput(el.value) : formatPhoneInput(el.value);
+  if(next !== el.value) setPhoneInputValue(el, next);
+}
+function phoneHintInfo(id){
+  const kind = id === 'f_receipt_val' ? (document.getElementById('f_receipt') || {}).value : 'phone';
+  if(id === 'f_receipt_val' && kind === 'none') return null;
+  if(kind === 'expense') return { neutral:'사업자번호 10자리 (예: 782-65-00737) · 하이픈(-)이 자동으로 들어가요',
+    bad:'사업자번호 10자리를 000-00-00000 형식으로 입력해 주세요', valid: isValidBizNo };
+  return { neutral:'010-1234-5678 형식 · 숫자만 입력해도 하이픈(-)이 자동으로 들어가요',
+    bad:'010-1234-5678 형식으로 입력해 주세요', valid: isValidPhone };
+}
+function updatePhoneHint(id, fromBlur){
+  const el = document.getElementById(id), hint = document.getElementById(id + '_hint');
+  if(!el || !hint) return;
+  const info = phoneHintInfo(id);
+  if(!info){
+    hint.textContent = ''; hint.classList.remove('bad');
+    el.classList.remove('bad'); el.removeAttribute('aria-invalid');
+    return;
+  }
+  const val = el.value.trim();
+  const empty = !digitsOnly(val);
+  const ok = info.valid(val);
+  /* 입력 중에는 빨간 안내를 띄우지 않고, blur 했거나 이미 오류 표시된 칸이면 빨간 안내를 유지 */
+  const showBad = !empty && !ok && (fromBlur || el.classList.contains('bad'));
+  el.classList.toggle('bad', showBad);
+  if(showBad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  hint.classList.toggle('bad', showBad);
+  hint.textContent = showBad ? info.bad : info.neutral;
+  /* 올바르게 고치면 이 칸 때문에 뜬 에러 메시지도 지운다 */
+  if(ok){
+    const err = document.getElementById(id === 'l_phone' ? 'l_err' : 'f_err');
+    if(err && err.style.display !== 'none'){
+      const t = err.textContent || '';
+      const mine = id === 'l_phone' ? /연락처를 010-1234-5678 형식|연락처를 적어/.test(t)
+                 : id === 'f_phone' ? /휴대폰 번호 형식이 올바르지|연락처를 적어/.test(t)
+                 : /현금영수증/.test(t);
+      if(mine){ err.style.display = 'none'; err.textContent = ''; }
+    }
+  }
+}
+function markPhoneBad(id){
+  const el = document.getElementById(id); if(!el) return;
+  el.classList.add('bad'); el.setAttribute('aria-invalid', 'true');
+  const info = phoneHintInfo(id), hint = document.getElementById(id + '_hint');
+  if(hint && info){ hint.textContent = info.bad; hint.classList.add('bad'); }
+  try{ el.focus(); }catch(e){}
+}
+function syncReceiptPhoneAuto(){
+  const sel = document.getElementById('f_receipt');
+  const inp = document.getElementById('f_receipt_val');
+  if(!sel || !inp) return;
+  if(sel.value === 'income' && inp.dataset.auto === '1'){
+    inp.value = formatPhoneInput(document.getElementById('f_phone').value || '');
+  }
+  if(sel.value === 'income') updatePhoneHint('f_receipt_val', false);
+}
+function wirePhoneField(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.addEventListener('input', function(){
+    applyPhoneFormat(el);
+    if(id === 'f_receipt_val'){
+      delete el.dataset.auto; /* 직접 고친 번호는 연락처 자동 채움으로 보지 않는다 */
+      updatePhoneHint(id, false);
+    } else {
+      if(id === 'f_phone') syncReceiptPhoneAuto();
+      updatePhoneHint(id, false);
+    }
+  });
+  el.addEventListener('blur', function(){ updatePhoneHint(id, true); });
+  updatePhoneHint(id, false);
+}
+/* 주문서 공통 입력 검증: 연락처 → 주소 → 현금영수증 */
+function validateOrderContact(o){
+  const err = document.getElementById('f_err');
+  const phoneEl = document.getElementById('f_phone'), rvEl = document.getElementById('f_receipt_val');
+  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; phoneEl.classList.remove('bad'); try{ phoneEl.focus(); }catch(e){} return false; }
+  if(!isValidPhone(o.phone)){
+    err.textContent='휴대폰 번호 형식이 올바르지 않아요 (예: 010-1234-5678)'; err.style.display='block';
+    markPhoneBad('f_phone');
+    return false;
+  }
+  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return false; }
+  if(o.receipt !== 'none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; try{ rvEl.focus(); }catch(e){} return false; }
+  if(o.receipt === 'income' && !isValidPhone(o.receiptValue)){
+    err.textContent='현금영수증 휴대폰 번호를 010-1234-5678 형식으로 입력해 주세요'; err.style.display='block';
+    markPhoneBad('f_receipt_val');
+    return false;
+  }
+  if(o.receipt === 'expense' && !isValidBizNo(o.receiptValue)){
+    err.textContent='현금영수증 사업자번호 10자리를 000-00-00000 형식으로 입력해 주세요'; err.style.display='block';
+    markPhoneBad('f_receipt_val');
+    return false;
+  }
+  err.style.display='none'; err.textContent='';
+  return true;
+}
+
 /* ============ 내 주문 조회 · 수정 · 취소/환불/반품/교환 요청 ============ */
 function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function openLookup(){
@@ -1436,8 +1619,10 @@ async function doLookup(){
   const phone = document.getElementById('l_phone').value.trim();
   const box = document.getElementById('lookresults');
   if(!name){ lErr('주문자명을 적어 주세요.'); return; }
-  if(!phone){ lErr('연락처를 적어 주세요.'); return; }
-  if(phone.replace(/[^0-9]/g,'').length < 9){ lErr('연락처를 정확히 적어 주세요.'); return; }
+  const lPhoneEl = document.getElementById('l_phone');
+  if(!phone){ lErr('연락처를 적어 주세요.'); lPhoneEl.classList.remove('bad'); try{ lPhoneEl.focus(); }catch(e){} return; }
+  if(!isValidPhone(phone)){ lErr('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요'); markPhoneBad('l_phone'); return; }
+  lPhoneEl.classList.remove('bad'); updatePhoneHint('l_phone', false);
   document.getElementById('l_err').style.display = 'none';
   const btn = document.getElementById('l_btn');
   if(btn){ btn.disabled = true; btn.textContent = '🔍 주문 찾는 중…'; }
@@ -1661,15 +1846,21 @@ function startEdit(o){
   editingOrder = o;
   editingAuth = lookupAuth || { name:o.name, phone:o.phone };
   document.getElementById('f_name').value = o.name || '';
-  document.getElementById('f_phone').value = o.phone || '';
+  const fp = document.getElementById('f_phone');
+  fp.value = formatPhoneInput(o.phone || '');
+  fp.classList.remove('bad');
   document.getElementById('f_insta').value = o.insta || '';
   const fa = document.getElementById('f_addr'); fa.value = o.addrBase || ''; fa.readOnly = true; fa.classList.remove('manual');
   document.getElementById('f_addr_detail').value = o.addrDetail || '';
   document.getElementById('f_memo').value = o.memo || '';
   const rc = parseReceipt(o.receipt);
+  const rv = document.getElementById('f_receipt_val');
   document.getElementById('f_receipt').value = rc.kind;
+  rv.value = rc.val || '';
+  delete rv.dataset.auto;
   receiptChanged();
-  document.getElementById('f_receipt_val').value = rc.val || '';
+  rv.classList.remove('bad');
+  updatePhoneHint('f_phone', false); updatePhoneHint('f_receipt_val', false);
   document.getElementById('edit_no').textContent = o.orderNo;
   document.getElementById('editbar').style.display = '';
   document.getElementById('order_main_btn').disabled = false;
@@ -1693,20 +1884,34 @@ function receiptChanged(){
   const v = document.getElementById('f_receipt').value;
   const inp = document.getElementById('f_receipt_val');
   inp.style.display = v==='none' ? 'none' : '';
-  inp.placeholder = v==='expense' ? '사업자번호 (예: 782-65-00737)' : '휴대폰번호 (예: 010-1234-5678)';
   const ph = (document.getElementById('f_phone').value || '').trim();
-  const phDigits = ph.replace(/[^0-9]/g, '');
-  const curDigits = (inp.value || '').replace(/[^0-9]/g, '');
+  const phDigits = digitsOnly(ph);
+  const curDigits = digitsOnly(inp.value);
   if(v === 'expense'){
+    inp.placeholder = '사업자번호 (예: 782-65-00737)';
+    inp.inputMode = 'numeric';
+    inp.maxLength = 12;
     /* 지출증빙용(사업자번호)으로 바꾸면 자동 입력된 휴대폰 번호는 지운다 */
     if(inp.dataset.auto === '1' || (phDigits && curDigits === phDigits) || /^01[016789]/.test(curDigits)){
       inp.value = '';
     }
     delete inp.dataset.auto;
-  } else if(v === 'income' && !inp.value.trim()){
-    /* 소득공제용을 골랐을 때 번호 칸이 비어 있으면 위 연락처 입력값을 채워 넣는다 */
-    if(ph){ inp.value = ph; inp.dataset.auto = '1'; }
+    inp.value = formatBizInput(inp.value);
+  } else if(v === 'income'){
+    inp.placeholder = '휴대폰번호 (예: 010-1234-5678)';
+    inp.inputMode = 'tel';
+    inp.maxLength = 13;
+    /* 소득공제용: 위 연락처 값을 010-1234-5678 형식으로 채워 넣는다 (사업자번호가 남아 있으면 연락처로 교체) */
+    if(inp.dataset.auto === '1' || !curDigits || !/^01[016789]/.test(curDigits)){
+      if(ph){ inp.value = formatPhoneInput(ph); inp.dataset.auto = '1'; }
+      else { inp.value = ''; delete inp.dataset.auto; }
+    } else {
+      inp.value = formatPhoneInput(inp.value);
+    }
+  } else {
+    inp.maxLength = 13;
   }
+  updatePhoneHint('f_receipt_val', false);
 }
 function orderPayload(){
   const items = Object.keys(cart).map(k=>{
@@ -1809,10 +2014,7 @@ async function confirmOrder(){
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
   if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
-  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
-  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
-  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
-  err.style.display='none';
+  if(!validateOrderContact(o)) return;
   lastOrder = o;
   const btn = document.getElementById('order_main_btn') || document.querySelector('#step1 .btn-main');
   if(btn){ btn.disabled = true; btn.textContent = '주문서 접수 중…'; }
@@ -1834,10 +2036,7 @@ async function submitUpdate(){
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='수정할 상품이 없어요. 상품을 담아 주세요.'; err.style.display='block'; return; }
   if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
-  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
-  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
-  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
-  err.style.display='none';
+  if(!validateOrderContact(o)) return;
   o.orderNo = editingOrder.orderNo;
   o.authName = editingAuth.name; o.authPhone = editingAuth.phone;
   const btn = document.getElementById('order_main_btn');
@@ -1957,6 +2156,8 @@ function applyAddress(data){
 /* 주소가 바뀌면(직접 입력 포함) 배송비 즉시 반영 */
 document.getElementById('f_addr').addEventListener('input', ()=>{ renderCart(); });
 document.getElementById('f_addr_detail').addEventListener('input', ()=>{ renderCart(); });
+/* 전화번호 입력칸 자동 하이픈 · 형식 검증 연결 */
+['f_phone','l_phone','f_receipt_val'].forEach(wirePhoneField);
 
 /* 스크립트 자체가 실패한 경우: 예비 주소로 한 번 더 시도하고, 그것도 안 되면 직접 입력 */
 window.addEventListener('load', function(){
