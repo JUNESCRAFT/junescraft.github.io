@@ -159,6 +159,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .citem img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#fff;border:1px solid var(--line2)}
 .citem .n{flex:1;font-size:14.5px;font-weight:700;line-height:1.5;min-width:0}
 .citem .n small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.citem .copt{margin-top:5px;max-width:100%;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;font-size:12.5px;font-family:inherit;color:var(--text2);font-weight:600}
 .qty{display:flex;align-items:center;gap:2px}
 .qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;line-height:1;cursor:pointer;font-family:inherit}
 .qty button:active{background:var(--bg3)}
@@ -251,11 +252,60 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 .setplus{color:var(--muted);font-weight:800;font-size:13px;padding-top:13px;margin:0 1px}
 .setwhy{margin-top:10px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:9px 11px;font-size:13.5px;line-height:1.6;color:var(--text2)}
 .setwhy b{color:var(--amber-dark);font-weight:800}
-.setbuy{display:flex;align-items:center;gap:10px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
-.setbuy .setprow{flex:1;min-width:0;margin:0;padding:0;border:0}
+.setbuy{display:block;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.setbuy .setprow{margin:0;padding:0;border:0}
 .setbuy .setreg{font-size:12.5px}
 .setbuy .setprice{font-size:21px}
-.setbuy .btn{flex:0 0 auto;padding:12px 15px;font-size:14.5px;border-radius:12px;white-space:nowrap}
+
+/* 수량 선택 + 담기 (상품·세트 카드 공통) */
+.buyrow{display:flex;align-items:center;gap:8px;margin-top:11px}
+.buyrow .btn{flex:1;min-width:0}
+.qtystepper{display:inline-flex;align-items:center;flex:0 0 auto;border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:3px;box-shadow:0 1px 2px rgba(24,24,27,.05)}
+.qtystepper button{width:34px;height:36px;border:none;background:transparent;color:var(--text);font-size:19px;font-weight:700;line-height:1;border-radius:10px;cursor:pointer;font-family:inherit;padding:0}
+.qtystepper button:active{background:var(--bg3)}
+.qtystepper span{min-width:24px;text-align:center;font-size:16px;font-weight:800;letter-spacing:-.02em}
+
+/* 내 주문 조회 · 수정 */
+.lookbar{display:flex;justify-content:center;margin:10px 0 0}
+.lookbtn{background:#fff;border:1.5px solid var(--amber-line);color:var(--amber-dark);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+.lookbtn:hover{background:var(--amber-soft)}
+.lookintro{background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.65;color:var(--text2);margin:4px 0 12px}
+.lcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:10px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+.lcard.old{background:var(--bg2);border-color:var(--line2)}
+.lhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px}
+.lhead b{letter-spacing:-.02em}
+.lmeta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.55}
+.litems{font-size:13px;color:var(--text2);line-height:1.6;margin-top:6px;padding:8px 10px;background:var(--bg2);border-radius:9px;border:1px solid var(--line2);white-space:pre-wrap;word-break:break-word}
+.lcard.old .litems{background:#fff}
+.ltotal{display:flex;justify-content:space-between;font-size:14px;margin-top:7px;font-weight:700}
+.ltotal b{color:var(--amber-dark);font-size:15.5px}
+.lact{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.lact .btn{border-radius:11px;padding:10px 12px;font-size:13px;flex:1 1 auto;background:#fff;border:1.5px solid var(--line);color:var(--text2)}
+.lact .btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}
+.lact .btn.danger{border-color:#fca5a5;color:#b91c1c;background:#fef2f2}
+.lnote{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.55}
+.stbadge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:var(--bg3);color:var(--text2);white-space:nowrap}
+.stbadge.paid{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.stbadge.unpaid{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-dark)}
+.stbadge.cancel{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.stbadge.ship{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.stbadge.req{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.stbadge.fin{background:#f4f4f5;border-color:#d4d4d8;color:#3f3f46}
+.reqform{margin-top:10px;background:var(--bg2);border:1.5px solid var(--amber-line);border-radius:12px;padding:11px 12px}
+.reqform h5{font-size:13.5px;margin-bottom:2px;letter-spacing:-.02em}
+.reqform label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:8px 0 4px}
+.reqform input,.reqform textarea,.reqform select{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:10px;color:var(--text);padding:10px 11px;font-size:15px;font-family:inherit;line-height:1.45}
+.reqform input:focus,.reqform textarea:focus,.reqform select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(180,83,9,.12)}
+.reqform .row2{display:flex;gap:7px}
+.reqform .row2>div{flex:1;min-width:0}
+.reqform .swap{display:flex;gap:7px;margin-top:4px}
+.reqform .swap label{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid var(--line);border-radius:10px;padding:9px 6px;font-size:13.5px;font-weight:800;color:var(--text2);background:#fff;margin:0;cursor:pointer}
+.reqform .swap input{display:none}
+.reqform .swap label.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark)}
+.reqform .err2{color:#b91c1c;font-size:12.5px;font-weight:700;margin-top:6px;display:none}
+.editbar{background:var(--amber-soft);border:1.5px solid var(--amber-line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#5b3a12;margin:2px 0 12px;line-height:1.55}
+.editbar .small{font-size:12px;color:#6b4a22;margin-top:2px}
+.editbar .btn-ghost{margin-top:8px;padding:9px 12px;font-size:13px;border-radius:10px}
 
 @media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} #statsbar .in{max-width:600px} }
 
@@ -295,8 +345,14 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .opt{margin-top:8px}
   .opt label{font-size:12px;margin-bottom:4px}
   .opt select{padding:9px 12px;font-size:14.5px;border-radius:10px}
-  .setbuy{margin-top:8px;padding-top:8px;gap:8px}
-  .setbuy .btn{padding:10px 12px;font-size:13.5px;border-radius:11px}
+  .setbuy{margin-top:8px;padding-top:8px}
+  .buyrow{gap:7px;margin-top:8px}
+  .buyrow .btn{padding:10px 8px;font-size:13.5px;border-radius:11px}
+  .qtystepper{padding:2px;border-radius:11px}
+  .qtystepper button{width:32px;height:33px;font-size:18px}
+  .qtystepper span{min-width:22px;font-size:15px}
+  .lookbar{margin-top:8px}
+  .lookbtn{padding:8px 14px;font-size:12.5px}
   .setbuy .setprice{font-size:19px}
   .setbuy .setnow{gap:4px}
   .setbuy .setperk{font-size:10px;padding:1px 6px;letter-spacing:-.02em}
@@ -367,6 +423,10 @@ body:has(#statsbar.on) .viewtabs{top:38px}
     <span class="shipnote">🎁 <b>세트 3종</b>은 <b>5,000원 할인 + 무료배송</b>(제주 +3,000원) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 120,000원 이상</b>일 때 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
   </div>
 
+  <div class="lookbar" id="lookbar">
+    <button type="button" class="lookbtn" onclick="openLookup()">📋 내 주문 조회 · 수정</button>
+  </div>
+
   <nav class="viewtabs" id="viewtabs" aria-label="상품 보기 전환">
     <div class="vtrack" role="tablist">
       <button type="button" class="vtab on" id="vtab-products" role="tab" aria-selected="true" aria-controls="products" onclick="switchView('products')">
@@ -432,10 +492,27 @@ body:has(#statsbar.on) .viewtabs{top:38px}
       담은 상품 수량을 바꾸거나 지울 수 있어요. 주문서를 채우고 <b>주문 완료</b>를 누르면
       주문이 바로 접수되고 입금 계좌가 나옵니다 — <b>계좌이체</b>로 입금해 주세요.
     </div>
+    <div id="stepLookup" style="display:none">
+      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.</div>
+      <div class="order">
+        <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
+        <div class="f"><label>연락처 (하이픈 유무 상관없음)</label><input id="l_phone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="off"></div>
+        <div class="err" id="l_err"></div>
+        <button class="btn-main" id="l_btn" onclick="doLookup()">🔍 주문 찾기</button>
+        <button class="btn-ghost" onclick="closeLookup()">← 돌아가기</button>
+      </div>
+      <div id="lookresults"></div>
+    </div>
+
     <div id="cartlist"></div>
     <div class="tot" id="tottop"></div>
 
     <div id="step1">
+        <div id="editbar" class="editbar" style="display:none">
+          <div>✏️ <b>주문 수정 중</b> · 접수번호 <b id="edit_no"></b></div>
+          <div class="small">저장하면 새 주문을 추가하지 않고 이 접수번호의 주문을 바꿔요.</div>
+          <button type="button" class="btn-ghost" onclick="cancelEdit()">수정 그만두기</button>
+        </div>
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" placeholder="010-1234-5678"></div>
@@ -465,16 +542,17 @@ body:has(#statsbar.on) .viewtabs{top:38px}
           </div>
           <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
           <div class="err" id="f_err"></div>
-          <button class="btn-main" onclick="confirmOrder()">✅ 주문 완료</button>
-          <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px">주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.</div>
+          <button class="btn-main" id="order_main_btn" onclick="confirmOrder()">✅ 주문 완료</button>
+          <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px" id="order_main_note">주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.</div>
+          <div style="text-align:center;margin-top:10px;font-size:13px"><a href="javascript:void(0)" onclick="openLookup()">📋 이미 주문하셨나요? 내 주문 조회 · 수정</a></div>
         </div>
     </div>
 
     <div id="step2" style="display:none">
       <div class="done">
         <div class="big">🪚</div>
-        <h4>주문이 접수되었습니다</h4>
-        <div class="sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.</div>
+        <h4 id="done_title">주문이 접수되었습니다</h4>
+        <div class="sub" id="done_sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.</div>
         <div class="shipstat ok" id="save_state" style="text-align:left;margin:10px 0 0"></div>
         <div class="acct">
           <div class="row"><span>입금 계좌</span><b>카카오뱅크 3333-37-0702785 (허준)</b></div>
@@ -733,6 +811,9 @@ function setPrice(s, oi){ return setRegular(s, oi) - SET_DISCOUNT; }
 /* ============ 장바구니 ============ */
 /* cart = { "productId::optionIndex": qty } */
 let cart = {};
+let editingOrder = null, editingAuth = null;   // 12차 미입금 주문 수정 중일 때
+let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
+let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
 
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
@@ -813,12 +894,34 @@ function toast(msg){
   window.__toastT = setTimeout(()=>t.classList.remove('on'), 2400);
 }
 
-function addToCart(id, oi){
+/* 카드 안 수량 선택 (상품·세트 공통) — 기본 1개, − 1 + */
+const pickQty = {};
+function pickOf(k){ return Math.max(1, Math.min(99, Number(pickQty[k]) || 1)); }
+function chPick(k, d){
+  pickQty[k] = Math.min(99, Math.max(1, pickOf(k) + d));
+  const el = document.getElementById('pq-' + k.replace(':', '-'));
+  if(el) el.textContent = pickQty[k];
+}
+function takePick(k){
+  const n = pickOf(k); pickQty[k] = 1;
+  const el = document.getElementById('pq-' + k.replace(':', '-'));
+  if(el) el.textContent = '1';
+  return n;
+}
+function addToCart(id, oi, n){
   const key = id + '::' + oi;
-  cart[key] = (cart[key]||0) + 1;
+  const q = Math.max(1, Number(n) || 1);
+  cart[key] = (cart[key]||0) + q;
   renderCart();
+  toast(itemInfo(key).name + ' ' + q + '개를 담았어요');
   const b = document.getElementById('bar-' + id);
-  if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>b.textContent='🧺 장바구니 담기', 900); }
+  if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>{ if(b) b.textContent = '🧺 장바구니 담기'; }, 900); }
+}
+function addProductFromCard(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const sel = document.getElementById('sel-' + id);
+  const oi = p && p.options && sel ? sel.value : '0';
+  addToCart(id, oi, takePick('p:' + id));
 }
 function chQty(key, d){
   cart[key] = (cart[key]||0) + d;
@@ -826,16 +929,31 @@ function chQty(key, d){
   renderCart();
 }
 function delItem(key){ delete cart[key]; renderCart(); }
+function changeCartOpt(key, val){
+  const n = cart[key]; if(!n) return;
+  let newKey;
+  if(key.indexOf('SET__') === 0){
+    const rest = key.slice(5), sep = rest.lastIndexOf('::');
+    newKey = 'SET__' + rest.slice(0, sep) + '::' + val;
+  } else {
+    newKey = key.split('::')[0] + '::' + val;
+  }
+  if(newKey === key) return;
+  delete cart[key];
+  cart[newKey] = (cart[newKey] || 0) + n;
+  renderCart();
+}
 function addSet(sid){
   const s = SETS.find(x=>x.id===sid);
   const sel = document.getElementById('setsel-' + sid);
   const oi = sel ? Number(sel.value) : 0;
   const key = 'SET__' + sid + '::' + oi;
-  cart[key] = (cart[key]||0) + 1;
+  const q = takePick('s:' + sid);
+  cart[key] = (cart[key]||0) + q;
   renderCart();
-  toast(s.emoji + ' ' + s.name + '를 장바구니에 담았어요');
+  toast(s.emoji + ' ' + s.name + ' ' + q + '개를 장바구니에 담았어요');
   const b = document.getElementById('setbtn-' + sid);
-  if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>b.textContent='🧺 세트 담기', 900); }
+  if(b){ b.textContent = '담았어요 ✓'; setTimeout(()=>{ if(b) b.textContent = '🧺 세트 담기'; }, 900); }
 }
 
 function renderCart(){
@@ -851,18 +969,25 @@ function renderCart(){
     list.innerHTML = Object.keys(cart).map(k=>{
       const i = itemInfo(k);
       if(i.set){
+        const rest = k.slice(5), sep = rest.lastIndexOf('::');
+        const sid = rest.slice(0, sep), oiNow = Number(rest.slice(sep + 2)) || 0;
+        const bp = i.set.parts.find(x=>x.brand);
+        const bopts = bp ? (PRODUCTS.find(p=>p.id===bp.id) || {}).options : null;
+        const optSel = bopts ? `<select class="copt" onchange="changeCartOpt('${k}', this.value)">${bopts.map((o,xi)=>`<option value="${xi}"${xi===oiNow?' selected':''}>${optLabel(o)}</option>`).join('')}</select>` : '';
         return `<div class="citem">
           <img src="${i.thumb}" alt="${i.set.name}">
-          <div class="n">${i.set.emoji} ${i.set.name}<small>${i.sub}</small><small>정가 ${won(i.unit)} · 세트 할인 −${won(SET_DISCOUNT)}</small></div>
+          <div class="n">${i.set.emoji} ${i.set.name}<small>${i.sub}</small><small>정가 ${won(i.unit)} · 세트 할인 −${won(SET_DISCOUNT)}</small>${optSel}</div>
           <div class="qty">
             <button onclick="chQty('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chQty('${k}',1)">+</button>
           </div>
           <button class="del" onclick="delItem('${k}')">삭제</button>
         </div>`;
       }
+      const poi = Number(k.split('::')[1]) || 0;
+      const optSel = i.p.options ? `<select class="copt" onchange="changeCartOpt('${k}', this.value)">${i.p.options.map((o,xi)=>`<option value="${xi}"${xi===poi?' selected':''}>${optLabel(o)}</option>`).join('')}</select>` : '';
       return `<div class="citem">
         <img src="${i.thumb}" alt="${i.p.name}">
-        <div class="n">${i.p.name}${i.opt?`<small>${i.opt.label}</small>`:''}<small>${won(i.unit)}</small></div>
+        <div class="n">${i.p.name}${i.opt?`<small>${i.opt.label}</small>`:''}<small>${won(i.unit)}</small>${optSel}</div>
         <div class="qty">
           <button onclick="chQty('${k}',-1)">−</button><span>${cart[k]}</span><button onclick="chQty('${k}',1)">+</button>
         </div>
@@ -929,7 +1054,14 @@ function renderSets(){
           <span class="setarrow">→</span>
           <span class="setnow"><span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span><span class="setperk" id="setperk-${s.id}">${won(disc)} 할인 · 무료배송</span></span>
         </div>
-        <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button>
+        <div class="buyrow">
+          <div class="qtystepper" role="group" aria-label="수량 선택">
+            <button type="button" onclick="chPick('s','${s.id}',-1)" aria-label="수량 줄이기">−</button>
+            <span id="pq-s-${s.id}">1</span>
+            <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기">+</button>
+          </div>
+          <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')">🧺 세트 담기</button>
+        </div>
       </div>
     </div>`;
   }).join('');
@@ -997,8 +1129,13 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
         <select id="sel-${p.id}">${p.options.map((o,i)=>`<option value="${i}">${o.label} — ${won(o.price)}</option>`).join('')}</select>
         <div class="help" id="h_${p.id}">쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 5,000원이 더해집니다.</div>
       </div>` : ''}
-      <div class="btns">
-        <button class="btn btn-cart" id="bar-${p.id}" onclick="addToCart('${p.id}', ${p.options ? `Number(document.getElementById('sel-${p.id}').value)` : '0'})">🧺 장바구니 담기</button>
+      <div class="btns buyrow">
+        <div class="qtystepper" role="group" aria-label="수량 선택">
+          <button type="button" onclick="chPick('p','${p.id}',-1)" aria-label="수량 줄이기">−</button>
+          <span id="pq-p-${p.id}">1</span>
+          <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기">+</button>
+        </div>
+        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')">🧺 장바구니 담기</button>
       </div>
       ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
     </div>
@@ -1006,13 +1143,292 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
 
 /* ============ 모달 · 탭 · 주문 ============ */
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
-function openModal(){ renderCart(); document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden'; }
+function showStep(which){
+  document.getElementById('step1').style.display = which === 'step1' ? '' : 'none';
+  document.getElementById('step2').style.display = which === 'step2' ? '' : 'none';
+  document.getElementById('stepLookup').style.display = which === 'lookup' ? '' : 'none';
+}
+function openModal(step){
+  renderCart(); document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden';
+  showStep(step === 'lookup' ? 'lookup' : 'step1');
+  if(step === 'lookup') setTimeout(()=>{ const n = document.getElementById('l_name'); if(n) n.focus(); }, 80);
+}
 function closeModal(){
   document.getElementById('modal').classList.remove('on');
   closePostcode();
   document.body.style.overflow='';
-  document.getElementById('step1').style.display='';
-  document.getElementById('step2').style.display='none';
+  showStep('step1');
+}
+
+/* ============ 내 주문 조회 · 수정 · 취소/환불/반품/교환 요청 ============ */
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function openLookup(){
+  if(!document.getElementById('modal').classList.contains('on')) openModal('lookup');
+  else showStep('lookup');
+  const err = document.getElementById('l_err'); if(err){ err.style.display='none'; err.textContent=''; }
+  setTimeout(()=>{ const n = document.getElementById('l_name'); if(n && !n.value) n.focus(); }, 80);
+}
+function closeLookup(){ showStep('step1'); renderCart(); }
+function lErr(msg){ const e = document.getElementById('l_err'); e.textContent = msg; e.style.display = 'block'; }
+
+async function postJson(payload){
+  try{
+    const r = await fetch(ORDER_ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    if(!r.ok) return null;
+    try{ return await r.json(); }catch(e){ return null; }
+  }catch(e){ return null; }
+}
+
+async function doLookup(){
+  const name = document.getElementById('l_name').value.trim();
+  const phone = document.getElementById('l_phone').value.trim();
+  const box = document.getElementById('lookresults');
+  if(!name){ lErr('주문자명을 적어 주세요.'); return; }
+  if(!phone){ lErr('연락처를 적어 주세요.'); return; }
+  if(phone.replace(/[^0-9]/g,'').length < 9){ lErr('연락처를 정확히 적어 주세요.'); return; }
+  document.getElementById('l_err').style.display = 'none';
+  const btn = document.getElementById('l_btn');
+  if(btn){ btn.disabled = true; btn.textContent = '🔍 주문 찾는 중…'; }
+  box.innerHTML = '<div class="lnote">조회 중…</div>';
+  let data = null;
+  try{
+    const r = await fetch(ORDER_ENDPOINT + '?action=lookup&name=' + encodeURIComponent(name) + '&phone=' + encodeURIComponent(phone), { cache:'no-store' });
+    if(r.ok) data = await r.json();
+  }catch(e){ data = null; }
+  if(btn){ btn.disabled = false; btn.textContent = '🔍 주문 찾기'; }
+  if(!data){ box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">조회에 실패했어요. 잠시 후 다시 시도해 주세요.</div>'; return; }
+  if(!data.ok){ box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">조회할 수 없어요. 주문자명과 연락처를 확인해 주세요.</div>'; return; }
+  lookupOrders = data.orders || [];
+  lookupAuth = { name, phone };
+  reqOpen = null;
+  if(!lookupOrders.length){ box.innerHTML = '<div class="lnote">일치하는 주문을 찾지 못했어요. 주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>를 그대로 적어 주세요.</div>'; return; }
+  renderLookupResults();
+}
+function statusLabelOf(o){
+  if(o.old){
+    if(o.status === '취소') return {cls:'cancel', label:'취소'};
+    if(o.status === '미입금') return {cls:'unpaid', label:'미입금'};
+    return {cls:'fin', label:'주문 확정'};
+  }
+  if(o.status === '취소') return {cls:'cancel', label:'취소'};
+  if(o.status === '미입금') return {cls:'unpaid', label:'미입금'};
+  if(o.status === '입금완료') return {cls:'paid', label:'입금완료'};
+  return {cls:'', label:o.status || '상태 없음'};
+}
+function oldCardHtml(o, i){
+  const st = statusLabelOf(o);
+  const b = [`<span class="stbadge ${st.cls}">${escHtml(st.label)}</span>`];
+  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료${o.shipInvoice ? ' ' + escHtml(String(o.shipInvoice).slice(-6)) : ''}</span>`);
+  return `<div class="lcard old">
+    <div class="lhead"><b>${escHtml(o.round)}</b>${b.join('')}</div>
+    <div class="lmeta">${escHtml(o.date || '')}${o.seq ? ' · ' + escHtml(String(o.seq)) + '번' : ''} · 지난 회차 주문</div>
+    <div class="litems">${escHtml(o.items || '주문내역 없음')}</div>
+    <div class="ltotal"><span>결제금액${o.qty ? ' · ' + o.qty + '개' : ''}</span><b>${won(Number(o.amount)||0)}</b></div>
+    <div class="lnote">지난 회차(1~11차) 주문은 조회만 됩니다. 문의는 문자(010-3368-5507)로 주세요.</div>
+  </div>`;
+}
+function reqFormHtml(i, kind){
+  const isRefund = kind === 'refund';
+  const head = isRefund ? '💸 취소·환불 요청' : '📦 반품·교환 요청';
+  return `<div class="reqform" id="reqform-${i}">
+    <h5>${head}</h5>
+    ${isRefund ? '' : `<label>반품 / 교환</label><div class="swap">
+      <label class="on"><input type="radio" name="rqkind_${i}" value="return" checked onchange="rqSwap(this)">반품</label>
+      <label><input type="radio" name="rqkind_${i}" value="exchange" onchange="rqSwap(this)">교환</label>
+    </div>`}
+    <label>사유</label>
+    <textarea id="rq_reason_${i}" rows="2" placeholder="${isRefund ? '예: 단순 변심, 주문 실수' : '예: 파손, 불량, 색상 불만족'}"></textarea>
+    <label>환불받을 은행</label>
+    <input id="rq_bank_${i}" placeholder="예: 국민은행">
+    <div class="row2">
+      <div><label>계좌번호</label><input id="rq_acc_${i}" placeholder="예: 123456-78-901234" inputmode="numeric"></div>
+      <div><label>예금주</label><input id="rq_holder_${i}" placeholder="예: 홍길동"></div>
+    </div>
+    <div class="err2" id="rq_err_${i}"></div>
+    <div class="lact">
+      <button class="btn danger" onclick="submitRequest(${i}, '${kind}')">요청 보내기</button>
+      <button class="btn" onclick="toggleReqForm(${i}, '${kind}')">닫기</button>
+    </div>
+  </div>`;
+}
+function homeCardHtml(o, i){
+  const st = statusLabelOf(o);
+  const b = [`<span class="stbadge ${st.cls}">${escHtml(st.label)}</span>`];
+  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료${o.shipInvoice ? ' ' + escHtml(String(o.shipInvoice).slice(-6)) : ''}</span>`);
+  if(o.requestStatus) b.push(`<span class="stbadge req">📩 ${escHtml(o.requestStatus)}</span>`);
+  const meta = `주문일시 ${escHtml(o.orderedAt || '')}${o.updatedAt ? ' · 수정 ' + escHtml(o.updatedAt) : ''}`;
+  let html = `<div class="lcard">
+    <div class="lhead"><b>접수번호 ${escHtml(o.orderNo)}</b>${b.join('')}</div>
+    <div class="lmeta">12차 신년특별판매 · ${meta}</div>
+    <div class="litems">${escHtml(o.summary)}</div>
+    <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>`;
+  if(o.requestStatus){
+    html += `<div class="lnote" style="margin-top:8px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:8px 10px">📩 <b>${escHtml(o.requestStatus)}</b> 접수됨${o.requestAt ? ' · ' + escHtml(o.requestAt) : ''}<br>${escHtml(o.requestDetail || '')}</div>`;
+  }
+  if(o.canEdit){
+    html += `<div class="lact">
+      <button class="btn primary" onclick="startEdit(lookupOrders[${i}])">✏️ 주문 수정</button>
+      <button class="btn danger" onclick="cancelOrderAsk(${i})">주문 취소</button>
+    </div>`;
+  } else if(o.canRefund){
+    html += `<div class="lnote">✅ 주문 확정 — 입금이 확인돼 품목은 직접 수정할 수 없어요. 취소·환불이 필요하면 요청해 주세요.</div>
+      <div class="lact"><button class="btn danger" onclick="toggleReqForm(${i},'refund')">취소·환불 요청</button></div>`;
+  } else if(o.canReturn){
+    const d = (o.daysSinceShip != null && o.daysSinceShip >= 0) ? ` (${o.daysSinceShip}일 경과)` : '';
+    html += `<div class="lnote">📦 배송완료${o.shipAt ? ' ' + escHtml(o.shipAt) : ''}${d} — 7일 이내라 반품·교환을 요청할 수 있어요.</div>
+      <div class="lact"><button class="btn danger" onclick="toggleReqForm(${i},'return')">반품·교환 요청</button></div>`;
+  } else if(o.finalConfirmed){
+    html += `<div class="lnote">🏁 배송완료${o.shipAt ? ' ' + escHtml(o.shipAt) : ''}${(o.daysSinceShip != null && o.daysSinceShip >= 0) ? ` (${o.daysSinceShip}일 경과)` : ''} — 7일이 지나 <b>최종 구매 확정</b>되었어요.</div>`;
+  } else if(o.cancelled){
+    html += `<div class="lnote">취소된 주문이에요.</div>`;
+  }
+  if(reqOpen && reqOpen.i === i) html += reqFormHtml(i, reqOpen.kind);
+  html += '</div>';
+  return html;
+}
+function renderLookupResults(){
+  const box = document.getElementById('lookresults');
+  const home = lookupOrders.filter(o=>!o.old).length, old = lookupOrders.length - home;
+  const head = `<div class="lnote" style="margin-top:12px">총 <b>${lookupOrders.length}건</b>${home ? ` · 12차 ${home}건` : ''}${old ? ` · 지난 회차 ${old}건` : ''}</div>`;
+  box.innerHTML = head + lookupOrders.map((o, i)=> o.old ? oldCardHtml(o, i) : homeCardHtml(o, i)).join('');
+}
+function toggleReqForm(i, kind){
+  if(reqOpen && reqOpen.i === i && reqOpen.kind === kind) reqOpen = null;
+  else reqOpen = { i, kind };
+  renderLookupResults();
+  const f = document.getElementById('reqform-' + i); if(f && f.scrollIntoView) f.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function rqSwap(el){
+  const wrap = el.closest('.swap');
+  if(!wrap) return;
+  wrap.querySelectorAll('label').forEach(l=>{ const inp = l.querySelector('input'); l.classList.toggle('on', !!(inp && inp.checked)); });
+}
+async function sendRequest(idx, extra){
+  const o = lookupOrders[idx]; if(!o) return false;
+  const payload = Object.assign({ type:'request', orderNo:o.orderNo,
+    authName:(lookupAuth && lookupAuth.name) || o.name, authPhone:(lookupAuth && lookupAuth.phone) || o.phone }, extra);
+  const j = await postJson(payload);
+  if(!j || !j.ok){
+    const map = { already:'이미 요청이 접수된 주문이에요.', not_cancelable:'미입금 상태일 때만 바로 취소할 수 있어요.',
+      not_refundable:'입금완료 상태에서만 취소·환불을 요청할 수 있어요.', shipped:'이미 배송완료된 주문은 반품·교환으로 요청해 주세요.',
+      not_shipped:'아직 배송 전이에요. 취소·환불 요청을 이용해 주세요.', period_over:'배송완료 7일이 지나 요청할 수 없어요.' };
+    toast('⚠️ ' + ((j && (map[j.error] || j.error)) || '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.'));
+    return false;
+  }
+  if(j.status) o.status = j.status;
+  if(j.requestStatus) o.requestStatus = j.requestStatus;
+  if(j.requestDetail) o.requestDetail = j.requestDetail;
+  if(j.requestAt) o.requestAt = j.requestAt;
+  if(j.status === '취소') o.cancelled = true;
+  o.canEdit = o.canCancel = o.canRefund = o.canReturn = o.editable = false;
+  reqOpen = null;
+  renderLookupResults();
+  toast(j.requestStatus === '취소' ? '주문을 취소했어요.' : (j.requestStatus + '을 접수했어요. 확인 후 연락드릴게요.'));
+  return true;
+}
+async function cancelOrderAsk(idx){
+  const o = lookupOrders[idx]; if(!o) return;
+  if(!confirm('미입금 주문 ' + o.orderNo + '을(를) 취소할까요? 취소하면 되돌릴 수 없어요.')) return;
+  await sendRequest(idx, { kind:'cancel' });
+}
+async function submitRequest(idx, kind){
+  const o = lookupOrders[idx]; if(!o) return;
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  let finalKind = kind;
+  if(kind === 'return'){
+    const sel = document.querySelector('input[name="rqkind_' + idx + '"]:checked');
+    finalKind = sel ? sel.value : 'return';
+  }
+  const reason = g('rq_reason_' + idx), bank = g('rq_bank_' + idx), account = g('rq_acc_' + idx), holder = g('rq_holder_' + idx);
+  const e = document.getElementById('rq_err_' + idx);
+  if(!reason){ if(e){ e.textContent = '사유를 적어 주세요.'; e.style.display = 'block'; } return; }
+  if(!bank || !account || !holder){ if(e){ e.textContent = '환불받을 은행·계좌번호·예금주를 모두 적어 주세요.'; e.style.display = 'block'; } return; }
+  if(e) e.style.display = 'none';
+  await sendRequest(idx, { kind: finalKind, reason, bank, account, holder });
+}
+
+function parseReceipt(v){
+  const t = String(v || '').trim();
+  if(t.indexOf('소득공제용') === 0) return { kind:'income', val:t.replace('소득공제용','').trim() };
+  if(t.indexOf('지출증빙용') === 0) return { kind:'expense', val:t.replace('지출증빙용','').trim() };
+  return { kind:'none', val:'' };
+}
+function parseSummaryToCart(summary){
+  const out = { cart:{}, unmatched:[] };
+  const s = String(summary || '');
+  const re = /(.+?)\s*[xX×]\s*(\d+)\s*개?\s*=\s*([\d,]+)\s*원/g;
+  let m;
+  while((m = re.exec(s))){
+    const rawName = m[1].trim().replace(/^\/\s*/, '').replace(/\s*\/\s*$/, '').trim();
+    const qty = Number(m[2]) || 0;
+    if(!rawName || qty <= 0) continue;
+    let name = rawName, optTxt = '';
+    const mo = name.match(/^(.*)\(([^()]*)\)\s*$/);
+    if(mo){ name = mo[1].trim(); optTxt = mo[2].trim(); }
+    let key = null;
+    const set = SETS.find(x => ((x.emoji + ' ' + x.name) === name) || x.name === name);
+    if(set){
+      const bp = set.parts.find(x=>x.brand);
+      let oi = 0;
+      if(bp && optTxt){
+        const opts = (PRODUCTS.find(p=>p.id===bp.id) || {}).options || [];
+        const k = opts.findIndex(op => optLabel(op) === optTxt);
+        if(k >= 0) oi = k;
+      }
+      key = 'SET__' + set.id + '::' + oi;
+    } else {
+      const prod = PRODUCTS.find(p => p.name === name);
+      if(prod){
+        let oi = 0;
+        if(prod.options && optTxt){
+          const k = prod.options.findIndex(op => optLabel(op) === optTxt || op.label === optTxt);
+          if(k >= 0) oi = k;
+        }
+        key = prod.id + '::' + oi;
+      }
+    }
+    if(key) out.cart[key] = (out.cart[key] || 0) + qty;
+    else out.unmatched.push(rawName + ' x' + qty);
+  }
+  return out;
+}
+function startEdit(o){
+  const parsed = parseSummaryToCart(o.summary);
+  if(parsed.unmatched.length && !Object.keys(parsed.cart).length){
+    toast('주문 품목을 불러오지 못했어요. 문자로 문의해 주세요.'); return;
+  }
+  cart = parsed.cart;
+  for(const k in pickQty) delete pickQty[k];
+  editingOrder = o;
+  editingAuth = lookupAuth || { name:o.name, phone:o.phone };
+  document.getElementById('f_name').value = o.name || '';
+  document.getElementById('f_phone').value = o.phone || '';
+  document.getElementById('f_insta').value = o.insta || '';
+  const fa = document.getElementById('f_addr'); fa.value = o.addrBase || ''; fa.readOnly = true; fa.classList.remove('manual');
+  document.getElementById('f_addr_detail').value = o.addrDetail || '';
+  document.getElementById('f_memo').value = o.memo || '';
+  const rc = parseReceipt(o.receipt);
+  document.getElementById('f_receipt').value = rc.kind;
+  receiptChanged();
+  document.getElementById('f_receipt_val').value = rc.val || '';
+  document.getElementById('edit_no').textContent = o.orderNo;
+  document.getElementById('editbar').style.display = '';
+  document.getElementById('order_main_btn').textContent = '💾 수정 저장';
+  document.getElementById('order_main_note').textContent = '수정 저장을 누르면 기존 접수번호의 주문이 바뀌고, 새 주문이 추가되지는 않아요.';
+  const ferr = document.getElementById('f_err'); if(ferr) ferr.style.display = 'none';
+  showStep('step1');
+  renderCart();
+  const sheet = document.querySelector('#modal .sheet'); if(sheet) sheet.scrollTop = 0;
+  if(parsed.unmatched.length) toast('일부 품목을 불러오지 못했어요: ' + parsed.unmatched.join(', '));
+}
+function cancelEdit(){
+  editingOrder = null; editingAuth = null;
+  document.getElementById('editbar').style.display = 'none';
+  document.getElementById('order_main_btn').textContent = '✅ 주문 완료';
+  document.getElementById('order_main_note').textContent = '주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.';
+  cart = {};
+  renderCart();
+  showStep('step1');
 }
 function receiptChanged(){
   const v = document.getElementById('f_receipt').value;
@@ -1095,19 +1511,7 @@ async function saveOrder(o){
   }
   return {state:'sent', orderNo:o.orderNo};
 }
-async function confirmOrder(){
-  const o = orderPayload(), err = document.getElementById('f_err');
-  if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
-  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
-  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
-  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
-  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
-  err.style.display='none';
-  lastOrder = o;
-  const btn = document.querySelector('#step1 .btn-main');
-  if(btn){ btn.disabled = true; btn.textContent = '주문서 접수 중…'; }
-  const res = await saveOrder(o);
-  if(btn){ btn.disabled = false; btn.textContent = '✅ 주문 완료'; }
+function showDone(o, stateHtml, stateClass){
   window.__lastOrder = o; // 연동/기록용
   document.getElementById('d_name').textContent = o.name;
   document.getElementById('d_goods').textContent = won(o.goodsRegular);
@@ -1122,13 +1526,77 @@ async function confirmOrder(){
   if(sv){
     sv.style.display = '';
     sv.style.background = ''; sv.style.borderColor = ''; sv.style.color = '';
-    if(res.state === 'ok'){ sv.className='shipstat ok'; sv.innerHTML = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
-    else if(res.state === 'sent'){ sv.className='shipstat ok'; sv.innerHTML = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
-    else if(res.state === 'fail'){ sv.className='shipstat'; sv.style.background='#fef2f2'; sv.style.borderColor='#fca5a5'; sv.style.color='#7f1d1d'; sv.innerHTML='⚠️ 자동 접수가 안 됐어요 — 아래 <b>💬 문자로 주문서 보내기</b>를 눌러 주세요'; }
-    else { sv.style.display='none'; }
+    if(stateHtml){ sv.className = stateClass || 'shipstat ok'; sv.innerHTML = stateHtml; }
+    else sv.style.display = 'none';
   }
-  document.getElementById('step1').style.display='none';
-  document.getElementById('step2').style.display='';
+  showStep('step2');
+}
+async function confirmOrder(){
+  if(editingOrder) return submitUpdate();
+  const o = orderPayload(), err = document.getElementById('f_err');
+  if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
+  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
+  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
+  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
+  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
+  err.style.display='none';
+  lastOrder = o;
+  const btn = document.getElementById('order_main_btn') || document.querySelector('#step1 .btn-main');
+  if(btn){ btn.disabled = true; btn.textContent = '주문서 접수 중…'; }
+  const res = await saveOrder(o);
+  if(btn){ btn.disabled = false; btn.textContent = '✅ 주문 완료'; }
+  document.getElementById('done_title').textContent = '주문이 접수되었습니다';
+  document.getElementById('done_sub').textContent = '아래 계좌로 입금해 주시면 제작에 들어갑니다.';
+  let html = '', cls = 'shipstat ok';
+  if(res.state === 'ok'){ html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
+  else if(res.state === 'sent'){ html = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
+  else if(res.state === 'fail'){ cls = 'shipstat'; html = '⚠️ 자동 접수가 안 됐어요 — 아래 <b>💬 문자로 주문서 보내기</b>를 눌러 주세요'; }
+  showDone(o, html, cls);
+  if(res.state === 'fail'){
+    const sv = document.getElementById('save_state');
+    if(sv){ sv.style.background='#fef2f2'; sv.style.borderColor='#fca5a5'; sv.style.color='#7f1d1d'; }
+  }
+}
+async function submitUpdate(){
+  const o = orderPayload(), err = document.getElementById('f_err');
+  if(!o.items.length){ err.textContent='수정할 상품이 없어요. 상품을 담아 주세요.'; err.style.display='block'; return; }
+  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
+  if(!o.phone){ err.textContent='연락처를 적어 주세요.'; err.style.display='block'; return; }
+  if(!addrBase()){ err.textContent='🔍 주소 검색으로 배송지 주소를 넣어 주세요.'; err.style.display='block'; return; }
+  if(o.receipt!=='none' && !o.receiptValue){ err.textContent='현금영수증 번호를 적어 주세요.'; err.style.display='block'; return; }
+  err.style.display='none';
+  o.orderNo = editingOrder.orderNo;
+  o.authName = editingAuth.name; o.authPhone = editingAuth.phone;
+  const btn = document.getElementById('order_main_btn');
+  if(btn){ btn.disabled = true; btn.textContent = '수정 저장 중…'; }
+  const payload = Object.assign({ type:'update' }, o);
+  let j = await postJson(payload);
+  if(!j){
+    try{ await fetch(ORDER_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) }); }catch(e){}
+    await new Promise(r=>setTimeout(r, 1500));
+    try{
+      const r = await fetch(ORDER_ENDPOINT + '?action=lookup&name=' + encodeURIComponent(o.authName) + '&phone=' + encodeURIComponent(o.authPhone), { cache:'no-store' });
+      if(r.ok){ const d = await r.json(); const hit = (d.orders || []).find(x=>x.orderNo===o.orderNo); if(hit && Number(hit.total)===Number(o.total)) j = { ok:true, updated:true, orderNo:o.orderNo }; }
+    }catch(e){}
+  }
+  if(btn){ btn.disabled = false; btn.textContent = '💾 수정 저장'; }
+  if(!j || !j.ok){
+    const map = { locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.' };
+    err.textContent = (j && (map[j.error] || j.error)) || '수정 저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    err.style.display = 'block';
+    return;
+  }
+  const origNo = editingOrder.orderNo;
+  lastOrder = o;
+  editingOrder = null; editingAuth = null;
+  document.getElementById('editbar').style.display = 'none';
+  document.getElementById('order_main_btn').textContent = '✅ 주문 완료';
+  document.getElementById('order_main_note').textContent = '주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.';
+  cart = {};
+  renderCart();
+  document.getElementById('done_title').textContent = '주문이 수정되었습니다';
+  document.getElementById('done_sub').textContent = '수정한 내용으로 주문서가 업데이트되었어요. 아래 계좌로 입금해 주시면 제작에 들어갑니다.';
+  showDone(o, '✅ 주문이 수정되었습니다 · 접수번호 <b>' + origNo + '</b>', 'shipstat ok');
 }
 function copyOrder(){
   if(!lastOrder) return;
