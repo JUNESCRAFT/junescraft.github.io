@@ -814,6 +814,7 @@ let cart = {};
 let editingOrder = null, editingAuth = null;   // 12차 미입금 주문 수정 중일 때
 let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
+let cancelArm = null;                           // '주문 취소' 두 번 누르기 확인 중인 카드 index
 
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
@@ -1201,6 +1202,7 @@ async function doLookup(){
   lookupOrders = data.orders || [];
   lookupAuth = { name, phone };
   reqOpen = null;
+  cancelArm = null;
   if(!lookupOrders.length){ box.innerHTML = '<div class="lnote">일치하는 주문을 찾지 못했어요. 주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>를 그대로 적어 주세요.</div>'; return; }
   renderLookupResults();
 }
@@ -1268,7 +1270,7 @@ function homeCardHtml(o, i){
   if(o.canEdit){
     html += `<div class="lact">
       <button class="btn primary" onclick="startEdit(lookupOrders[${i}])">✏️ 주문 수정</button>
-      <button class="btn danger" onclick="cancelOrderAsk(${i})">주문 취소</button>
+      <button class="btn danger" onclick="cancelOrderAsk(${i})">${cancelArm === i ? '⚠️ 정말 취소할까요?' : '주문 취소'}</button>
     </div>`;
   } else if(o.canRefund){
     html += `<div class="lnote">✅ 주문 확정 — 입금이 확인돼 품목은 직접 수정할 수 없어요. 취소·환불이 필요하면 요청해 주세요.</div>
@@ -1323,13 +1325,19 @@ async function sendRequest(idx, extra){
   o.canEdit = o.canCancel = o.canRefund = o.canReturn = o.editable = false;
   reqOpen = null;
   renderLookupResults();
-  toast(j.requestStatus === '취소' ? '주문을 취소했어요.' : (j.requestStatus + '을 접수했어요. 확인 후 연락드릴게요.'));
+  toast(j.requestStatus === '취소' ? '주문을 취소했어요.' : (j.requestStatus + '이 접수되었어요. 확인 후 연락드릴게요.'));
   return true;
 }
-async function cancelOrderAsk(idx){
+function cancelOrderAsk(idx){
   const o = lookupOrders[idx]; if(!o) return;
-  if(!confirm('미입금 주문 ' + o.orderNo + '을(를) 취소할까요? 취소하면 되돌릴 수 없어요.')) return;
-  await sendRequest(idx, { kind:'cancel' });
+  if(cancelArm === idx){
+    cancelArm = null;
+    sendRequest(idx, { kind:'cancel' });
+    return;
+  }
+  cancelArm = idx;
+  renderLookupResults();
+  toast('한 번 더 누르면 미입금 주문이 바로 취소돼요.');
 }
 async function submitRequest(idx, kind){
   const o = lookupOrders[idx]; if(!o) return;
