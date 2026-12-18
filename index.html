@@ -1526,10 +1526,18 @@ function receiptChanged(){
   const inp = document.getElementById('f_receipt_val');
   inp.style.display = v==='none' ? 'none' : '';
   inp.placeholder = v==='expense' ? '사업자번호 (예: 782-65-00737)' : '휴대폰번호 (예: 010-1234-5678)';
-  /* 소득공제용을 골랐을 때 번호 칸이 비어 있으면 위 연락처 입력값을 채워 넣는다(직접 고칠 수 있음) */
-  if(v === 'income' && !inp.value.trim()){
-    const ph = (document.getElementById('f_phone').value || '').trim();
-    if(ph) inp.value = ph;
+  const ph = (document.getElementById('f_phone').value || '').trim();
+  const phDigits = ph.replace(/[^0-9]/g, '');
+  const curDigits = (inp.value || '').replace(/[^0-9]/g, '');
+  if(v === 'expense'){
+    /* 지출증빙용(사업자번호)으로 바꾸면 자동 입력된 휴대폰 번호는 지운다 */
+    if(inp.dataset.auto === '1' || (phDigits && curDigits === phDigits) || /^01[016789]/.test(curDigits)){
+      inp.value = '';
+    }
+    delete inp.dataset.auto;
+  } else if(v === 'income' && !inp.value.trim()){
+    /* 소득공제용을 골랐을 때 번호 칸이 비어 있으면 위 연락처 입력값을 채워 넣는다 */
+    if(ph){ inp.value = ph; inp.dataset.auto = '1'; }
   }
 }
 function orderPayload(){
