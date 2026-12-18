@@ -302,10 +302,15 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 .qtystepper button:active{background:var(--bg3)}
 .qtystepper span{min-width:24px;text-align:center;font-size:16px;font-weight:800;letter-spacing:-.02em}
 
-/* 내 주문 조회 · 수정 */
-.lookbar{display:flex;justify-content:center;margin:10px 0 0}
-.lookbtn{background:#fff;border:1.5px solid var(--amber-line);color:var(--amber-dark);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 1px 2px rgba(24,24,27,.04)}
-.lookbtn:hover{background:var(--amber-soft)}
+/* 내 주문 조회 · 수정 · 취소 — 진한 차콜 카드 버튼(아래 주황 탭과 구분) */
+.lookbar{display:flex;justify-content:center;margin:12px 0 0}
+.lookbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#18181b;border:1.5px solid #18181b;color:#fff;border-radius:14px;padding:12px 15px;font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 2px 8px rgba(24,24,27,.18)}
+.lookbtn:hover{background:#27272a;border-color:#27272a}
+.lookbtn:active{background:#09090b;transform:scale(.995)}
+.lookbtn-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lookbtn-main{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff}
+.lookbtn-sub{font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:#d4d4d8}
+.lookbtn-go{flex:0 0 auto;font-size:21px;font-weight:800;line-height:1;color:#fff}
 .lookintro{background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.65;color:var(--text2);margin:4px 0 12px}
 .lcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:10px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
 .lcard.old{background:var(--bg2);border-color:var(--line2)}
@@ -389,7 +394,10 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .qtystepper button{width:32px;height:33px;font-size:18px}
   .qtystepper span{min-width:22px;font-size:15px}
   .lookbar{margin-top:8px}
-  .lookbtn{padding:8px 14px;font-size:12.5px}
+  .lookbtn{padding:11px 13px;border-radius:13px}
+  .lookbtn-main{font-size:14.5px}
+  .lookbtn-sub{font-size:11.5px}
+  .lookbtn-go{font-size:19px}
   .setbuy .setprice{font-size:19px}
   .setbuy .setnow{gap:4px}
   .setbuy .setperk{font-size:10px;padding:1px 6px;letter-spacing:-.02em}
@@ -469,7 +477,13 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   </div>
 
   <div class="lookbar" id="lookbar">
-    <button type="button" class="lookbtn" onclick="openLookup()">📋 내 주문 조회 · 수정</button>
+    <button type="button" class="lookbtn" onclick="openLookup()">
+      <span class="lookbtn-txt">
+        <span class="lookbtn-main">📋 내 주문 조회 · 수정 · 취소</span>
+        <span class="lookbtn-sub">이전 주문 확인 · 변경 · 취소하기</span>
+      </span>
+      <span class="lookbtn-go" aria-hidden="true">›</span>
+    </button>
   </div>
 
   <nav class="viewtabs" id="viewtabs" aria-label="상품 보기 전환">
@@ -626,7 +640,7 @@ body:has(#statsbar.on) .viewtabs{top:38px}
           <div class="err" id="f_err"></div>
           <button class="btn-main" id="order_main_btn" onclick="confirmOrder()">✅ 주문 완료</button>
           <div class="sub" style="margin:10px 0 0;text-align:center;font-size:13px" id="order_main_note">주문 완료를 누르면 주문서가 접수되고 입금 계좌가 나옵니다 — 바로 결제되는 것은 아니에요.</div>
-          <div style="text-align:center;margin-top:10px;font-size:13px"><a href="javascript:void(0)" onclick="openLookup()">📋 이미 주문하셨나요? 내 주문 조회 · 수정</a></div>
+          <div style="text-align:center;margin-top:10px;font-size:13px"><a href="javascript:void(0)" onclick="openLookup()">📋 내 주문 조회 · 수정 · 취소</a></div>
         </div>
     </div>
 
@@ -1331,7 +1345,7 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
 
 /* ============ 모달 · 탭 · 주문 ============ */
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
-const MODAL_TITLES = { cart:'🧺 장바구니함', step1:'🧺 장바구니 · 주문서', lookup:'📋 내 주문 조회 · 수정', step2:'✅ 주문 완료' };
+const MODAL_TITLES = { cart:'🧺 장바구니함', step1:'🧺 장바구니 · 주문서', lookup:'📋 내 주문 조회 · 수정 · 취소', step2:'✅ 주문 완료' };
 function showStep(which){
   if(which !== 'cart') resetClearArm();
   document.getElementById('step1').style.display = which === 'step1' ? '' : 'none';
