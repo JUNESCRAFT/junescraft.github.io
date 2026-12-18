@@ -898,9 +898,10 @@ function toast(msg){
 /* 카드 안 수량 선택 (상품·세트 공통) — 기본 1개, − 1 + */
 const pickQty = {};
 function pickOf(k){ return Math.max(1, Math.min(99, Number(pickQty[k]) || 1)); }
-function chPick(k, d){
+function chPick(prefix, id, d){
+  const k = prefix + ':' + id;
   pickQty[k] = Math.min(99, Math.max(1, pickOf(k) + d));
-  const el = document.getElementById('pq-' + k.replace(':', '-'));
+  const el = document.getElementById('pq-' + prefix + '-' + id);
   if(el) el.textContent = pickQty[k];
 }
 function takePick(k){
