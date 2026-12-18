@@ -239,6 +239,13 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 footer{border-top:1px solid var(--line);margin-top:28px;padding:24px 0 34px;font-size:12.5px;color:var(--muted);line-height:1.8}
 footer .biz{margin-top:9px}
 footer b{color:var(--text2)}
+footer .foot-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+footer .foot-grid .biz{flex:1 1 auto;min-width:0}
+footer .escrow{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:1px;text-align:center}
+footer .escrow-mark{display:block;line-height:0;border-radius:8px}
+footer .escrow-mark img{width:68px;height:auto;border:0}
+footer .escrow-link{font-size:10.5px;font-weight:700;line-height:1.35;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer .escrow-link:hover{color:var(--amber-dark)}
 
 /* 보기 전환 탭 (전체 상품 / 추천 세트) — 공지 배너 바로 아래, 스크롤해도 상단 고정 */
 .viewtabs{position:sticky;top:0;z-index:44;margin:14px -18px 0;padding:8px 18px;background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
@@ -399,6 +406,10 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   #cartbar button{padding:11px 16px;font-size:14px;border-radius:11px}
   #modal .sheet{padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
   footer{margin-top:16px;padding:14px 0 20px;font-size:11.5px;line-height:1.7}
+  footer .foot-grid{flex-direction:column;gap:9px}
+  footer .escrow{flex-direction:row;align-items:center;gap:10px;text-align:left}
+  footer .escrow-mark img{width:54px}
+  footer .escrow-link{font-size:10.5px}
 }
 </style>
 </head>
@@ -473,13 +484,38 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 
   <footer>
     <div><b>준크래프트</b> · 주문 제작 목공지그</div>
-    <div class="biz">
-      사업자등록번호 <b>782-65-00737</b><br>
-      주소 : 경기도 안양시 동안구 경수대로544번길 32<br>
-      대표 연락처 : <a href="tel:010-3368-5507">010-3368-5507</a><br>
-      제조자 : 준크래프트 · 제조국 : 국산 · A/S 6개월 무상
+    <div class="foot-grid">
+      <div class="biz">
+        상호 <b>준크래프트</b> | 대표자 <b>허준</b><br>
+        사업자등록번호 <b>782-65-00737</b><br>
+        주소 : 경기도 안양시 동안구 경수대로544번길 32, 302호(호계동, 진우아파트)<br>
+        연락처 : <a href="tel:010-3368-5507">010-3368-5507</a> | 이메일 : <a href="mailto:tricheo@gmail.com">tricheo@gmail.com</a><br>
+        제조자 : 준크래프트 · 제조국 : 국산 · A/S 6개월 무상
+      </div>
+      <div class="escrow">
+        <a class="escrow-mark" href="https://okbfex.kbstar.com/quics?page=C021590&amp;cc=b034066:b035526&amp;mHValue=ef75cbfc3d4be0e0ea9ce867e900514c" onclick="onPopKBAuthMark();return false;" title="KB에스크로 이체 판매자 인증마크 — 클릭하면 판매자 확인정보가 열립니다">
+          <img src="assets/kb_escrow_mark.gif" alt="KB에스크로 이체 인증마크" width="101" height="105" loading="lazy">
+        </a>
+        <a class="escrow-link" href="https://okbfex.kbstar.com/quics?page=C016760&amp;mHValue=ef75cbfc3d4be0e0ea9ce867e900514c" target="_blank" rel="noopener">KB에스크로 이체 바로가기</a>
+      </div>
     </div>
   </footer>
+
+  <!-- KB에스크로 이체 판매자 인증마크: 클릭 시 KB 팝업 확인창(폼 POST) -->
+  <form name="KB_AUTHMARK_FORM" id="KB_AUTHMARK_FORM" method="post" action="https://okbfex.kbstar.com/quics" target="KB_AUTHMARK" style="display:none">
+    <input type="hidden" name="page" value="C021590">
+    <input type="hidden" name="cc" value="b034066:b035526">
+    <input type="hidden" name="mHValue" value="ef75cbfc3d4be0e0ea9ce867e900514c">
+  </form>
+  <script>
+  /* KB국민은행 제공 코드: KB에스크로 이체 판매자 인증마크 팝업 확인 */
+  function onPopKBAuthMark(){
+    window.open('', 'KB_AUTHMARK', 'height=604, width=648, status=yes, toolbar=no, menubar=no, location=no');
+    document.KB_AUTHMARK_FORM.action = 'https://okbfex.kbstar.com/quics';
+    document.KB_AUTHMARK_FORM.target = 'KB_AUTHMARK';
+    document.KB_AUTHMARK_FORM.submit();
+  }
+  </script>
 </main>
 
 <!-- 하단 고정 장바구니 바 -->
