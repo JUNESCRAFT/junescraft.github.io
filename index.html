@@ -891,7 +891,7 @@ let editingOrder = null, editingAuth = null;   // 12차 미입금 주문 수정 
 let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
 let cancelArm = null;                           // '주문 취소' 두 번 누르기 확인 중인 카드 index
-let clearArm = null;                            // 장바구니함 '전체 비우기' 두 번 누르기 확인 타이머
+let clearArm = null;                            // 장바구니함 '전체 비우기' 두 번 누르기 확인 중
 
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
@@ -1326,6 +1326,7 @@ document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
 const MODAL_TITLES = { cart:'🧺 장바구니함', step1:'🧺 장바구니 · 주문서', lookup:'📋 내 주문 조회 · 수정', step2:'✅ 주문 완료' };
 function showStep(which){
+  if(which !== 'cart') resetClearArm();
   document.getElementById('step1').style.display = which === 'step1' ? '' : 'none';
   document.getElementById('step2').style.display = which === 'step2' ? '' : 'none';
   document.getElementById('stepLookup').style.display = which === 'lookup' ? '' : 'none';
@@ -1335,7 +1336,7 @@ function showStep(which){
   ['carttools','cartactions'].forEach(id=>{ const el = document.getElementById(id); if(el) el.style.display = which === 'cart' ? '' : 'none'; });
 }
 function resetClearArm(){
-  clearTimeout(clearArm); clearArm = null;
+  clearArm = null;
   const b = document.getElementById('ct_clear'); if(b){ b.textContent = '전체 비우기'; b.classList.remove('arm'); }
 }
 function scrollModalTop(){
@@ -1367,18 +1368,18 @@ function goOrderFromCart(){
   renderCart();
   scrollModalTop();
 }
-/* 장바구니함 '전체 비우기' — 두 번 누르면 비워진다 */
+/* 장바구니함 '전체 비우기' — 두 번 누르면 비워진다 (창을 닫거나 화면을 옮기면 풀림) */
 function clearCartAsk(){
   const b = document.getElementById('ct_clear');
   if(clearArm){
-    clearTimeout(clearArm); clearArm = null;
+    clearArm = null;
     cart = {};
     if(b){ b.textContent = '전체 비우기'; b.classList.remove('arm'); }
     renderCart();
     toast('🧺 장바구니를 비웠어요');
     return;
   }
-  clearArm = setTimeout(()=>{ clearArm = null; if(b){ b.textContent = '전체 비우기'; b.classList.remove('arm'); } }, 3000);
+  clearArm = true;
   if(b){ b.textContent = '⚠️ 한 번 더 누르면 비워요'; b.classList.add('arm'); }
 }
 function closeModal(){
