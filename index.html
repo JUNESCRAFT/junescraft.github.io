@@ -362,6 +362,20 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .stbadge.ship{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 .stbadge.req{background:#fef3c7;border-color:#fcd34d;color:#92400e}
 .stbadge.fin{background:#f4f4f5;border-color:#d4d4d8;color:#3f3f46}
+/* 배송/운송장 조회 박스 (내 주문 조회 카드) */
+.trkbox{margin-top:9px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:10px 11px}
+.trkbox .trktop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.trkbox .trkcarrier{font-size:12.5px;font-weight:800;color:#1d4ed8;letter-spacing:-.01em}
+.trkbox .trkdate{font-size:11.5px;font-weight:700;color:#1e40af;background:#dbeafe;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.trkbox .trknumrow{display:flex;align-items:center;gap:7px;margin-top:7px;background:#fff;border:1px solid #bfdbfe;border-radius:9px;padding:7px 10px}
+.trkbox .trklabel{font-size:11px;font-weight:800;color:#475569;white-space:nowrap}
+.trkbox .trknum{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:18px;font-weight:800;letter-spacing:.4px;color:#0f172a;line-height:1.3;word-break:break-all}
+.trkbox .trkbtns{display:flex;gap:6px;margin-top:8px}
+.trkbox .trkbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;padding:11px 8px;font-size:13.5px;font-weight:800;font-family:inherit;line-height:1.25;text-align:center;cursor:pointer;border:1.5px solid transparent;text-decoration:none;white-space:nowrap}
+.trkbox .trkbtn.copy{background:#fff;border-color:#93c5fd;color:#1d4ed8}
+.trkbox .trkbtn.copy:active{background:#dbeafe;transform:scale(.98)}
+.trkbox .trkbtn.go{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 2px 6px rgba(29,78,216,.22)}
+.trkbox .trkbtn.go:active{background:#1e40af;transform:scale(.98)}
 .reqform{margin-top:10px;background:var(--bg2);border:1.5px solid var(--amber-line);border-radius:12px;padding:11px 12px}
 .reqform h5{font-size:13.5px;margin-bottom:2px;letter-spacing:-.02em}
 .reqform label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:8px 0 4px}
@@ -2138,15 +2152,65 @@ function statusLabelOf(o){
   if(o.status === '입금완료') return {cls:'paid', label:'입금완료'};
   return {cls:'', label:o.status || '상태 없음'};
 }
+/* 운송장 번호로 택배사·배송조회 주소를 정한다(준크래프트 판매내역 미니앱 trackInfo와 같은 규칙).
+   · GS25 편의점택배(CJ대한통운 배송) — 3651로 시작하는 12자리
+   · 그 밖의 번호 — CJ대한통운 */
+function trackInfoOf(inv){
+  const num = String(inv == null ? '' : inv).replace(/[^0-9]/g, '');
+  if(!num) return null;
+  if(/^3651\d{8}$/.test(num)){
+    return { invoice:num, carrier:'GS25 편의점택배 (CJ대한통운)',
+             url:'https://www.cvsnet.co.kr/invoice/tracking.do?invoice_no=' + num };
+  }
+  return { invoice:num, carrier:'CJ대한통운',
+           url:'https://trace.cjlogistics.com/next/tracking.html?wblNo=' + num };
+}
+function trackingBoxHtml(o){
+  const t = trackInfoOf(o && o.shipInvoice);
+  if(!t) return '';
+  const date = o.shipAt ? `<span class="trkdate">발송일 ${escHtml(o.shipAt)}</span>` : '';
+  return `<div class="trkbox">
+    <div class="trktop"><span class="trkcarrier">🚚 ${escHtml(t.carrier)}</span>${date}</div>
+    <div class="trknumrow"><span class="trklabel">운송장</span><b class="trknum">${escHtml(t.invoice)}</b></div>
+    <div class="trkbtns">
+      <button type="button" class="trkbtn copy" onclick="copyInvoice('${escHtml(t.invoice)}', this)">📋 번호 복사</button>
+      <a class="trkbtn go" target="_blank" rel="noopener" href="${escHtml(t.url)}">🚚 배송 조회</a>
+    </div>
+  </div>`;
+}
+function copyInvoice(inv, btn){
+  inv = String(inv == null ? '' : inv).replace(/[^0-9]/g, '');
+  if(!inv) return;
+  const done = ()=>{
+    toast('운송장 번호를 복사했어요');
+    if(btn){
+      const old = btn.textContent;
+      btn.textContent = '✓ 복사됨';
+      setTimeout(()=>{ if(btn.isConnected) btn.textContent = old; }, 1300);
+    }
+  };
+  const fallback = ()=>{
+    const ta = document.createElement('textarea');
+    ta.value = inv; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(inv).then(done).catch(()=>{ fallback(); done(); });
+  } else { fallback(); done(); }
+}
 function oldCardHtml(o, i){
   const st = statusLabelOf(o);
   const b = [`<span class="stbadge ${st.cls}">${escHtml(st.label)}</span>`];
-  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료${o.shipInvoice ? ' ' + escHtml(String(o.shipInvoice).slice(-6)) : ''}</span>`);
+  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료</span>`);
   return `<div class="lcard old">
     <div class="lhead"><b>${escHtml(o.round)}</b>${b.join('')}</div>
     <div class="lmeta">${escHtml(o.date || '')}${o.seq ? ' · ' + escHtml(String(o.seq)) + '번' : ''} · 지난 회차 주문</div>
     <div class="litems">${escHtml(o.items || '주문내역 없음')}</div>
     <div class="ltotal"><span>결제금액${o.qty ? ' · ' + o.qty + '개' : ''}</span><b>${won(Number(o.amount)||0)}</b></div>
+    ${trackingBoxHtml(o)}
     <div class="lnote">지난 회차(1~11차) 주문은 조회만 됩니다. 문의는 문자(010-3368-5507)로 주세요.</div>
   </div>`;
 }
@@ -2220,7 +2284,7 @@ function lookupReceiptHtml(o){
 function homeCardHtml(o, i){
   const st = statusLabelOf(o);
   const b = [`<span class="stbadge ${st.cls}">${escHtml(st.label)}</span>`];
-  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료${o.shipInvoice ? ' ' + escHtml(String(o.shipInvoice).slice(-6)) : ''}</span>`);
+  if(o.shipState === '배송완료') b.push(`<span class="stbadge ship">📦 배송완료</span>`);
   if(o.requestStatus) b.push(`<span class="stbadge req">📩 ${escHtml(o.requestStatus)}</span>`);
   const meta = `주문일시 ${escHtml(o.orderedAt || '')}${o.updatedAt ? ' · 수정 ' + escHtml(o.updatedAt) : ''}`;
   let html = `<div class="lcard">
@@ -2228,7 +2292,8 @@ function homeCardHtml(o, i){
     <div class="lmeta">12차 신년특별판매 · ${meta}</div>
     <div class="litems">${escHtml(o.summary)}</div>
     ${lookupReceiptHtml(o)}
-    <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>`;
+    <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>
+    ${trackingBoxHtml(o)}`;
   if(o.requestStatus){
     html += `<div class="lnote" style="margin-top:8px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:8px 10px">📩 <b>${escHtml(o.requestStatus)}</b> 접수됨${o.requestAt ? ' · ' + escHtml(o.requestAt) : ''}<br>${escHtml(o.requestDetail || '')}</div>`;
   }
