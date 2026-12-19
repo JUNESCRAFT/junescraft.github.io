@@ -842,7 +842,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 </div>
 
 <!-- 주문서 모달 -->
-<div id="modal" class="modal-root">
+<div id="modal" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="mtitle" aria-hidden="true">
   <div class="dim" onclick="closeModal()"></div>
   <div class="sheet">
     <div class="mhead">
@@ -963,7 +963,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 </div>
 
 <!-- 상품·세트 상세 모달 (카드 탭하면 열림) -->
-<div id="dmodal" class="modal-root" aria-hidden="true">
+<div id="dmodal" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
   <div class="dim" onclick="closeDetail()"></div>
   <div class="sheet">
     <div class="mhead">
@@ -980,7 +980,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 </div>
 
 <!-- 기종 선택 (스냅가이드 4기종 등) -->
-<div id="pick" class="modal-root" aria-hidden="true">
+<div id="pick" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="pick_title" aria-hidden="true">
   <div class="dim" onclick="closePicker()"></div>
   <div class="sheet">
     <div class="mhead">
@@ -1754,9 +1754,21 @@ function pickPriceOf(kind, id, i){
   return setPrice(s, i);
 }
 function minOptionPrice(p){ return Math.min.apply(null, p.options.map(o=>o.price)); }
+/* 기종 선택에 따라 가격이 달라지는 상품·세트(스냅가이드 · 스냅가이드 포함 세트)는
+   기종을 정하기 전 행 카드에서 최저가 뒤에 ~ 를 붙여 보여 준다 (예: 105,000원~).
+   상세 모달에서 기종을 고르면 그 기종의 정확한 가격만 보여 주고, 장바구니·주문 합계에는 ~ 를 절대 붙이지 않는다. */
+function hasPriceRange(kind, id){
+  const opts = pickOptsOf(kind, id);
+  if(!opts || opts.length < 2) return false;
+  const s = kind === 's' ? SETS.find(x=>x.id===id) : null;
+  const prices = opts.map((o, i)=> kind === 'p' ? o.price : setPrice(s, i));
+  return Math.max.apply(null, prices) > Math.min.apply(null, prices);
+}
+function wonRange(price, range){ return won(price) + (range ? '~' : ''); }
 function productRowHtml(p){
   const so = isSoldOut(p.id);
   const unit = p.options ? minOptionPrice(p) : p.price;
+  const range = p.options ? hasPriceRange('p', p.id) : false;
   const tag = p.options
     ? `<button type="button" class="vchip" id="vchip-p-${p.id}" onclick="event.stopPropagation();openPicker('p','${p.id}')" aria-label="${p.name} 기종별 수량 선택"><span id="vchip-t-p-${p.id}">${rowChipText('p', p.id)}</span> ▾</button>`
     : `<span class="bdesc">${p.desc}</span>`;
@@ -1764,7 +1776,7 @@ function productRowHtml(p){
     <span class="pthumb"><img class="pt" src="${thumbOf(p)}" alt="${p.name}" width="56" height="56" loading="lazy"><span class="pchk" aria-hidden="true">✓</span></span>
     <div class="pm">
       <div class="pn">${p.name}</div>
-      <div class="pp" id="pp-${p.id}">${won(unit)}</div>
+      <div class="pp" id="pp-${p.id}">${wonRange(unit, range)}</div>
       <div class="ptag">${tag}</div>
     </div>
     <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${p.name} 수량 선택">
@@ -1780,13 +1792,14 @@ function setRowHtml(s){
   const first = PRODUCTS.find(x=>x.id===s.parts[0].id);
   /* 행 카드 가격은 가장 기본 기종(보쉬·마끼다·밀워키 = 디월트보다 5,000원 저렴) 기준 표시 */
   const regular = setRegular(s, 0), price = setPrice(s, 0);
+  const range = brandOpts ? hasPriceRange('s', s.id) : false;
   const chip = brandOpts ? `<button type="button" class="vchip" id="vchip-s-${s.id}" onclick="event.stopPropagation();openPicker('s','${s.id}')" aria-label="${s.name} 스냅가이드 기종별 수량 선택"><span id="vchip-t-s-${s.id}">${rowChipText('s', s.id)}</span> ▾</button>` : '';
   return `<div class="srow-card${so?' soldout':''}" id="set-${s.id}" onclick="openDetail('s','${s.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('s','${s.id}')}">
     <span class="sthumb"><img src="${thumbOf(first)}" alt="${s.name}" width="72" height="72" loading="lazy"><span class="semoji" aria-hidden="true">${s.emoji}</span></span>
     <div class="sm">
       <div class="sn">${s.name}</div>
       <div class="sd">${s.desc}</div>
-      <div class="sprices"><span class="sreg" id="sreg-row-${s.id}">정가 <s>${won(regular)}</s></span><span class="sarrow">→</span><b class="sprice" id="sprice-row-${s.id}">${won(price)}</b></div>
+      <div class="sprices"><span class="sreg" id="sreg-row-${s.id}">정가 <s>${won(regular)}</s></span><span class="sarrow">→</span><b class="sprice" id="sprice-row-${s.id}">${wonRange(price, range)}</b></div>
       <div class="smeta"><span class="sperk" id="sperk-row-${s.id}">${won(regular - price)} 할인 · 무료배송</span>${chip}</div>
     </div>
     <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${s.name} 수량 선택">
@@ -1810,10 +1823,10 @@ function renderRowUI(){
     const nEl = document.getElementById('rq-p-' + p.id);
     if(nEl){ nEl.textContent = qty; nEl.classList.toggle('on', qty > 0); if(nEl.parentElement) nEl.parentElement.classList.toggle('on', qty > 0); }
     if(p.options){
-      const pp = document.getElementById('pp-' + p.id); if(pp) pp.textContent = won(minOptionPrice(p));
+      const pp = document.getElementById('pp-' + p.id); if(pp) pp.textContent = wonRange(minOptionPrice(p), hasPriceRange('p', p.id));
       const vt = document.getElementById('vchip-t-p-' + p.id); if(vt) vt.textContent = rowChipText('p', p.id);
       /* 상세 모달의 가격은 그 안의 기종 select(selOpt) 기준 */
-      const dp = document.getElementById('dprice-' + p.id); if(dp) dp.innerHTML = won(p.options[oi].price) + ' <small>부터</small>';
+      const dp = document.getElementById('dprice-' + p.id); if(dp) dp.textContent = won(p.options[oi].price);
     }
   });
   SETS.forEach(s=>{
@@ -1824,7 +1837,7 @@ function renderRowUI(){
     if(pr){
       const regular = setRegular(s, 0), price = setPrice(s, 0);
       const reg = document.getElementById('sreg-row-' + s.id); if(reg) reg.innerHTML = '정가 <s>' + won(regular) + '</s>';
-      pr.textContent = won(price);
+      pr.textContent = wonRange(price, hasPriceRange('s', s.id));
       const pk = document.getElementById('sperk-row-' + s.id); if(pk) pk.textContent = won(regular - price) + ' 할인 · 무료배송';
     }
     const opts = pickOptsOf('s', s.id);
@@ -1929,7 +1942,7 @@ function openPicker(kind, id){
      <button type="button" class="btn-main pf-ok" id="pick_ok" onclick="confirmPicker()">확인</button>`;
   renderPickerState();
   const m = document.getElementById('pick');
-  m.classList.add('on');
+  m.classList.add('on'); m.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
   const mb = m.querySelector('.mbody'); if(mb) mb.scrollTop = 0;
 }
@@ -1958,7 +1971,7 @@ function confirmPicker(){
 }
 function closePicker(){
   pickCtx = null;
-  document.getElementById('pick').classList.remove('on');
+  const m = document.getElementById('pick'); m.classList.remove('on'); m.setAttribute('aria-hidden','true');
   if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('dmodal').classList.contains('on')) document.body.style.overflow = '';
 }
 
@@ -1982,7 +1995,7 @@ function productDetailHtml(p){
         ${p.spec ? `<div class="spec">${p.spec.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>` : ''}
       </details>
       <div class="prow">
-        <span class="price" id="dprice-${p.id}">${won(p.options ? p.options[oi].price : p.price)}${p.options?' <small>부터</small>':''}</span>
+        <span class="price" id="dprice-${p.id}">${won(p.options ? p.options[oi].price : p.price)}</span>
         <span class="ship">· 세트 포함 또는 단품 2개 이상 &amp; 12만 원 이상이면 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
       </div>
       <div class="incart" id="incart-${p.id}" style="display:none"></div>
@@ -2055,14 +2068,14 @@ function openDetail(kind, id){
     document.getElementById('dbody').innerHTML = setDetailHtml(s);
   }
   detailCtx = { kind, id };
-  document.getElementById('dmodal').classList.add('on');
+  const dm = document.getElementById('dmodal'); dm.classList.add('on'); dm.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
   renderInCartBadges();
   renderRowUI();
   const mb = document.querySelector('#dmodal .mbody'); if(mb) mb.scrollTop = 0;
 }
 function closeDetail(){
-  document.getElementById('dmodal').classList.remove('on');
+  const dm = document.getElementById('dmodal'); dm.classList.remove('on'); dm.setAttribute('aria-hidden','true');
   document.getElementById('dbody').innerHTML = '';
   detailCtx = null;
   if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('pick').classList.contains('on')) document.body.style.overflow = '';
@@ -2072,7 +2085,7 @@ function syncDetailOpt(kind, id, oi){
     const sel = document.getElementById('sel-' + id); if(sel) sel.value = String(oi);
     const p = PRODUCTS.find(x=>x.id===id);
     const dp = document.getElementById('dprice-' + id);
-    if(dp && p && p.options) dp.innerHTML = won(p.options[oi].price) + ' <small>부터</small>';
+    if(dp && p && p.options) dp.textContent = won(p.options[oi].price);
   } else {
     const sel = document.getElementById('setsel-' + id); if(sel) sel.value = String(oi);
     const s = SETS.find(x=>x.id===id);
@@ -2147,7 +2160,7 @@ function scrollModalTop(){
   const body = document.querySelector('#modal .mbody'); if(body) body.scrollTop = 0;
 }
 function openModal(step){
-  renderCart(); document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden';
+  renderCart(); const mm = document.getElementById('modal'); mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   showStep(step === 'lookup' ? 'lookup' : 'step1');
   applyOrderLock();
   scrollModalTop();
@@ -2156,8 +2169,9 @@ function openModal(step){
 /* 하단 바 왼쪽(담은 상품) → 장바구니함: 담은 목록·수량·기종·삭제·전체 비우기·합계를 먼저 확인 */
 function openCartBox(){
   if(!cartCount()){ toast('🧺 장바구니가 비어 있어요 — 상품 카드에서 담아 보세요'); return; }
-  if(!document.getElementById('modal').classList.contains('on')){
-    document.getElementById('modal').classList.add('on'); document.body.style.overflow='hidden';
+  const mm = document.getElementById('modal');
+  if(!mm.classList.contains('on')){
+    mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }
   resetClearArm();
   showStep('cart');
@@ -2188,7 +2202,7 @@ function clearCartAsk(){
 }
 function closeModal(){
   resetClearArm();
-  document.getElementById('modal').classList.remove('on');
+  const mm = document.getElementById('modal'); mm.classList.remove('on'); mm.setAttribute('aria-hidden','true');
   closePostcode();
   document.body.style.overflow='';
   showStep('step1');
@@ -3319,6 +3333,19 @@ function closePolicy(){
   const anyOpen = document.getElementById('modal').classList.contains('on') || document.getElementById('dmodal').classList.contains('on') || document.getElementById('pick').classList.contains('on') || document.getElementById('pclayer').classList.contains('on');
   document.body.style.overflow = anyOpen ? 'hidden' : '';
 }
+
+/* ============ Esc 키 — 가장 위에 열린 창 하나만 닫기 ============
+   겹쳐 열린 순서(높은 z-index)대로 #pmodal(56) → #pick(54) → #dmodal(52) → #modal(50) 중
+   맨 위의 것 하나만 닫는다. 예: #modal 위에 #pmodal이 떠 있으면 Esc는 #pmodal만 닫고 #modal은 그대로 둔다. */
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape' && e.key !== 'Esc') return;
+  if(e.defaultPrevented || e.isComposing) return;
+  const isOn = id => { const el = document.getElementById(id); return !!el && el.classList.contains('on'); };
+  if(isOn('pmodal')){ e.preventDefault(); closePolicy(); return; }
+  if(isOn('pick')){ e.preventDefault(); closePicker(); return; }
+  if(isOn('dmodal')){ e.preventDefault(); closeDetail(); return; }
+  if(isOn('modal')){ e.preventDefault(); closeModal(); return; }
+});
 
 /* ============ 방문자 수 집계 (사장님만 확인) ============
    - 일반 방문자 화면에는 숫자가 전혀 보이지 않습니다.
