@@ -153,7 +153,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .igg{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);padding:9px 9px 10px}
 .igg-h{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
 .igg-h .igg-ic{font-size:14px;line-height:1}
-.igg-h small{font-size:11px;font-weight:800;color:#fff;background:var(--igc,#b45309);border-radius:999px;padding:1px 7px;letter-spacing:0;white-space:nowrap}
+.igg-h small{font-size:11px;font-weight:800;color:var(--igfg,#fff);background:var(--igc,#b45309);border-radius:999px;padding:1px 7px;letter-spacing:0;white-space:nowrap}
 .igg-sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
 .iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
 .igcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--igc,#b45309);border-radius:9px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 1px 2px rgba(24,24,27,.05);-webkit-tap-highlight-color:transparent}
@@ -1195,7 +1195,9 @@ const PRODUCTS = [
 
 /* ============ 인스타 사용법 영상 갤러리 데이터 (2026-12-19 @junescraft 색상별 커버 기준 · 최신순) ============
    상품별 색상은 인스타그램 대표사진 커버 색과 같다: 스냅=빨강 · 스판=파랑 · 도어핏=주황 · 거리측정기=초록 · 풋스위치=노랑 · 레벨기=회색 · 플랫=진회색 */
-const IG_COLOR = { snapguide:'#dc2626', spanguide:'#2563eb', doorfit:'#ea580c', distkit:'#16a34a', footswitch:'#eab308', levelholder:'#64748b', flatguide:'#6b7280' };
+const IG_COLOR = { snapguide:'#dc2626', spanguide:'#2563eb', doorfit:'#c2410c', distkit:'#15803d', footswitch:'#eab308', levelholder:'#64748b', flatguide:'#6b7280' };
+/* 배지 글자색: 풋스위치 노랑(#eab308) 위 흰 글씨는 대비 1.92:1이라 진한 검정으로(9.25:1) */
+const IG_BADGE_FG = { footswitch:'#111827' };
 const IG_VIDEOS = {
   snapguide:[
     {p:'Df7C9kIIaL8',t:'부싱 탈착, 이렇게 간편하게'},
@@ -1255,8 +1257,8 @@ function igGalleryHtml(ids, isSet){
   const total = groups.reduce((n,g)=>n+g.list.length, 0);
   if(!total) return '';
   if(!isSet){
-    const g = groups[0], c = IG_COLOR[g.p.id] || '#b45309';
-    return `<div class="igg" style="--igc:${c}">
+    const g = groups[0], c = IG_COLOR[g.p.id] || '#b45309', fg = IG_BADGE_FG[g.p.id] || '#fff';
+    return `<div class="igg" style="--igc:${c};--igfg:${fg}">
       <div class="igg-h"><span class="igg-ic">🎬</span><span>사용법 인스타 영상</span><small>${g.list.length}개</small></div>
       <div class="igg-sub">썸네일을 누르면 인스타그램 릴스가 새 창으로 열려요.</div>
       <div class="iggrid">${g.list.map(v=>igCardHtml(v, c)).join('')}</div>
