@@ -20,7 +20,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;padding-bottom:92px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 a{color:var(--amber);text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
@@ -33,11 +33,18 @@ header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0
 .sns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .sns a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;color:var(--text2);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.04)}
 .sns a:hover{border-color:var(--amber);color:var(--amber-dark)}
+.sns .lbl-s{display:none}
 
 /* 공지 배너 */
 .notice{margin:18px 0 2px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.7;color:#5b3a12}
 .notice b{color:var(--amber-dark);font-weight:800}
+.notice .nline{font-size:14.5px;line-height:1.65}
+.notice .nline2{margin-top:2px;font-size:13.5px;line-height:1.65}
 .notice .shipnote{display:block;margin-top:8px;padding-top:9px;border-top:1px dashed #eccfa8;font-size:13.5px;color:#6b4a22}
+.notice .nmore{display:none}
+.notice .nmore>summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:800;color:var(--amber-dark);margin-top:3px;display:inline-block;user-select:none;line-height:1.5}
+.notice .nmore>summary::-webkit-details-marker{display:none}
+.notice .nmore .shipnote{margin-top:5px;padding-top:5px;font-size:11px;line-height:1.55}
 
 /* 추천 세트 메뉴 */
 .setgrid{display:grid;gap:13px;margin-top:4px}
@@ -146,17 +153,17 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 #cartbar .orderbtn:active{background:var(--amber-dark);transform:scale(.99)}
 
 /* 토스트 */
-#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:70;background:rgba(24,24,27,.94);color:#fff;font-size:14px;font-weight:700;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 36px);text-align:center;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:70;background:rgba(24,24,27,.94);color:#fff;font-size:14px;font-weight:700;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 36px);text-align:center;line-height:1.5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 모달 */
-#modal{position:fixed;inset:0;z-index:50;display:none}
-#modal.on{display:block}
-#modal .dim{position:absolute;inset:0;background:rgba(24,24,27,.45)}
-#modal .sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100vh - 76px);max-height:min(84dvh, calc(100dvh - 76px));display:flex;flex-direction:column;overflow:hidden;background:#fff;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(24,24,27,.16);padding:0;max-width:560px;margin:0 auto}
-#modal .mhead{flex-shrink:0;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
-#modal .mbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(88px + env(safe-area-inset-bottom))}
-#modal h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.03em}
+.modal-root{position:fixed;inset:0;z-index:50;display:none}
+.modal-root.on{display:block}
+.modal-root .dim{position:absolute;inset:0;background:rgba(24,24,27,.45)}
+.modal-root .sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100vh - 76px);max-height:min(84dvh, calc(100dvh - 76px));display:flex;flex-direction:column;overflow:hidden;background:#fff;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(24,24,27,.16);padding:0;max-width:560px;margin:0 auto}
+.modal-root .mhead{flex-shrink:0;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
+.modal-root .mbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(88px + env(safe-area-inset-bottom))}
+.modal-root h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.03em}
 .modal-close{margin-left:auto;background:var(--bg3);border:none;border-radius:50%;width:34px;height:34px;font-size:15px;line-height:1;color:var(--text2);cursor:pointer;font-family:inherit}
 .modal-close:hover{background:#eae5dc}
 .tabs{display:flex;gap:9px;margin:16px 0}
@@ -275,7 +282,7 @@ footer .escrow-link:hover{color:var(--amber-dark)}
 
 /* 보기 전환 탭 (전체 상품 / 추천 세트) — 공지 배너 바로 아래, 스크롤해도 상단 고정 */
 .viewtabs{position:sticky;top:0;z-index:44;margin:14px -18px 0;padding:8px 18px;background:rgba(248,247,244,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
-body:has(#statsbar.on) .viewtabs{top:38px}
+body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .vtrack{display:flex;gap:8px;max-width:560px;margin:0 auto}
 .vtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 6px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--text2);font-family:inherit;cursor:pointer;line-height:1.25;box-shadow:0 1px 2px rgba(24,24,27,.04)}
 .vtab .vt-main{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;letter-spacing:-.03em}
@@ -354,28 +361,112 @@ body:has(#statsbar.on) .viewtabs{top:38px}
 .editbar .small{font-size:12px;color:#6b4a22;margin-top:2px}
 .editbar .btn-ghost{margin-top:8px;padding:9px 12px;font-size:13px;border-radius:10px}
 
-@media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} #modal .sheet{max-width:600px} #statsbar .in{max-width:600px} }
+@media(min-width:600px){ .wrap{max-width:600px} #cartbar .in{max-width:600px} .modal-root .sheet{max-width:600px} #statsbar .in{max-width:600px} }
+
+/* ===== 컴팩트 행 카드(단품 7종 · 세트 3종) — 한 화면에 다 보이게 ===== */
+.sechead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sechead h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.secsub{font-size:12.5px;color:var(--muted);font-weight:600}
+.rowlist{display:block}
+.prow-card{display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:6px;box-shadow:0 1px 2px rgba(24,24,27,.04);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.prow-card:active{background:var(--bg2)}
+.prow-card:focus-visible{box-shadow:0 0 0 3px rgba(180,83,9,.2)}
+.prow-card.in-cart{border-color:#34d399;background:#f0fdf4;box-shadow:0 0 0 2px rgba(16,185,129,.10)}
+.pthumb{position:relative;flex:0 0 auto;width:56px;height:56px}
+.pt{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line2);background:#fff;display:block}
+.pchk{display:none;position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:50%;background:#059669;color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.prow-card.in-cart .pchk{display:flex}
+.pm{flex:1;min-width:0}
+.pn{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp{font-size:13.5px;font-weight:800;color:var(--amber);letter-spacing:-.02em;line-height:1.3;margin-top:1px}
+.ptag{display:flex;align-items:center;gap:4px;height:20px;margin-top:2px;min-width:0}
+.bdesc{font-size:11px;color:var(--muted);font-weight:600;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vchip{display:inline-flex;align-items:center;gap:2px;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-dark);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;font-family:inherit;line-height:1.5;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.vchip:active{background:var(--amber-line)}
+.vmini{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.qstep{flex:0 0 auto;display:flex;align-items:center;gap:1px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:2px}
+.qstep.on{border-color:#10b981;background:#ecfdf5}
+.qs-b{width:32px;height:36px;border:none;background:transparent;color:var(--text);font-size:19px;font-weight:700;line-height:1;border-radius:8px;cursor:pointer;font-family:inherit;padding:0;-webkit-tap-highlight-color:transparent}
+.qs-b:active{background:var(--bg3)}
+.qstep.on .qs-b{color:#047857}
+.qs-b:disabled{opacity:.35;cursor:not-allowed}
+.qs-n{display:inline-block;min-width:22px;text-align:center;font-size:14.5px;font-weight:800;color:var(--muted);line-height:1;padding:3px 0;border-radius:7px}
+.qs-n.on{background:#059669;color:#fff}
+/* 세트 행 카드 */
+.srow-card{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--amber-line);border-radius:15px;padding:9px 10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(24,24,27,.05);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.srow-card:active{background:var(--bg2)}
+.srow-card.in-cart{border-color:#34d399;background:#f0fdf4;box-shadow:0 0 0 2px rgba(16,185,129,.10)}
+.sthumb{position:relative;flex:0 0 auto;width:72px;height:72px}
+.sthumb img{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid var(--line2);background:#fff;display:block}
+.semoji{position:absolute;left:-5px;top:-5px;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:0 1px 3px rgba(24,24,27,.18)}
+.sm{flex:1;min-width:0}
+.sn{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.28}
+.sd{font-size:11px;color:var(--text2);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sprices{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;margin-top:3px;line-height:1.25}
+.sreg{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.sreg s{text-decoration:line-through}
+.sarrow{font-size:11px;color:var(--muted)}
+.sprice{font-size:15.5px;font-weight:800;color:var(--amber);letter-spacing:-.03em;white-space:nowrap}
+.smeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.sperk{display:inline-flex;align-items:center;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+/* 상세 모달 · 기종 선택 · 하단 조회 버튼 */
+#dmodal{z-index:52}
+#dmodal .mbody{padding-bottom:16px}
+#pick{z-index:54}
+#pick .mbody{padding-bottom:14px}
+.dcard{margin-bottom:0}
+.dfoot{flex-shrink:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.dfoot .btn-ghost{flex:1;margin-top:0;padding:12px 8px;font-size:13.5px;border-radius:12px;white-space:nowrap}
+.dfoot .btn-main{flex:1.25;margin-top:0;padding:12px 8px;font-size:14px;border-radius:12px;white-space:nowrap}
+.dfoot .btn-main:disabled{opacity:.45}
+.pick-hint{font-size:12.5px;color:var(--text2);line-height:1.55;margin:2px 0 10px}
+.pickopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.pickopt:active{background:var(--bg2)}
+.pickopt.on{border-color:var(--amber);background:var(--amber-soft)}
+.po-l{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
+.po-r{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.po-r b{font-size:14px;font-weight:800;color:var(--amber-dark);white-space:nowrap}
+.po-r em{font-style:normal;font-size:11px;font-weight:800;color:#047857}
+.lookbtn-b{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#18181b;border:1.5px solid #18181b;color:#fff;border-radius:12px;padding:5px 9px;min-height:44px;font-family:inherit;cursor:pointer;line-height:1.3;box-shadow:0 2px 6px rgba(24,24,27,.18);-webkit-tap-highlight-color:transparent}
+.lookbtn-b:active{background:#09090b;transform:scale(.98)}
+.lb-main{font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.lb-sub{font-size:10.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:#d4d4d8}
 
 /* 모바일 컴팩트 (390px 기준) — 세로 여백·글씨·사진 높이를 줄여 스크롤을 짧게 */
 @media(max-width:640px){
-  body{padding-bottom:84px}
+  body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   .wrap{padding:0 14px}
-  header{padding:12px 0 10px}
-  .logo{font-size:21px}
-  .tagline{font-size:12px;margin-top:2px}
-  .sns{margin-top:8px;gap:6px}
-  .sns a{padding:5px 11px;font-size:12px}
-  .notice{margin:10px 0 0;padding:10px 12px;font-size:12.5px;line-height:1.55;border-radius:12px}
-  .notice .shipnote{margin-top:5px;padding-top:5px;font-size:11.5px}
-  .viewtabs{margin:8px -14px 0;padding:6px 14px}
-  .vtrack{max-width:100%}
-  .vtab{padding:7px 4px;border-radius:12px}
+  header{padding:7px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .logo{font-size:17.5px;letter-spacing:-.5px;white-space:nowrap}
+  .tagline{display:none}
+  .sns{margin-top:0;gap:5px;flex-wrap:nowrap}
+  .sns a{padding:4px 9px;font-size:10.5px;white-space:nowrap}
+  .sns .lbl{display:none}
+  .sns .lbl-s{display:inline}
+  .notice{margin:8px 0 0;padding:8px 11px;font-size:12px;line-height:1.5;border-radius:12px}
+  .notice .nline{font-size:12.5px;line-height:1.45}
+  .notice .nline2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:11.5px;line-height:1.45;margin-top:2px}
+  .notice>.shipnote{display:none}
+  .notice .nmore{display:contents}
+  .notice .nmore>summary{font-size:11px;margin-top:0;line-height:1.45}
+  .notice .nmore .shipnote{flex:1 1 100%;margin-top:3px;padding-top:4px;font-size:11px;line-height:1.5}
+  .viewtabs{margin:6px -14px 0;padding:4px 14px}
+  .vtrack{max-width:100%;gap:6px}
+  .vtab{padding:4px 4px;border-radius:11px}
   .vtab .vt-main{font-size:13.5px;gap:5px}
-  .vtab .vt-sub{font-size:10px}
-  section{padding:13px 0 2px}
+  .vtab .vt-sub{font-size:9.5px;line-height:1.2}
+  section{padding:8px 0 2px}
   h2{font-size:18px}
   .sub{font-size:12.5px;margin:3px 0 9px;line-height:1.5}
-  .setgrid{gap:9px}
+  .sechead{margin:0 0 6px;gap:6px}
+  .sechead h2{font-size:16px;letter-spacing:-.03em}
+  .secsub{font-size:11px;font-weight:600}
+  .setgrid{gap:0}
+  .prow-card{padding:7px 9px;border-radius:13px;margin-bottom:5px}
+  .pthumb,.pt{width:56px;height:56px}
+  .srow-card{padding:8px 9px;border-radius:14px;margin-bottom:7px}
+  .sthumb,.sthumb img{width:72px;height:72px}
   .setcard{padding:11px 12px 12px;border-radius:15px}
   .setname{font-size:16px;margin-top:0}
   .setdesc{font-size:12px;margin-top:2px;line-height:1.45}
@@ -435,14 +526,18 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   .btn{padding:10px 8px;font-size:14px;border-radius:11px}
   .btn-store{padding:10px 8px;font-size:11px}
   .btn-store small{font-size:10px}
-  #cartbar .in{padding:9px 14px calc(9px + env(safe-area-inset-bottom));gap:8px}
-  #cartbar .sum{font-size:12px;line-height:1.4}
+  #cartbar .in{padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:6px}
+  #cartbar .lookbtn-b{padding:5px 8px;min-height:42px}
+  #cartbar .sum{font-size:12px;line-height:1.35}
   #cartbar .sum b{font-size:14px}
-  #cartbar .sum .sum-sub{font-size:11.5px;gap:4px}
-  #cartbar .sum .sum-hint{font-size:10.5px;padding:1px 7px}
-  #cartbar .orderbtn{padding:11px 16px;font-size:14px;border-radius:11px}
-  #modal .mhead{padding:12px 14px}
-  #modal .mbody{padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
+  #cartbar .sum .sum-sub{font-size:11px;gap:3px}
+  #cartbar .sum .sum-hint{font-size:10px;padding:1px 6px}
+  #cartbar .orderbtn{padding:11px 12px;font-size:13.5px;border-radius:11px}
+  .modal-root .mhead{padding:12px 14px}
+  .modal-root .mbody{padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
+  #dmodal .mbody{padding-bottom:14px}
+  #pick .mbody{padding-bottom:12px}
+  #toast{bottom:calc(80px + env(safe-area-inset-bottom))}
   footer{margin-top:16px;padding:14px 0 20px;font-size:11.5px;line-height:1.7}
   footer .foot-grid{flex-direction:column;gap:9px}
   footer .escrow{flex-direction:row;align-items:center;gap:10px;text-align:left}
@@ -468,52 +563,51 @@ body:has(#statsbar.on) .viewtabs{top:38px}
     <div class="logo">준크래프트 <span class="lab">목공지그 LAB</span></div>
     <div class="tagline">허반장이 직접 설계하고 3D로 뽑는 정밀지그</div>
     <div class="sns">
-      <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener">📸 인스타그램 @junescraft</a>
-      <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener">▶ 유튜브 @junescraft</a>
+      <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener"><span class="lbl">📸 인스타그램 @junescraft</span><span class="lbl-s">📸 인스타</span></a>
+      <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener"><span class="lbl">▶ 유튜브 @junescraft</span><span class="lbl-s">▶ 유튜브</span></a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="notice" id="notice">
-    <b>🎉 12차 신년특별판매</b> · 📅 <b>2027.01.08(금) 19:00 오픈</b><br>
-    ⏳ 선주문 후 제작(발송까지 <b>2~3주</b> 소요) · 한정 수량으로 조기 마감될 수 있어요
+    <div class="nline"><b>🎉 12차 신년특별판매</b> · 📅 <b>2027.01.08(금) 19:00 오픈</b></div>
+    <div class="nline2">
+      <span>⏳ 선주문 후 제작 · 발송 2~3주 · 한정 수량 조기 마감</span>
+      <details class="nmore"><summary>배송비 기준 ▾</summary>
+        <span class="shipnote">🎁 <b>세트 3종</b>은 <b>5,000원 할인 + 무료배송</b>(제주 +3,000원) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 120,000원 이상</b>일 때 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
+      </details>
+    </div>
     <span class="shipnote">🎁 <b>세트 3종</b>은 <b>5,000원 할인 + 무료배송</b>(제주 +3,000원) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 120,000원 이상</b>일 때 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
-  </div>
-
-  <div class="lookbar" id="lookbar">
-    <button type="button" class="lookbtn" onclick="openLookup()">
-      <span class="lookbtn-txt">
-        <span class="lookbtn-main">📋 내 주문 조회 · 수정 · 취소</span>
-        <span class="lookbtn-sub">이전 주문 확인 · 변경 · 취소하기</span>
-      </span>
-      <span class="lookbtn-go" aria-hidden="true">›</span>
-    </button>
   </div>
 
   <nav class="viewtabs" id="viewtabs" aria-label="상품 보기 전환">
     <div class="vtrack" role="tablist">
       <button type="button" class="vtab on" id="vtab-products" role="tab" aria-selected="true" aria-controls="products" onclick="switchView('products')">
-        <span class="vt-main">🧰 전체 상품 <b>7</b></span>
-        <span class="vt-sub">지그 7종 한눈에</span>
+        <span class="vt-main">🧰 단품 7종</span>
+        <span class="vt-sub">10차 정가 · 지그 7종 한눈에</span>
       </button>
       <button type="button" class="vtab" id="vtab-sets" role="tab" aria-selected="false" aria-controls="sets" onclick="switchView('sets')">
-        <span class="vt-main">🎁 추천 세트 <b>3</b></span>
+        <span class="vt-main">🎁 세트 3종</span>
         <span class="vt-sub">5,000원 할인 + 무료배송</span>
       </button>
     </div>
   </nav>
 
   <section id="sets">
-    <h2>🎁 12차 추천 세트 3종</h2>
-    <div class="sub">스마트스토어와 같은 구성·가격입니다. 세트마다 <b>5,000원 할인 + 무료배송</b>이 자동 적용됩니다.</div>
+    <div class="sechead">
+      <h2>🎁 추천 세트 3종</h2>
+      <span class="secsub">5,000원 할인 + 무료배송 · 카드 탭하면 상세</span>
+    </div>
     <div class="setgrid" id="setlist"></div>
   </section>
 
   <section id="products">
-    <h2>🧰 준크래프트 지그 단품 7종</h2>
-    <div class="sub">10차 정가 그대로(할인 없음) · 장바구니에 담아 한 번에 주문하세요. 사진을 누르면 크게 볼 수 있어요.</div>
-    <div id="list"></div>
+    <div class="sechead">
+      <h2>🧰 단품 7종</h2>
+      <span class="secsub">10차 정가 그대로 · 카드 탭하면 상세</span>
+    </div>
+    <div id="list" class="rowlist"></div>
   </section>
 
   <section>
@@ -562,16 +656,20 @@ body:has(#statsbar.on) .viewtabs{top:38px}
   </script>
 </main>
 
-<!-- 하단 고정 장바구니 바: 왼쪽(담은 상품)을 누르면 장바구니함, 오른쪽은 주문서 -->
+<!-- 하단 고정 장바구니 바: 왼쪽(주문 조회·수정·취소) → 주문 조회, 가운데(담은 상품) → 장바구니함, 오른쪽은 주문서 -->
 <div id="cartbar">
   <div class="in">
+    <button type="button" class="lookbtn-b" id="lookbtn" onclick="openLookup()" aria-label="내 주문 조회·수정·취소">
+      <span class="lb-main">📋 주문</span>
+      <span class="lb-sub">조회·수정·취소</span>
+    </button>
     <button type="button" class="sum" id="cartsum" onclick="openCartBox()" aria-label="장바구니함 열기">🧺 장바구니가 비어 있어요</button>
     <button type="button" class="orderbtn" onclick="openModal()">🧺 주문하기</button>
   </div>
 </div>
 
 <!-- 주문서 모달 -->
-<div id="modal">
+<div id="modal" class="modal-root">
   <div class="dim" onclick="closeModal()"></div>
   <div class="sheet">
     <div class="mhead">
@@ -671,6 +769,36 @@ body:has(#statsbar.on) .viewtabs{top:38px}
       </div>
     </div>
     </div>
+  </div>
+</div>
+
+<!-- 상품·세트 상세 모달 (카드 탭하면 열림) -->
+<div id="dmodal" class="modal-root" aria-hidden="true">
+  <div class="dim" onclick="closeDetail()"></div>
+  <div class="sheet">
+    <div class="mhead">
+      <h3><span id="dtitle">상품 상세</span>
+        <button class="modal-close" onclick="closeDetail()" aria-label="닫기">✕</button>
+      </h3>
+    </div>
+    <div class="mbody" id="dbody"></div>
+    <div class="dfoot">
+      <button type="button" class="btn-ghost" onclick="closeDetail();openCartBox()">🧺 장바구니함 (<span id="dfoot_n">0</span>)</button>
+      <button type="button" class="btn-main" id="dfoot_order" onclick="closeDetail();openModal()">📝 주문서 작성하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 기종 선택 (스냅가이드 4기종 등) -->
+<div id="pick" class="modal-root" aria-hidden="true">
+  <div class="dim" onclick="closePicker()"></div>
+  <div class="sheet">
+    <div class="mhead">
+      <h3><span id="pick_title">기종 선택</span>
+        <button class="modal-close" onclick="closePicker()" aria-label="닫기">✕</button>
+      </h3>
+    </div>
+    <div class="mbody" id="pick_body"></div>
   </div>
 </div>
 
@@ -919,6 +1047,8 @@ let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
 let cancelArm = null;                           // '주문 취소' 두 번 누르기 확인 중인 카드 index
 let clearArm = null;                            // 장바구니함 '전체 비우기' 두 번 누르기 확인 중
+let selOpt = {}, selChosen = {};               // 행 카드 스테퍼가 지금 고른 기종(index) / 기종을 직접 고른 적 있는지
+let pickCtx = null, detailCtx = null;          // 기종 선택 시트 · 상세 모달 상태
 
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
@@ -1158,9 +1288,9 @@ function renderCart(){
   const n = cartCount(), gross = grossTotal(), disc = setDiscountTotal(), gt = goodsTotal();
   const free = freeShipEligible(), sf = n ? shipFee() : 0;
   document.getElementById('cartsum').innerHTML = n
-    ? `<span class="sum-main">🧺 <b>${n}개</b> 담김 · 상품 ${won(gt)}${disc?` <span style="color:#047857">(세트할인 −${won(disc)})</span>`:''}</span>
-       <span class="sum-sub">${free ? (isJeju() ? '+ 무료배송 <small>(제주 +3,000원)</small>' : '+ 무료배송') : '+ 배송비 ' + won(sf)} <span class="sum-hint">확인·수정 ›</span></span>`
-    : '🧺 장바구니가 비어 있어요';
+    ? `<span class="sum-main">🧺 <b>${n}개</b> · <b>${won(gt + sf)}</b></span>
+       <span class="sum-sub">${free ? (isJeju() ? '무료배송 (제주 +3,000원)' : '무료배송') : '+ 배송비 ' + won(sf)} <span class="sum-hint">확인 ›</span></span>`
+    : `<span class="sum-main">🧺 장바구니가 비어 있어요</span>`;
   const cnt = document.getElementById('ct_count');
   if(cnt) cnt.textContent = '담은 상품 ' + n + '개';
   const goBtn = document.getElementById('cart_go_order');
@@ -1218,6 +1348,7 @@ function renderCart(){
     ? (isJeju() ? '무료배송 (제주 +3,000원)' : '무료배송')
     : won(sf) + (isJeju()?' (제주)':'')) : '—';
   document.getElementById('d_total').textContent = won(gt + sf);
+  try{ renderRowUI(); }catch(e){}
 }
 function cardRow(p, opt){
   /* (12차부터 스마트스토어 카드결제 링크는 쓰지 않는다 — 계좌이체 주문서 중심) */
@@ -1228,62 +1359,313 @@ function cardRow(p, opt){
   </div>`;
 }
 
-/* ============ 추천 세트 메뉴 렌더 ============ */
-function renderSets(){
+/* ============ 행 카드(단품 7종 · 세트 3종) — 한 화면에 다 보이게 ============ */
+function brandShort(o){ return String((o && o.label) || '').split(/\s+/)[0]; }
+function selOptOf(kind, id){ return Number(selOpt[kind + ':' + id]) || 0; }
+function rowPrefix(kind, id){ return kind === 'p' ? id + '::' : 'SET__' + id + '::'; }
+function rowQty(kind, id){
+  const prefix = rowPrefix(kind, id); let t = 0;
+  for(const k in cart){ if(cart[k] && k.indexOf(prefix) === 0) t += cart[k]; }
+  return t;
+}
+function pickOptsOf(kind, id){
+  if(kind === 'p'){ const p = PRODUCTS.find(x=>x.id===id); return p && p.options ? p.options : null; }
+  const s = SETS.find(x=>x.id===id); if(!s) return null;
+  const bp = s.parts.find(x=>x.brand); const p = bp && PRODUCTS.find(x=>x.id===bp.id);
+  return p && p.options ? p.options : null;
+}
+function productRowHtml(p){
+  const so = isSoldOut(p.id);
+  const oi = selOptOf('p', p.id);
+  const unit = p.options ? p.options[oi].price : p.price;
+  const tag = p.options
+    ? `<button type="button" class="vchip" id="vchip-p-${p.id}" onclick="event.stopPropagation();openPicker('p','${p.id}','select')" aria-label="${p.name} 기종 선택"><span id="vchip-t-p-${p.id}">${brandShort(p.options[oi])}</span> ▾</button><span class="vmini">4기종</span>`
+    : `<span class="bdesc">${p.desc}</span>`;
+  return `<div class="prow-card${so?' soldout':''}" id="card-${p.id}" data-id="${p.id}" onclick="openDetail('p','${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('p','${p.id}')}">
+    <span class="pthumb"><img class="pt" src="${thumbOf(p)}" alt="${p.name}" width="56" height="56" loading="lazy"><span class="pchk" aria-hidden="true">✓</span></span>
+    <div class="pm">
+      <div class="pn">${p.name}</div>
+      <div class="pp" id="pp-${p.id}">${won(unit)}</div>
+      <div class="ptag">${tag}</div>
+    </div>
+    <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${p.name} 수량 선택">
+      <button type="button" class="qs-b" onclick="rowStep('p','${p.id}',-1)" aria-label="${p.name} 수량 줄이기"${so?' disabled':''}>−</button>
+      <span class="qs-n" id="rq-p-${p.id}">0</span>
+      <button type="button" class="qs-b plus" onclick="rowStep('p','${p.id}',1)" aria-label="${p.name} 수량 늘리기"${so?' disabled':''}>+</button>
+    </div>
+  </div>`;
+}
+function setRowHtml(s){
+  const so = isSoldOut(s.id);
+  const oi = selOptOf('s', s.id);
+  const brandOpts = pickOptsOf('s', s.id);
+  const first = PRODUCTS.find(x=>x.id===s.parts[0].id);
+  const regular = setRegular(s, oi), price = setPrice(s, oi);
+  const chip = brandOpts ? `<button type="button" class="vchip" id="vchip-s-${s.id}" onclick="event.stopPropagation();openPicker('s','${s.id}','select')" aria-label="${s.name} 스냅가이드 기종 선택"><span id="vchip-t-s-${s.id}">${brandShort(brandOpts[oi])}</span> ▾</button>` : '';
+  return `<div class="srow-card${so?' soldout':''}" id="set-${s.id}" onclick="openDetail('s','${s.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('s','${s.id}')}">
+    <span class="sthumb"><img src="${thumbOf(first)}" alt="${s.name}" width="72" height="72" loading="lazy"><span class="semoji" aria-hidden="true">${s.emoji}</span></span>
+    <div class="sm">
+      <div class="sn">${s.name}</div>
+      <div class="sd">${s.desc}</div>
+      <div class="sprices"><span class="sreg" id="sreg-row-${s.id}">정가 <s>${won(regular)}</s></span><span class="sarrow">→</span><b class="sprice" id="sprice-row-${s.id}">${won(price)}</b></div>
+      <div class="smeta"><span class="sperk" id="sperk-row-${s.id}">${won(regular - price)} 할인 · 무료배송</span>${chip}</div>
+    </div>
+    <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${s.name} 수량 선택">
+      <button type="button" class="qs-b" onclick="rowStep('s','${s.id}',-1)" aria-label="${s.name} 수량 줄이기"${so?' disabled':''}>−</button>
+      <span class="qs-n" id="rq-s-${s.id}">0</span>
+      <button type="button" class="qs-b plus" onclick="rowStep('s','${s.id}',1)" aria-label="${s.name} 수량 늘리기"${so?' disabled':''}>+</button>
+    </div>
+  </div>`;
+}
+function renderProductRows(){
+  const box = document.getElementById('list');
+  if(box) box.innerHTML = PRODUCTS.map(productRowHtml).join('');
+}
+function renderSetRows(){
   const box = document.getElementById('setlist');
-  if(!box) return;
-  box.innerHTML = SETS.map(s=>{
-    const so = isSoldOut(s.id);
-    const brandPart = s.parts.find(x=>x.brand);
-    const brandOpts = brandPart ? PRODUCTS.find(p=>p.id===brandPart.id).options : null;
-    const disc = setRegular(s,0) - setPrice(s,0);
-    const thumbs = s.parts.map((pt,i)=>{
-      const p = PRODUCTS.find(x=>x.id===pt.id);
-      return `${i?'<span class="setplus" aria-hidden="true">+</span>':''}<span class="sth"><img src="${thumbOf(p)}" alt="${p.name}" width="42" height="42" loading="lazy"><em>${SHORT[p.id]||p.name}</em></span>`;
+  if(box) box.innerHTML = SETS.map(setRowHtml).join('');
+}
+function renderRowUI(){
+  PRODUCTS.forEach(p=>{
+    const oi = selOptOf('p', p.id), qty = rowQty('p', p.id);
+    const nEl = document.getElementById('rq-p-' + p.id);
+    if(nEl){ nEl.textContent = qty; nEl.classList.toggle('on', qty > 0); if(nEl.parentElement) nEl.parentElement.classList.toggle('on', qty > 0); }
+    if(p.options){
+      const pp = document.getElementById('pp-' + p.id); if(pp) pp.textContent = won(p.options[oi].price);
+      const vt = document.getElementById('vchip-t-p-' + p.id); if(vt) vt.textContent = brandShort(p.options[oi]);
+      const dp = document.getElementById('dprice-' + p.id); if(dp) dp.innerHTML = won(p.options[oi].price) + ' <small>부터</small>';
+    }
+  });
+  SETS.forEach(s=>{
+    const oi = selOptOf('s', s.id), qty = rowQty('s', s.id);
+    const nEl = document.getElementById('rq-s-' + s.id);
+    if(nEl){ nEl.textContent = qty; nEl.classList.toggle('on', qty > 0); if(nEl.parentElement) nEl.parentElement.classList.toggle('on', qty > 0); }
+    const pr = document.getElementById('sprice-row-' + s.id);
+    if(pr){
+      const regular = setRegular(s, oi), price = setPrice(s, oi);
+      const reg = document.getElementById('sreg-row-' + s.id); if(reg) reg.innerHTML = '정가 <s>' + won(regular) + '</s>';
+      pr.textContent = won(price);
+      const pk = document.getElementById('sperk-row-' + s.id); if(pk) pk.textContent = won(regular - price) + ' 할인 · 무료배송';
+    }
+    const opts = pickOptsOf('s', s.id);
+    const vt = document.getElementById('vchip-t-s-' + s.id); if(vt && opts) vt.textContent = brandShort(opts[oi]);
+  });
+  const dn = document.getElementById('dfoot_n'); if(dn) dn.textContent = cartCount();
+  const ob = document.getElementById('dfoot_order'); if(ob) ob.disabled = !cartCount();
+}
+/* 행 카드의 − 0 + 스테퍼: 바로 장바구니 수량을 바꾼다. 기종 있는 상품은 + 첫 탭에 기종 선택 시트를 연다. */
+function rowStep(kind, id, d){
+  if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
+  const key = kind + ':' + id, prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
+  if(d > 0){
+    if(opts && !selChosen[key] && rowQty(kind, id) === 0){ openPicker(kind, id, 'add'); return; }
+    const oi = selOptOf(kind, id);
+    cart[prefix + oi] = (cart[prefix + oi] || 0) + 1;
+    renderCart();
+    const nm = kind === 'p'
+      ? PRODUCTS.find(x=>x.id===id).name + (opts ? ' (' + brandShort(opts[oi]) + ')' : '')
+      : SETS.find(x=>x.id===id).emoji + ' ' + SETS.find(x=>x.id===id).name;
+    toast(nm + ' 1개 담았어요');
+  } else {
+    let oi = selOptOf(kind, id);
+    if(!cart[prefix + oi]){
+      const os = opts || [null];
+      oi = os.findIndex((o, i)=> cart[prefix + i]);
+      if(oi < 0) return;
+    }
+    cart[prefix + oi] -= 1;
+    if(cart[prefix + oi] <= 0) delete cart[prefix + oi];
+    renderCart();
+  }
+}
+
+/* ============ 기종 선택 시트 (스냅가이드 4기종 등) ============ */
+function openPicker(kind, id, mode){
+  const opts = pickOptsOf(kind, id); if(!opts) return;
+  pickCtx = { kind, id, mode: mode || 'select' };
+  const cur = selOptOf(kind, id);
+  const title = kind === 'p' ? PRODUCTS.find(x=>x.id===id).name : SETS.find(x=>x.id===id).name;
+  document.getElementById('pick_title').textContent = '기종 선택 — ' + title;
+  document.getElementById('pick_body').innerHTML =
+    `<div class="pick-hint">${pickCtx.mode === 'add'
+      ? '쓰고 있는 기종을 고르면 장바구니에 <b>1개</b> 담겨요.'
+      : '기종을 바꾸면 담은 수량도 그 기종으로 바뀌어요.'}</div>`
+    + opts.map((o, i)=>{
+      const price = kind === 'p' ? o.price : setPrice(SETS.find(x=>x.id===id), i);
+      return `<button type="button" class="pickopt${i===cur?' on':''}" onclick="chooseOption(${i})">
+        <span class="po-l">${o.label}</span>
+        <span class="po-r"><b>${won(price)}</b>${i===cur?'<em>✓ 선택됨</em>':''}</span>
+      </button>`;
     }).join('');
-    return `<div class="setcard" id="set-${s.id}">
-      <div class="setname">${s.emoji} ${s.name}</div>
-      <div class="setdesc">${s.desc}</div>
-      <div class="setthumbs">${thumbs}</div>
-      <div class="setwhy"><b>💡 왜 이 세트?</b> ${s.why}</div>
-      ${s.note ? `<div class="setnote">※ ${s.note}</div>` : ''}
-      ${s.warn ? `<div class="setwarn">${s.warn}</div>` : ''}
-      ${s.links ? `<div class="setlinks">${s.links.map(l=>`<a class="setlink" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
-      ${brandOpts ? `<div class="opt">
-        <label>스냅가이드 기종 선택</label>
-        <select id="setsel-${s.id}" onchange="updateSetPrice('${s.id}')">${brandOpts.map((o,i)=>`<option value="${i}">${optLabel(o)} — ${won(setPrice(s,i))}</option>`).join('')}</select>
-      </div>` : ''}
-      <div class="setbuy">
-        <div class="setprow">
-          <span class="setreg">정가 <s id="setreg-${s.id}">${won(setRegular(s,0))}</s></span>
-          <span class="setarrow">→</span>
-          <span class="setnow"><span class="setprice" id="setprice-${s.id}">${won(setPrice(s,0))}</span><span class="setperk" id="setperk-${s.id}">${won(disc)} 할인 · 무료배송</span></span>
-        </div>
-        <div class="incart" id="incart-set-${s.id}" style="display:none"></div>
-        <div class="buyrow">
-          <div class="qtystepper" role="group" aria-label="수량 선택">
-            <button type="button" onclick="chPick('s','${s.id}',-1)" aria-label="수량 줄이기">−</button>
-            <span id="pq-s-${s.id}">1</span>
-            <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기">+</button>
-          </div>
-          <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 세트 담기'}</button>
-        </div>
+  const m = document.getElementById('pick');
+  m.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  const mb = m.querySelector('.mbody'); if(mb) mb.scrollTop = 0;
+}
+function closePicker(){
+  pickCtx = null;
+  document.getElementById('pick').classList.remove('on');
+  if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('dmodal').classList.contains('on')) document.body.style.overflow = '';
+}
+function chooseOption(oi){
+  if(!pickCtx) return;
+  const { kind, id, mode } = pickCtx;
+  const key = kind + ':' + id, prev = selOptOf(kind, id);
+  const prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
+  selOpt[key] = oi; selChosen[key] = true;
+  if(mode === 'add'){
+    if(isSoldOut(id)){ toast('품절된 상품이에요.'); closePicker(); return; }
+    cart[prefix + oi] = (cart[prefix + oi] || 0) + 1;
+    renderCart();
+    toast(itemInfo(prefix + oi).name + ' 1개를 담았어요');
+  } else {
+    if(prev !== oi && cart[prefix + prev]) changeCartOpt(prefix + prev, String(oi));
+    else renderCart();
+    toast('기종을 ' + brandShort(opts[oi]) + '로 바꿨어요');
+  }
+  closePicker();
+  if(detailCtx && detailCtx.kind === kind && detailCtx.id === id) syncDetailOpt(kind, id, oi);
+}
+
+/* ============ 상품·세트 상세 모달 (기존 상세 내용 전부 유지) ============ */
+function productDetailHtml(p){
+  const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
+  const so = isSoldOut(p.id);
+  const oi = selOptOf('p', p.id);
+  return `
+  <div class="card dcard">
+    <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><picture><source media="(max-width:640px)" srcset="${mobileImgOf(p)}"><img src="${p.img}" alt="${p.name}" loading="lazy"></picture></div>
+    <div class="body">
+      <span class="badge">준크래프트</span>
+      <div class="pname">${p.name}</div>
+      <div class="pdesc">${p.desc}</div>
+      ${p.warn ? `<div class="warn">${p.warn}</div>` : ''}
+      ${p.buy ? `<a class="buybtn" href="${p.buy.url}" target="_blank" rel="noopener">${p.buy.label}<small>${p.buy.note}</small></a>` : ''}
+      <ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <details class="more">
+        <summary>상세 정보 · 호환 · 구성 보기</summary>
+        <ul>${p.more.map(f=>`<li>${f}</li>`).join('')}</ul>
+        ${p.spec ? `<div class="spec">${p.spec.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>` : ''}
+      </details>
+      <div class="prow">
+        <span class="price" id="dprice-${p.id}">${won(p.options ? p.options[oi].price : p.price)}${p.options?' <small>부터</small>':''}</span>
+        <span class="ship">· 세트 포함 또는 단품 2개 이상 &amp; 12만 원 이상이면 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
       </div>
-    </div>`;
+      <div class="incart" id="incart-${p.id}" style="display:none"></div>
+      ${p.options ? `<div class="opt">
+        <label>기종 선택 <span class="q" onclick="toggleHelp('h_${p.id}')">?</span></label>
+        <select id="sel-${p.id}" onchange="detailOptChanged('${p.id}', this.value)">${p.options.map((o,i)=>`<option value="${i}"${i===oi?' selected':''}>${o.label} — ${won(o.price)}</option>`).join('')}</select>
+        <div class="help" id="h_${p.id}">쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 5,000원이 더해집니다.</div>
+      </div>` : ''}
+      <div class="btns buyrow">
+        <div class="qtystepper" role="group" aria-label="수량 선택">
+          <button type="button" onclick="chPick('p','${p.id}',-1)" aria-label="수량 줄이기">−</button>
+          <span id="pq-p-${p.id}">${pickOf('p:' + p.id)}</span>
+          <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기">+</button>
+        </div>
+        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
+      </div>
+      ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
+    </div>
+  </div>`;
+}
+function setDetailHtml(s){
+  const so = isSoldOut(s.id);
+  const brandOpts = pickOptsOf('s', s.id);
+  const oi = selOptOf('s', s.id);
+  const regular = setRegular(s, oi), price = setPrice(s, oi);
+  const disc = regular - price;
+  const thumbs = s.parts.map((pt,i)=>{
+    const p = PRODUCTS.find(x=>x.id===pt.id);
+    return `${i?'<span class="setplus" aria-hidden="true">+</span>':''}<span class="sth"><img src="${thumbOf(p)}" alt="${p.name}" width="42" height="42" loading="lazy"><em>${SHORT[p.id]||p.name}</em></span>`;
   }).join('');
+  return `<div class="setcard dcard">
+    <div class="setname">${s.emoji} ${s.name}</div>
+    <div class="setdesc">${s.desc}</div>
+    <div class="setthumbs">${thumbs}</div>
+    <div class="setwhy"><b>💡 왜 이 세트?</b> ${s.why}</div>
+    ${s.note ? `<div class="setnote">※ ${s.note}</div>` : ''}
+    ${s.warn ? `<div class="setwarn">${s.warn}</div>` : ''}
+    ${s.links ? `<div class="setlinks">${s.links.map(l=>`<a class="setlink" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
+    ${brandOpts ? `<div class="opt">
+      <label>스냅가이드 기종 선택</label>
+      <select id="setsel-${s.id}" onchange="updateSetPrice('${s.id}')">${brandOpts.map((o,i)=>`<option value="${i}"${i===oi?' selected':''}>${optLabel(o)} — ${won(setPrice(s,i))}</option>`).join('')}</select>
+    </div>` : ''}
+    <div class="setbuy">
+      <div class="setprow">
+        <span class="setreg">정가 <s id="setreg-${s.id}">${won(regular)}</s></span>
+        <span class="setarrow">→</span>
+        <span class="setnow"><span class="setprice" id="setprice-${s.id}">${won(price)}</span><span class="setperk" id="setperk-${s.id}">${won(disc)} 할인 · 무료배송</span></span>
+      </div>
+      <div class="incart" id="incart-set-${s.id}" style="display:none"></div>
+      <div class="buyrow">
+        <div class="qtystepper" role="group" aria-label="수량 선택">
+          <button type="button" onclick="chPick('s','${s.id}',-1)" aria-label="수량 줄이기">−</button>
+          <span id="pq-s-${s.id}">${pickOf('s:' + s.id)}</span>
+          <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기">+</button>
+        </div>
+        <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 세트 담기'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function openDetail(kind, id){
+  if(kind === 'p'){
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+    document.getElementById('dtitle').textContent = p.name;
+    document.getElementById('dbody').innerHTML = productDetailHtml(p);
+  } else {
+    const s = SETS.find(x=>x.id===id); if(!s) return;
+    document.getElementById('dtitle').textContent = s.emoji + ' ' + s.name;
+    document.getElementById('dbody').innerHTML = setDetailHtml(s);
+  }
+  detailCtx = { kind, id };
+  document.getElementById('dmodal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  renderInCartBadges();
+  renderRowUI();
+  const mb = document.querySelector('#dmodal .mbody'); if(mb) mb.scrollTop = 0;
+}
+function closeDetail(){
+  document.getElementById('dmodal').classList.remove('on');
+  document.getElementById('dbody').innerHTML = '';
+  detailCtx = null;
+  if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('pick').classList.contains('on')) document.body.style.overflow = '';
+}
+function syncDetailOpt(kind, id, oi){
+  if(kind === 'p'){
+    const sel = document.getElementById('sel-' + id); if(sel) sel.value = String(oi);
+    const p = PRODUCTS.find(x=>x.id===id);
+    const dp = document.getElementById('dprice-' + id);
+    if(dp && p && p.options) dp.innerHTML = won(p.options[oi].price) + ' <small>부터</small>';
+  } else {
+    const sel = document.getElementById('setsel-' + id); if(sel) sel.value = String(oi);
+    const s = SETS.find(x=>x.id===id);
+    if(s && document.getElementById('setprice-' + id)){
+      document.getElementById('setreg-' + id).textContent = won(setRegular(s, oi));
+      document.getElementById('setprice-' + id).textContent = won(setPrice(s, oi));
+      const perk = document.getElementById('setperk-' + id); if(perk) perk.textContent = won(setRegular(s, oi) - setPrice(s, oi)) + ' 할인 · 무료배송';
+    }
+  }
+}
+function detailOptChanged(pid, val){
+  const oi = Number(val) || 0;
+  selOpt['p:' + pid] = oi; selChosen['p:' + pid] = true;
+  syncDetailOpt('p', pid, oi);
+  renderRowUI();
 }
 function updateSetPrice(sid){
   const s = SETS.find(x=>x.id===sid);
   const sel = document.getElementById('setsel-' + sid);
   const oi = sel ? Number(sel.value) : 0;
-  document.getElementById('setreg-' + sid).textContent = won(setRegular(s, oi));
-  document.getElementById('setprice-' + sid).textContent = won(setPrice(s, oi));
-  const perk = document.getElementById('setperk-' + sid);
-  if(perk) perk.textContent = won(setRegular(s, oi) - setPrice(s, oi)) + ' 할인 · 무료배송';
+  selOpt['s:' + sid] = oi; selChosen['s:' + sid] = true;
+  syncDetailOpt('s', sid, oi);
   const b = document.getElementById('setbtn-' + sid);
   if(b && !isSoldOut(sid)) b.textContent = '🧺 세트 담기';
+  renderRowUI();
 }
-renderSets();
+renderSetRows();
+renderProductRows();
 
 /* ============ 보기 전환 탭 (전체 상품 ↔ 추천 세트) — 한 번에 한 섹션만 보여 모바일 스크롤을 줄임 ============ */
 function showView(v, fromClick){
@@ -1307,47 +1689,6 @@ function showView(v, fromClick){
 }
 function switchView(v){ showView(v, true); }
 try{ showView(location.hash === '#sets' ? 'sets' : 'products'); }catch(e){}
-
-/* ============ 상품 목록 렌더 ============ */
-document.getElementById('list').innerHTML = PRODUCTS.map(p=>{
-  const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
-  const so = isSoldOut(p.id);
-  return `
-  <div class="card" id="card-${p.id}">
-    <div class="photo" onclick="openLightbox('${p.img}','${p.name}')"><picture><source media="(max-width:640px)" srcset="${mobileImgOf(p)}"><img src="${p.img}" alt="${p.name}" loading="lazy"></picture></div>
-    <div class="body">
-      <span class="badge">준크래프트</span>
-      <div class="pname">${p.name}</div>
-      <div class="pdesc">${p.desc}</div>
-      ${p.warn ? `<div class="warn">${p.warn}</div>` : ''}
-      ${p.buy ? `<a class="buybtn" href="${p.buy.url}" target="_blank" rel="noopener">${p.buy.label}<small>${p.buy.note}</small></a>` : ''}
-      <ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
-      <details class="more">
-        <summary>상세 정보 · 호환 · 구성 보기</summary>
-        <ul>${p.more.map(f=>`<li>${f}</li>`).join('')}</ul>
-        ${p.spec ? `<div class="spec">${p.spec.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>` : ''}
-      </details>
-      <div class="prow">
-        <span class="price">${won(p.options ? p.options[0].price : p.price)}${p.options?' <small>부터</small>':''}</span>
-        <span class="ship">· 세트 포함 또는 단품 2개 이상 &amp; 12만 원 이상이면 무료배송 (그 외 5,000원 · 제주 8,000원)</span>
-      </div>
-      <div class="incart" id="incart-${p.id}" style="display:none"></div>
-      ${p.options ? `<div class="opt">
-        <label>기종 선택 <span class="q" onclick="toggleHelp('h_${p.id}')">?</span></label>
-        <select id="sel-${p.id}">${p.options.map((o,i)=>`<option value="${i}">${o.label} — ${won(o.price)}</option>`).join('')}</select>
-        <div class="help" id="h_${p.id}">쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 5,000원이 더해집니다.</div>
-      </div>` : ''}
-      <div class="btns buyrow">
-        <div class="qtystepper" role="group" aria-label="수량 선택">
-          <button type="button" onclick="chPick('p','${p.id}',-1)" aria-label="수량 줄이기">−</button>
-          <span id="pq-p-${p.id}">1</span>
-          <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기">+</button>
-        </div>
-        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
-      </div>
-      ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
-    </div>
-  </div>`;}).join('');
 
 /* ============ 모달 · 탭 · 주문 ============ */
 function toggleHelp(id){ document.getElementById(id).classList.toggle('on'); }
@@ -2181,7 +2522,7 @@ function openLightbox(src, alt){
 }
 function closeLightbox(){
   document.getElementById('lightbox').classList.remove('on');
-  if(!document.getElementById('modal').classList.contains('on')) document.body.style.overflow='';
+  if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('dmodal').classList.contains('on') && !document.getElementById('pick').classList.contains('on')) document.body.style.overflow='';
   else document.body.style.overflow='hidden';
 }
 
@@ -2258,11 +2599,17 @@ try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계�
 try{ applyOrderLock(); scheduleOpenUnlock(); }catch(e){}
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} } });
 
+function syncStatsHeight(){
+  const bar = document.getElementById('statsbar');
+  if(bar) document.documentElement.style.setProperty('--stats-h', bar.offsetHeight + 'px');
+}
+window.addEventListener('resize', syncStatsHeight);
 (function initVisits(){
   try{
     if(initOwner()){
       const bar = document.getElementById('statsbar');
       if(bar) bar.classList.add('on');
+      syncStatsHeight();
       loadStats();
     } else {
       countVisit();
