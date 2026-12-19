@@ -145,23 +145,24 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .spec .r>span:last-child{flex:1;color:var(--text2)}
 
 /* 인스타 사용법 영상 갤러리 (상품별 색상 구분 = 인스타 커버 색상) */
-.igg{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg2);padding:12px 12px 14px}
-.igg-h{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
-.igg-h .igg-ic{font-size:15px;line-height:1}
-.igg-h small{font-size:12px;font-weight:800;color:#fff;background:var(--igc,#b45309);border-radius:999px;padding:1px 8px;letter-spacing:0;white-space:nowrap}
-.igg-sub{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
-.iggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.igcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:3.5px solid var(--igc,#b45309);border-radius:12px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 1px 3px rgba(24,24,27,.05);-webkit-tap-highlight-color:transparent}
+.igg{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);padding:9px 9px 10px}
+.igg-h{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
+.igg-h .igg-ic{font-size:14px;line-height:1}
+.igg-h small{font-size:11px;font-weight:800;color:#fff;background:var(--igc,#b45309);border-radius:999px;padding:1px 7px;letter-spacing:0;white-space:nowrap}
+.igg-sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
+.igcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--igc,#b45309);border-radius:9px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 1px 2px rgba(24,24,27,.05);-webkit-tap-highlight-color:transparent}
 .igcard:active{transform:scale(.985)}
 .igcard .ph{position:relative;display:block;aspect-ratio:9/16;background:var(--bg3);overflow:hidden}
-.igcard .ph img{width:100%;height:100%;object-fit:cover}
-.igcard .play{position:absolute;right:7px;bottom:7px;width:26px;height:26px;border-radius:50%;background:rgba(24,24,27,.72);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding-left:2px}
-.igcard .tt{display:block;padding:8px 9px 9px;font-size:12.8px;font-weight:800;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
-.igg-grp{margin-top:12px}
-.igg-grp + .igg-grp{padding-top:12px;border-top:1px dashed var(--line)}
-.igg-pl{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--text)}
-.igg-pl i{width:10px;height:10px;border-radius:3px;background:var(--igc);flex:0 0 auto}
-.igg-pl b{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700}
+.igcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.igcard .play{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:rgba(24,24,27,.72);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;padding-left:1px}
+.igcard .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;padding:5px 4px 6px;font-size:11px;line-height:1.25;font-weight:700;letter-spacing:-.02em;word-break:keep-all;text-align:center}
+.igg-grp{margin-top:9px}
+.igg-grp + .igg-grp{padding-top:9px;border-top:1px dashed var(--line)}
+.igg-grp .iggrid{margin-top:5px}
+.igg-pl{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--text)}
+.igg-pl i{width:9px;height:9px;border-radius:2.5px;background:var(--igc);flex:0 0 auto}
+.igg-pl b{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}
 
 /* 도움말 ? */
 .q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--bg3);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;vertical-align:1px;user-select:none;border:1px solid var(--line)}
@@ -616,10 +617,12 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   .warn .warnsub{margin-top:3px;font-size:10.5px}
   .buybtn{margin-top:6px;padding:9px 8px;font-size:12.5px;border-radius:11px}
   .buybtn small{font-size:10.5px}
-  .igg{padding:10px 10px 12px;border-radius:13px}
-  .igg-h{font-size:13.5px}
-  .iggrid{gap:8px}
-  .igcard .tt{font-size:12px;padding:7px 8px 8px}
+  .igg{margin-top:8px;padding:8px 8px 9px;border-radius:11px}
+  .igg-h{font-size:13px}
+  .igg-sub{font-size:11px}
+  .igg-grp{margin-top:8px}
+  .igg-grp + .igg-grp{padding-top:8px}
+  .igg-pl{font-size:12px}
   .more{margin-top:7px}
   .more>summary{padding:8px 0 2px;font-size:12.5px}
   .more ul{margin-top:5px}
