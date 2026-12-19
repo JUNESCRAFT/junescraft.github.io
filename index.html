@@ -321,10 +321,14 @@ footer .foot-links span{color:var(--line)}
 /* 주문서 개인정보 동의 · 주문제작 안내 */
 .agree-box{background:var(--bg2);border:1.5px solid var(--line);border-radius:11px;padding:11px 12px}
 .agree-box.bad{border-color:#dc2626;background:#fffafa}
-.agree-box label.agree-line{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13.5px;font-weight:800;color:var(--text);line-height:1.5;cursor:pointer}
-.agree-box input[type=checkbox]{flex:0 0 auto;width:19px;height:19px;margin-top:1px;accent-color:var(--amber);cursor:pointer}
+.agree-box .agree-line{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13.5px;font-weight:800;color:var(--text);line-height:1.5}
+/* iOS Safari: .order input(appearance:none·padding 13px 14px·width 100%)이 체크박스까지 덮어 빈 흰 네모만 보이던 문제 — ID 선택자+!important로 전부 되돌림 */
+#agree_box input#f_agree[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;flex:0 0 auto;width:22px!important;max-width:22px!important;min-width:22px;height:22px!important;min-height:22px;margin:2px 0 0!important;padding:0!important;border:2px solid #a8a29e!important;border-radius:6px;background:#fff no-repeat center/14px 11px!important;box-shadow:none!important;color:transparent;font-size:16px;line-height:1;accent-color:var(--amber);cursor:pointer;touch-action:manipulation;position:relative;z-index:2;-webkit-tap-highlight-color:transparent;vertical-align:top}
+#agree_box input#f_agree[type=checkbox]:checked{border-color:var(--amber)!important;background-color:var(--amber)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'><path d='M1.5 5.4l3.6 3.6L12.5 1.3' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
+#agree_box input#f_agree[type=checkbox]:focus{outline:none;box-shadow:none!important}
+.agree-box label[for="f_agree"]{flex:1;min-width:0;margin:0;padding:2px 0;font-size:13.5px;font-weight:800;color:var(--text);line-height:1.5;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .agree-box .agree-req{color:#b91c1c;font-weight:800}
-.agree-box .agree-link{font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px;color:var(--amber-dark);cursor:pointer}
+.agree-box .agree-link{flex:0 0 auto;white-space:nowrap;align-self:flex-start;padding:2px 0;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px;color:var(--amber-dark);cursor:pointer;touch-action:manipulation}
 .agree-box details{margin-top:6px;font-size:12.5px;color:var(--text2);line-height:1.6}
 .agree-box details summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted)}
 .agree-box .agree-err{display:none;margin-top:6px;color:#b91c1c;font-size:12.5px;font-weight:700;line-height:1.45}
@@ -912,10 +916,11 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <div class="f"><label>요청사항 (선택)</label><textarea id="f_memo" rows="2" placeholder="문 앞 배송, 옵션 문의 등"></textarea></div>
           <div class="f">
             <div class="agree-box" id="agree_box">
-              <label class="agree-line" for="f_agree">
+              <div class="agree-line">
                 <input type="checkbox" id="f_agree" onchange="onAgreeChange()">
-                <span><span class="agree-req">[필수]</span> 개인정보 수집·이용 동의 <a class="agree-link" href="javascript:void(0)" onclick="event.preventDefault();event.stopPropagation();openPolicy('privacy')">내용 보기</a></span>
-              </label>
+                <label for="f_agree"><span class="agree-req">[필수]</span> 개인정보 수집·이용 동의</label>
+                <a class="agree-link" href="javascript:void(0)" onclick="event.preventDefault();openPolicy('privacy')">내용 보기</a>
+              </div>
               <details>
                 <summary>수집 항목 · 목적 · 보유 기간 보기 ▾</summary>
                 <div>수집 항목: 주문자명, 연락처, 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역<br>이용 목적: 주문·입금 확인, 제작·배송, A/S·반품·교환·환불 처리, 문의 응대<br>보유 기간: 주문 처리 완료 후 1년 (관계 법령에 따른 보관 기간 예외)</div>
