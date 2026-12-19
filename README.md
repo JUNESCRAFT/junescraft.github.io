@@ -73,7 +73,7 @@ Daum/Kakao 우편번호 서비스(`t1.kakaocdn.net`, `postcode.v2.js`)를 `embed
 
 ## 방문자 수 (사장님만 확인)
 
-일반 화면에는 숫자가 보이지 않습니다. 무료 카운터(`abacus.jasoncameron.dev`)로 세션당 1회 집계하고, **`https://junescraft.github.io/?stats=june8404`** 로 들어오면 상단 배너에 오늘·누적이 뜹니다. `?stats=off`로 끕니다.
+일반 화면에는 숫자가 보이지 않습니다. 무료 카운터(`abacus.jasoncameron.dev`)로 세션당 1회 집계하고, **`https://junescraft.github.io/?stats=<통계 열쇠>`** 로 들어오면 상단 배너에 오늘·누적이 뜹니다. `?stats=off`로 끕니다. 페이지 소스에는 비밀번호 대신 SHA-256 해시만 두며, 이 통계 열쇠는 **방문자 배너 전용**으로 주문 잠금(`OPEN_AT`)을 풀지 않습니다. (2026-12-19 보안 수정: 평문 비밀번호·주문 잠금 우회 제거)
 
 ## 문의
 
