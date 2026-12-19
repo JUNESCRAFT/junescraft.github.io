@@ -381,9 +381,8 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .pp{font-size:13.5px;font-weight:800;color:var(--amber);letter-spacing:-.02em;line-height:1.3;margin-top:1px}
 .ptag{display:flex;align-items:center;gap:4px;height:20px;margin-top:2px;min-width:0}
 .bdesc{font-size:11px;color:var(--muted);font-weight:600;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vchip{display:inline-flex;align-items:center;gap:2px;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-dark);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;font-family:inherit;line-height:1.5;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.vchip{display:inline-flex;align-items:center;gap:2px;background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-dark);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;font-family:inherit;line-height:1.5;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;max-width:100%}
 .vchip:active{background:var(--amber-line)}
-.vmini{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
 .qstep{flex:0 0 auto;display:flex;align-items:center;gap:1px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:2px}
 .qstep.on{border-color:#10b981;background:#ecfdf5}
 .qs-b{width:32px;height:36px;border:none;background:transparent;color:var(--text);font-size:19px;font-weight:700;line-height:1;border-radius:8px;cursor:pointer;font-family:inherit;padding:0;-webkit-tap-highlight-color:transparent}
@@ -420,13 +419,27 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .dfoot .btn-main{flex:1.25;margin-top:0;padding:12px 8px;font-size:14px;border-radius:12px;white-space:nowrap}
 .dfoot .btn-main:disabled{opacity:.45}
 .pick-hint{font-size:12.5px;color:var(--text2);line-height:1.55;margin:2px 0 10px}
-.pickopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-.pickopt:active{background:var(--bg2)}
-.pickopt.on{border-color:var(--amber);background:var(--amber-soft)}
-.po-l{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
-.po-r{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-.po-r b{font-size:14px;font-weight:800;color:var(--amber-dark);white-space:nowrap}
-.po-r em{font-style:normal;font-size:11px;font-weight:800;color:#047857}
+/* 기종별 개별 수량 선택 시트 (#pick) — 4기종 각각 − N + 스테퍼 + 합계·확인 */
+.picklist{display:flex;flex-direction:column;gap:8px}
+.pickrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px}
+.pickrow.on{border-color:var(--amber);background:var(--amber-soft)}
+.pickrow .pl{min-width:0;flex:1}
+.pickrow .pl b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--text)}
+.pickrow .pl span{display:block;font-size:12.5px;font-weight:800;color:var(--amber-dark);line-height:1.35;margin-top:1px}
+.pickstep{flex:0 0 auto;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:2px}
+.pickrow.on .pickstep{border-color:var(--amber-line)}
+.pickstep button{width:34px;height:34px;border:none;background:transparent;font-size:19px;font-weight:700;line-height:1;border-radius:8px;cursor:pointer;font-family:inherit;padding:0;color:var(--text);-webkit-tap-highlight-color:transparent}
+.pickstep button:active{background:var(--bg3)}
+.pickstep button:disabled{opacity:.3;cursor:default}
+.pickstep span{min-width:26px;text-align:center;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--muted)}
+.pickrow.on .pickstep span{color:var(--amber-dark)}
+.pickfoot{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.pf-sum{display:flex;flex-direction:column;gap:1px;line-height:1.3;min-width:0}
+.pf-sum span{font-size:12px;color:var(--muted);font-weight:700}
+.pf-sum span b{color:var(--text);font-weight:800}
+.pf-sum>b{font-size:19px;font-weight:800;color:var(--amber);letter-spacing:-.03em;white-space:nowrap}
+.pf-ok{flex:0 0 116px;width:auto;margin-top:0;padding:13px 20px;font-size:15.5px;border-radius:12px}
+.citem .n b{display:block;font-weight:800;letter-spacing:-.02em;line-height:1.4}
 .lookbtn-b{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#18181b;border:1.5px solid #18181b;color:#fff;border-radius:12px;padding:5px 9px;min-height:44px;font-family:inherit;cursor:pointer;line-height:1.3;box-shadow:0 2px 6px rgba(24,24,27,.18);-webkit-tap-highlight-color:transparent}
 .lookbtn-b:active{background:#09090b;transform:scale(.98)}
 .lb-main{font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:#fff}
@@ -537,6 +550,8 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   .modal-root .mbody{padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
   #dmodal .mbody{padding-bottom:14px}
   #pick .mbody{padding-bottom:12px}
+  .pickfoot{padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+  .pickfoot .pf-ok{padding:12px 18px;font-size:15px}
   #toast{bottom:calc(80px + env(safe-area-inset-bottom))}
   footer{margin-top:16px;padding:14px 0 20px;font-size:11.5px;line-height:1.7}
   footer .foot-grid{flex-direction:column;gap:9px}
@@ -799,6 +814,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       </h3>
     </div>
     <div class="mbody" id="pick_body"></div>
+    <div class="pickfoot" id="pick_foot"></div>
   </div>
 </div>
 
@@ -924,9 +940,9 @@ const PRODUCTS = [
     ig:{ url:'https://www.instagram.com/reel/DYj77GbPGIz/', label:'풋스위치 고정대 사용' },
     options:null, price:45000 },
   { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.webp',
-    desc:'한 개로 도어리·문선·콘센트 타공',
+    desc:'한 개로 도어다리·문선·콘센트 타공',
     feat:[
-      '문선 가이드 · 도어리 타공 · 콘센트 타공을 하나로',
+      '문선 가이드 · 도어다리 타공 · 콘센트 타공을 하나로',
       '38·40mm 도어다리, 10·12mm 문선 폭을 원터치로 변경',
       '자석에 부착됨 — 타공 위치 간편 고정',
       '도어 한 짝에 필요한 조기대를 하나로 정리'
@@ -1047,8 +1063,8 @@ let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
 let cancelArm = null;                           // '주문 취소' 두 번 누르기 확인 중인 카드 index
 let clearArm = null;                            // 장바구니함 '전체 비우기' 두 번 누르기 확인 중
-let selOpt = {}, selChosen = {};               // 행 카드 스테퍼가 지금 고른 기종(index) / 기종을 직접 고른 적 있는지
-let pickCtx = null, detailCtx = null;          // 기종 선택 시트 · 상세 모달 상태
+let selOpt = {};                               // 상세 모달의 기종 select가 지금 고른 기종(index)
+let pickCtx = null, detailCtx = null;          // 기종별 수량 시트 · 상세 모달 상태
 
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
@@ -1310,7 +1326,7 @@ function renderCart(){
         const optSel = bopts ? `<select class="copt" onchange="changeCartOpt('${k}', this.value)">${bopts.map((o,xi)=>`<option value="${xi}"${xi===oiNow?' selected':''}>${optLabel(o)}</option>`).join('')}</select>` : '';
         return `<div class="citem">
           <img src="${i.thumb}" alt="${i.set.name}">
-          <div class="n">${i.set.emoji} ${i.set.name}<small>${i.sub}</small><small>정가 ${won(i.unit)} · 세트 할인 −${won(SET_DISCOUNT)}</small>${optSel}</div>
+          <div class="n"><b>${i.set.emoji} ${i.set.name}${i.opt ? ' (' + brandShort(i.opt) + ')' : ''}</b><small>${i.sub}</small><small>정가 ${won(i.unit)} · 세트 할인 −${won(SET_DISCOUNT)} · × ${cart[k]}</small>${optSel}</div>
           <div class="qty">
             <button type="button" onclick="chQty('${k}',-1)" aria-label="수량 줄이기">−</button><span>${cart[k]}</span><button type="button" onclick="chQty('${k}',1)" aria-label="수량 늘리기">+</button>
           </div>
@@ -1321,7 +1337,7 @@ function renderCart(){
       const optSel = i.p.options ? `<select class="copt" onchange="changeCartOpt('${k}', this.value)">${i.p.options.map((o,xi)=>`<option value="${xi}"${xi===poi?' selected':''}>${optLabel(o)}</option>`).join('')}</select>` : '';
       return `<div class="citem">
         <img src="${i.thumb}" alt="${i.p.name}">
-        <div class="n">${i.p.name}${i.opt?`<small>${i.opt.label}</small>`:''}<small>${won(i.unit)}</small>${optSel}</div>
+        <div class="n"><b>${i.p.name}${i.opt ? ' (' + brandShort(i.opt) + ')' : ''}</b>${i.opt?`<small>${optLabel(i.opt)}</small>`:''}<small>${won(i.unit)} × ${cart[k]}</small>${optSel}</div>
         <div class="qty">
           <button type="button" onclick="chQty('${k}',-1)" aria-label="수량 줄이기">−</button><span>${cart[k]}</span><button type="button" onclick="chQty('${k}',1)" aria-label="수량 늘리기">+</button>
         </div>
@@ -1374,12 +1390,36 @@ function pickOptsOf(kind, id){
   const bp = s.parts.find(x=>x.brand); const p = bp && PRODUCTS.find(x=>x.id===bp.id);
   return p && p.options ? p.options : null;
 }
+/* 기종이 4종인 행(스냅가이드 · 스냅가이드 포함 세트)의 장바구니에 담긴 기종별 수량 */
+function pickLinesOf(kind, id){
+  const opts = pickOptsOf(kind, id) || [], prefix = rowPrefix(kind, id), out = [];
+  opts.forEach((o, i)=>{ const q = cart[prefix + i] || 0; if(q > 0) out.push({ oi:i, qty:q }); });
+  return out;
+}
+/* 행 카드 기종 칩 문구: 0개 → 4기종 선택 / 1기종 → 마끼다1 / 2기종 → 마끼다1·디월트1 / 3기종 이상 → 3기종·3개 */
+function rowChipText(kind, id){
+  const opts = pickOptsOf(kind, id); if(!opts) return '';
+  const lines = pickLinesOf(kind, id);
+  if(!lines.length) return '4기종 선택';
+  if(lines.length === 1) return brandShort(opts[lines[0].oi]) + lines[0].qty;
+  const total = lines.reduce((a,x)=>a+x.qty, 0);
+  const isSet = kind === 's';
+  if(lines.length >= 4 || (isSet && lines.length >= 3) || total >= 10) return lines.length + '기종·' + total + '개';
+  return lines.map(x=>brandShort(opts[x.oi]) + x.qty).join('·');
+}
+/* 기종별 가격: 단품은 그 기종 단품가 · 세트는 그 기종이 든 세트 할인가 */
+function pickPriceOf(kind, id, i){
+  const opts = pickOptsOf(kind, id);
+  if(kind === 'p') return opts[i].price;
+  const s = SETS.find(x=>x.id===id);
+  return setPrice(s, i);
+}
+function minOptionPrice(p){ return Math.min.apply(null, p.options.map(o=>o.price)); }
 function productRowHtml(p){
   const so = isSoldOut(p.id);
-  const oi = selOptOf('p', p.id);
-  const unit = p.options ? p.options[oi].price : p.price;
+  const unit = p.options ? minOptionPrice(p) : p.price;
   const tag = p.options
-    ? `<button type="button" class="vchip" id="vchip-p-${p.id}" onclick="event.stopPropagation();openPicker('p','${p.id}','select')" aria-label="${p.name} 기종 선택"><span id="vchip-t-p-${p.id}">${brandShort(p.options[oi])}</span> ▾</button><span class="vmini">4기종</span>`
+    ? `<button type="button" class="vchip" id="vchip-p-${p.id}" onclick="event.stopPropagation();openPicker('p','${p.id}')" aria-label="${p.name} 기종별 수량 선택"><span id="vchip-t-p-${p.id}">${rowChipText('p', p.id)}</span> ▾</button>`
     : `<span class="bdesc">${p.desc}</span>`;
   return `<div class="prow-card${so?' soldout':''}" id="card-${p.id}" data-id="${p.id}" onclick="openDetail('p','${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('p','${p.id}')}">
     <span class="pthumb"><img class="pt" src="${thumbOf(p)}" alt="${p.name}" width="56" height="56" loading="lazy"><span class="pchk" aria-hidden="true">✓</span></span>
@@ -1397,11 +1437,11 @@ function productRowHtml(p){
 }
 function setRowHtml(s){
   const so = isSoldOut(s.id);
-  const oi = selOptOf('s', s.id);
   const brandOpts = pickOptsOf('s', s.id);
   const first = PRODUCTS.find(x=>x.id===s.parts[0].id);
-  const regular = setRegular(s, oi), price = setPrice(s, oi);
-  const chip = brandOpts ? `<button type="button" class="vchip" id="vchip-s-${s.id}" onclick="event.stopPropagation();openPicker('s','${s.id}','select')" aria-label="${s.name} 스냅가이드 기종 선택"><span id="vchip-t-s-${s.id}">${brandShort(brandOpts[oi])}</span> ▾</button>` : '';
+  /* 행 카드 가격은 가장 기본 기종(보쉬·마끼다·밀워키 = 디월트보다 5,000원 저렴) 기준 표시 */
+  const regular = setRegular(s, 0), price = setPrice(s, 0);
+  const chip = brandOpts ? `<button type="button" class="vchip" id="vchip-s-${s.id}" onclick="event.stopPropagation();openPicker('s','${s.id}')" aria-label="${s.name} 스냅가이드 기종별 수량 선택"><span id="vchip-t-s-${s.id}">${rowChipText('s', s.id)}</span> ▾</button>` : '';
   return `<div class="srow-card${so?' soldout':''}" id="set-${s.id}" onclick="openDetail('s','${s.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('s','${s.id}')}">
     <span class="sthumb"><img src="${thumbOf(first)}" alt="${s.name}" width="72" height="72" loading="lazy"><span class="semoji" aria-hidden="true">${s.emoji}</span></span>
     <div class="sm">
@@ -1431,100 +1471,156 @@ function renderRowUI(){
     const nEl = document.getElementById('rq-p-' + p.id);
     if(nEl){ nEl.textContent = qty; nEl.classList.toggle('on', qty > 0); if(nEl.parentElement) nEl.parentElement.classList.toggle('on', qty > 0); }
     if(p.options){
-      const pp = document.getElementById('pp-' + p.id); if(pp) pp.textContent = won(p.options[oi].price);
-      const vt = document.getElementById('vchip-t-p-' + p.id); if(vt) vt.textContent = brandShort(p.options[oi]);
+      const pp = document.getElementById('pp-' + p.id); if(pp) pp.textContent = won(minOptionPrice(p));
+      const vt = document.getElementById('vchip-t-p-' + p.id); if(vt) vt.textContent = rowChipText('p', p.id);
+      /* 상세 모달의 가격은 그 안의 기종 select(selOpt) 기준 */
       const dp = document.getElementById('dprice-' + p.id); if(dp) dp.innerHTML = won(p.options[oi].price) + ' <small>부터</small>';
     }
   });
   SETS.forEach(s=>{
-    const oi = selOptOf('s', s.id), qty = rowQty('s', s.id);
+    const qty = rowQty('s', s.id);
     const nEl = document.getElementById('rq-s-' + s.id);
     if(nEl){ nEl.textContent = qty; nEl.classList.toggle('on', qty > 0); if(nEl.parentElement) nEl.parentElement.classList.toggle('on', qty > 0); }
     const pr = document.getElementById('sprice-row-' + s.id);
     if(pr){
-      const regular = setRegular(s, oi), price = setPrice(s, oi);
+      const regular = setRegular(s, 0), price = setPrice(s, 0);
       const reg = document.getElementById('sreg-row-' + s.id); if(reg) reg.innerHTML = '정가 <s>' + won(regular) + '</s>';
       pr.textContent = won(price);
       const pk = document.getElementById('sperk-row-' + s.id); if(pk) pk.textContent = won(regular - price) + ' 할인 · 무료배송';
     }
     const opts = pickOptsOf('s', s.id);
-    const vt = document.getElementById('vchip-t-s-' + s.id); if(vt && opts) vt.textContent = brandShort(opts[oi]);
+    const vt = document.getElementById('vchip-t-s-' + s.id); if(vt && opts) vt.textContent = rowChipText('s', s.id);
   });
   const dn = document.getElementById('dfoot_n'); if(dn) dn.textContent = cartCount();
   const ob = document.getElementById('dfoot_order'); if(ob) ob.disabled = !cartCount();
 }
-/* 행 카드의 − 0 + 스테퍼: 바로 장바구니 수량을 바꾼다. 기종 있는 상품은 + 첫 탭에 기종 선택 시트를 연다. */
+/* 행 카드의 − 0 + 스테퍼.
+   · 기종이 4종인 행(스냅가이드 · 스냅가이드 포함 세트): + 를 누르면 기종별 수량 시트(#pick)가 열린다.
+     · 여러 기종이 담겨 있으면 − 도 시트를 연다(어느 기종을 줄일지 잘못 지우지 않게).
+     · 하나만 담겨 있으면 − 는 그 기종을 바로 1개 줄인다.
+   · 기종이 없는 행은 바로 장바구니 수량을 ±1 한다. */
 function rowStep(kind, id, d){
   if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
-  const key = kind + ':' + id, prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
+  const prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
+  if(opts){
+    if(d > 0){ openPicker(kind, id); return; }
+    const lines = pickLinesOf(kind, id);
+    if(!lines.length) return;
+    if(lines.length > 1){ openPicker(kind, id); return; }
+    const k = prefix + lines[0].oi;
+    cart[k] -= 1;
+    if(cart[k] <= 0) delete cart[k];
+    renderCart();
+    return;
+  }
   if(d > 0){
-    if(opts && !selChosen[key] && rowQty(kind, id) === 0){ openPicker(kind, id, 'add'); return; }
-    const oi = selOptOf(kind, id);
-    cart[prefix + oi] = (cart[prefix + oi] || 0) + 1;
+    cart[prefix + 0] = (cart[prefix + 0] || 0) + 1;
     renderCart();
     const nm = kind === 'p'
-      ? PRODUCTS.find(x=>x.id===id).name + (opts ? ' (' + brandShort(opts[oi]) + ')' : '')
+      ? PRODUCTS.find(x=>x.id===id).name
       : SETS.find(x=>x.id===id).emoji + ' ' + SETS.find(x=>x.id===id).name;
     toast(nm + ' 1개 담았어요');
   } else {
-    let oi = selOptOf(kind, id);
-    if(!cart[prefix + oi]){
-      const os = opts || [null];
-      oi = os.findIndex((o, i)=> cart[prefix + i]);
-      if(oi < 0) return;
-    }
-    cart[prefix + oi] -= 1;
-    if(cart[prefix + oi] <= 0) delete cart[prefix + oi];
+    if(!cart[prefix + 0]) return;
+    cart[prefix + 0] -= 1;
+    if(cart[prefix + 0] <= 0) delete cart[prefix + 0];
     renderCart();
   }
 }
 
-/* ============ 기종 선택 시트 (스냅가이드 4기종 등) ============ */
-function openPicker(kind, id, mode){
+/* ============ 기종별 수량 시트 (스냅가이드 4기종 · 스냅가이드 포함 세트) ============
+   기종마다 자기 칸(− N +)을 따로 갖는다 — 다른 기종을 눌러도 담은 수량을 덮어쓰거나 옭기지 않는다. */
+function pickTotals(){
+  const o = { qty:0, amount:0, lines:[] };
+  if(!pickCtx) return o;
+  const { kind, id } = pickCtx, opts = pickOptsOf(kind, id) || [], prefix = rowPrefix(kind, id);
+  opts.forEach((op, i)=>{
+    const q = cart[prefix + i] || 0;
+    if(q > 0){
+      const price = pickPriceOf(kind, id, i);
+      o.lines.push({ oi:i, qty:q, price, brand:brandShort(op) });
+      o.qty += q; o.amount += q * price;
+    }
+  });
+  return o;
+}
+function renderPickerState(){
+  if(!pickCtx) return;
+  const { kind, id } = pickCtx, opts = pickOptsOf(kind, id) || [], prefix = rowPrefix(kind, id);
+  opts.forEach((op, i)=>{
+    const q = cart[prefix + i] || 0;
+    const n = document.getElementById('pk-n-' + i); if(n) n.textContent = q;
+    const row = document.getElementById('pk-row-' + i); if(row) row.classList.toggle('on', q > 0);
+    const minus = document.getElementById('pk-minus-' + i); if(minus) minus.disabled = q <= 0;
+    const plus = document.getElementById('pk-plus-' + i); if(plus) plus.disabled = q >= 99;
+  });
+  const t = pickTotals();
+  const sumEl = document.getElementById('pick_sum'); if(sumEl) sumEl.innerHTML = '총 <b>' + t.qty + '개</b>';
+  const amtEl = document.getElementById('pick_amt'); if(amtEl) amtEl.textContent = won(t.amount);
+  const sumWrap = document.getElementById('pick_sumwrap'); if(sumWrap) sumWrap.classList.toggle('on', t.qty > 0);
+}
+function openPicker(kind, id){
   const opts = pickOptsOf(kind, id); if(!opts) return;
-  pickCtx = { kind, id, mode: mode || 'select' };
-  const cur = selOptOf(kind, id);
-  const title = kind === 'p' ? PRODUCTS.find(x=>x.id===id).name : SETS.find(x=>x.id===id).name;
-  document.getElementById('pick_title').textContent = '기종 선택 — ' + title;
+  pickCtx = { kind, id };
+  const isSet = kind === 's';
+  const s = isSet ? SETS.find(x=>x.id===id) : null;
+  const p = isSet ? null : PRODUCTS.find(x=>x.id===id);
+  const title = isSet ? s.emoji + ' ' + s.name : p.name;
+  document.getElementById('pick_title').textContent = '기종별 수량 — ' + title;
+  const hint = isSet
+    ? `세트에 들어가는 <b>스냅가이드 기종별 수량</b>을 따로 정할 수 있어요. 여러 기종을 함께 담아도 돼요.`
+    : `쓰고 있는 기종마다 <b>수량을 따로</b> 정할 수 있어요. 여러 기종을 함께 담아도 돼요.`;
+  const prefix = rowPrefix(kind, id);
   document.getElementById('pick_body').innerHTML =
-    `<div class="pick-hint">${pickCtx.mode === 'add'
-      ? '쓰고 있는 기종을 고르면 장바구니에 <b>1개</b> 담겨요.'
-      : '기종을 바꾸면 담은 수량도 그 기종으로 바뀌어요.'}</div>`
-    + opts.map((o, i)=>{
-      const price = kind === 'p' ? o.price : setPrice(SETS.find(x=>x.id===id), i);
-      return `<button type="button" class="pickopt${i===cur?' on':''}" onclick="chooseOption(${i})">
-        <span class="po-l">${o.label}</span>
-        <span class="po-r"><b>${won(price)}</b>${i===cur?'<em>✓ 선택됨</em>':''}</span>
-      </button>`;
-    }).join('');
+    `<div class="pick-hint">${hint}</div><div class="picklist">` + opts.map((o, i)=>{
+      const q = cart[prefix + i] || 0;
+      const price = pickPriceOf(kind, id, i);
+      const lab = optLabel(o);
+      return `<div class="pickrow${q>0?' on':''}" id="pk-row-${i}">
+        <div class="pl"><b>${lab}</b><span>${won(price)}</span></div>
+        <div class="pickstep" role="group" aria-label="${lab} 수량 선택">
+          <button type="button" id="pk-minus-${i}" onclick="pickStep(${i},-1)" aria-label="${lab} 수량 줄이기"${q<=0?' disabled':''}>−</button>
+          <span id="pk-n-${i}">${q}</span>
+          <button type="button" id="pk-plus-${i}" onclick="pickStep(${i},1)" aria-label="${lab} 수량 늘리기"${q>=99?' disabled':''}>+</button>
+        </div>
+      </div>`;
+    }).join('') + `</div>`;
+  document.getElementById('pick_foot').innerHTML =
+    `<div class="pf-sum" id="pick_sumwrap"><span id="pick_sum"></span><b id="pick_amt"></b></div>
+     <button type="button" class="btn-main pf-ok" id="pick_ok" onclick="confirmPicker()">확인</button>`;
+  renderPickerState();
   const m = document.getElementById('pick');
   m.classList.add('on');
   document.body.style.overflow = 'hidden';
   const mb = m.querySelector('.mbody'); if(mb) mb.scrollTop = 0;
 }
+function pickStep(i, d){
+  if(!pickCtx) return;
+  const { kind, id } = pickCtx;
+  if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
+  const k = rowPrefix(kind, id) + i;
+  const cur = cart[k] || 0;
+  const next = Math.max(0, Math.min(99, cur + d));
+  if(next === cur) return;
+  if(next === 0) delete cart[k]; else cart[k] = next;
+  renderCart();        /* 행 카드 합계·기종 칩·하단 바도 같이 갱신 */
+  renderPickerState(); /* 시트 안 숫자·합계만 갱신 (스크롤 그대로) */
+}
+function confirmPicker(){
+  if(pickCtx){
+    const t = pickTotals(), { kind, id } = pickCtx;
+    const nm = kind === 's' ? SETS.find(x=>x.id===id).name : PRODUCTS.find(x=>x.id===id).name;
+    if(t.qty > 0){
+      const what = t.lines.length === 1 ? nm + ' (' + t.lines[0].brand + ')' : nm + ' ' + t.lines.length + '기종';
+      toast(what + ' ' + t.qty + '개 · ' + won(t.amount) + ' 담았어요');
+    }
+  }
+  closePicker();
+}
 function closePicker(){
   pickCtx = null;
   document.getElementById('pick').classList.remove('on');
   if(!document.getElementById('modal').classList.contains('on') && !document.getElementById('dmodal').classList.contains('on')) document.body.style.overflow = '';
-}
-function chooseOption(oi){
-  if(!pickCtx) return;
-  const { kind, id, mode } = pickCtx;
-  const key = kind + ':' + id, prev = selOptOf(kind, id);
-  const prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
-  selOpt[key] = oi; selChosen[key] = true;
-  if(mode === 'add'){
-    if(isSoldOut(id)){ toast('품절된 상품이에요.'); closePicker(); return; }
-    cart[prefix + oi] = (cart[prefix + oi] || 0) + 1;
-    renderCart();
-    toast(itemInfo(prefix + oi).name + ' 1개를 담았어요');
-  } else {
-    if(prev !== oi && cart[prefix + prev]) changeCartOpt(prefix + prev, String(oi));
-    else renderCart();
-    toast('기종을 ' + brandShort(opts[oi]) + '로 바꿨어요');
-  }
-  closePicker();
-  if(detailCtx && detailCtx.kind === kind && detailCtx.id === id) syncDetailOpt(kind, id, oi);
 }
 
 /* ============ 상품·세트 상세 모달 (기존 상세 내용 전부 유지) ============ */
@@ -1650,7 +1746,7 @@ function syncDetailOpt(kind, id, oi){
 }
 function detailOptChanged(pid, val){
   const oi = Number(val) || 0;
-  selOpt['p:' + pid] = oi; selChosen['p:' + pid] = true;
+  selOpt['p:' + pid] = oi;
   syncDetailOpt('p', pid, oi);
   renderRowUI();
 }
@@ -1658,7 +1754,7 @@ function updateSetPrice(sid){
   const s = SETS.find(x=>x.id===sid);
   const sel = document.getElementById('setsel-' + sid);
   const oi = sel ? Number(sel.value) : 0;
-  selOpt['s:' + sid] = oi; selChosen['s:' + sid] = true;
+  selOpt['s:' + sid] = oi;
   syncDetailOpt('s', sid, oi);
   const b = document.getElementById('setbtn-' + sid);
   if(b && !isSoldOut(sid)) b.textContent = '🧺 세트 담기';
