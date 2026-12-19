@@ -144,10 +144,24 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .spec .r>span:first-child{flex:0 0 58px;color:var(--muted);font-weight:800}
 .spec .r>span:last-child{flex:1;color:var(--text2)}
 
-/* 인스타 영상 */
-.igbtn{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px;background:#fff;border:1.5px solid #e7c9d5;color:#b62a6b;border-radius:13px;padding:13px 10px;font-size:14.5px;font-weight:800;text-align:center;line-height:1.4}
-.igbtn:hover{border-color:#b62a6b;background:#fdf3f7}
-.igbtn small{font-weight:600;font-size:12px;color:#9d5f78;letter-spacing:0}
+/* 인스타 사용법 영상 갤러리 (상품별 색상 구분 = 인스타 커버 색상) */
+.igg{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg2);padding:12px 12px 14px}
+.igg-h{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
+.igg-h .igg-ic{font-size:15px;line-height:1}
+.igg-h small{font-size:12px;font-weight:800;color:#fff;background:var(--igc,#b45309);border-radius:999px;padding:1px 8px;letter-spacing:0;white-space:nowrap}
+.igg-sub{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
+.iggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.igcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:3.5px solid var(--igc,#b45309);border-radius:12px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 1px 3px rgba(24,24,27,.05);-webkit-tap-highlight-color:transparent}
+.igcard:active{transform:scale(.985)}
+.igcard .ph{position:relative;display:block;aspect-ratio:9/16;background:var(--bg3);overflow:hidden}
+.igcard .ph img{width:100%;height:100%;object-fit:cover}
+.igcard .play{position:absolute;right:7px;bottom:7px;width:26px;height:26px;border-radius:50%;background:rgba(24,24,27,.72);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.igcard .tt{display:block;padding:8px 9px 9px;font-size:12.8px;font-weight:800;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+.igg-grp{margin-top:12px}
+.igg-grp + .igg-grp{padding-top:12px;border-top:1px dashed var(--line)}
+.igg-pl{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--text)}
+.igg-pl i{width:10px;height:10px;border-radius:3px;background:var(--igc);flex:0 0 auto}
+.igg-pl b{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700}
 
 /* 도움말 ? */
 .q{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--bg3);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;vertical-align:1px;user-select:none;border:1px solid var(--line)}
@@ -600,8 +614,12 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   .feat li::before{left:2px;top:.62em;width:4px;height:4px}
   .warn{margin-top:7px;padding:7px 9px;font-size:11.5px;line-height:1.5;border-radius:10px;border-left-width:4px}
   .warn .warnsub{margin-top:3px;font-size:10.5px}
-  .buybtn,.igbtn{margin-top:6px;padding:9px 8px;font-size:12.5px;border-radius:11px}
-  .buybtn small,.igbtn small{font-size:10.5px}
+  .buybtn{margin-top:6px;padding:9px 8px;font-size:12.5px;border-radius:11px}
+  .buybtn small{font-size:10.5px}
+  .igg{padding:10px 10px 12px;border-radius:13px}
+  .igg-h{font-size:13.5px}
+  .iggrid{gap:8px}
+  .igcard .tt{font-size:12px;padding:7px 8px 8px}
   .more{margin-top:7px}
   .more>summary{padding:8px 0 2px;font-size:12.5px}
   .more ul{margin-top:5px}
@@ -943,7 +961,6 @@ const PRODUCTS = [
       ['무게','마끼다 169g · 보쉬 160g · 밀워키 176g · 디월트 203g'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/DVdj_5EEsxp/', label:'스냅가이드 브랜드별 특징' },
     options:[
       {label:'보쉬 GKF 18V-8', price:105000},
       {label:'마끼다 DRT50 18V / RT001 40V', price:105000},
@@ -969,7 +986,6 @@ const PRODUCTS = [
       ['구성','본체 + 보조 확장대 + 케이블타이'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/Dc0wCeGoHgS/', label:'미니폴더 + 1,220mm 재단 시연' },
     options:null, price:165000 },
   { id:'levelholder', name:'레벨기용 거치대', pid:'13947631823', img:'assets/levelholder.webp',
     desc:'봉·각재·창틀에 물리는 3D 거치대',
@@ -990,7 +1006,6 @@ const PRODUCTS = [
       ['특징','두 손잡이 고정 방식'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/DYHepgEP3xC/', label:'레벨기 거치대 사용 예시' },
     options:null, price:50000 },
   { id:'footswitch', name:'풋스위치 고정대', pid:'13947711974', img:'assets/footswitch.webp',
     desc:'테이블쏘 다리에 물려 쓰는 3D 고정대',
@@ -1016,7 +1031,6 @@ const PRODUCTS = [
       ['구성','고정대 본체 (풋스위치 버튼은 별도 구매)'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/DYj77GbPGIz/', label:'풋스위치 고정대 사용' },
     options:null, price:45000 },
   { id:'doorfit', name:'도어핏가이드', pid:'13947706976', img:'assets/doorfit.webp',
     desc:'한 개로 도어다리·문선·콘센트 타공',
@@ -1039,7 +1053,6 @@ const PRODUCTS = [
       ['부착','자석에 부착됨'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/DfM3m8SI3hI/', label:'도어핏가이드 사용설명서' },
     options:null, price:32000 },
   { id:'distkit', name:'거리측정기 부착 키트', pid:'13947413327', img:'assets/distkit.webp',
     desc:'0.1mm 레이저 측정 · 2m 본체 별도',
@@ -1063,10 +1076,6 @@ const PRODUCTS = [
       ['세팅','간편 · 정밀 보정 · 강제 세팅 3종 영상 제공'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:[
-      { url:'https://www.instagram.com/reel/DdMWLuxIMIH/', label:'거리측정기 설치영상' },
-      { url:'https://www.instagram.com/reel/Dc0wCeGoHgS/', label:'스판가이드와 함께 쓰는 모습' }
-    ],
     options:null, price:30000 },
   { id:'flatguide', name:'플랫가이드', pid:'13947707106', img:'assets/flatguide.webp',
     desc:'테이블쏘 마이터 슬롯을 평평하게',
@@ -1085,9 +1094,93 @@ const PRODUCTS = [
       ['구성','플랫가이드 본체'],
       ['소재','PETG 3D 출력 · A/S 6개월']
     ],
-    ig:{ url:'https://www.instagram.com/reel/DgeL8kfIlJb/', label:'테이블쏘 덜컹거림 해결' },
     options:null, price:10000 }
 ];
+
+/* ============ 인스타 사용법 영상 갤러리 데이터 (2026-12-19 @junescraft 색상별 커버 기준 · 최신순) ============
+   상품별 색상은 인스타그램 대표사진 커버 색과 같다: 스냅=빨강 · 스판=파랑 · 도어핏=주황 · 거리측정기=초록 · 풋스위치=노랑 · 레벨기=회색 · 플랫=진회색 */
+const IG_COLOR = { snapguide:'#dc2626', spanguide:'#2563eb', doorfit:'#ea580c', distkit:'#16a34a', footswitch:'#eab308', levelholder:'#64748b', flatguide:'#6b7280' };
+const IG_VIDEOS = {
+  snapguide:[
+    {p:'Df7C9kIIaL8',t:'부싱 탈착, 이렇게 간편하게'},
+    {p:'DfHsqjIoM6p',t:'모터스락 댐핑 활용'},
+    {p:'DcvazNNPrat',t:'금속부싱 이렇게 써요'},
+    {p:'DcGQrFyvvBQ',t:'부싱 교체 원터치로'},
+    {p:'DcDphz7PkJN',t:'줄자 하나로 라운드 완성'},
+    {p:'DaRq-tgv3p3',t:'라운드도 간편하게'},
+    {p:'DZHL8m5P0SO',t:'라운드 재단 이렇게 쉬워요'},
+    {p:'DXwfF4rPrQx',t:'아루 따기 여유 있게'},
+    {p:'DV5hgEMjwa8',t:'문틀 구멍 메꿀 때도'},
+    {p:'DVdj_5EEsxp',t:'브랜드별 사용 설명'},
+    {p:'DVQ9Y2QEkY_',t:'고급버전 스냅마스터'},
+    {p:'DUXJzdikg4H',t:'마끼다·디월트 전용 지그'},
+    {p:'DTup3ofkvPo',t:'복사날로 복사해 보기'},
+    {p:'DTo7Ly6ksSj',t:'트리머지그 버전 2'},
+    {p:'DSmlVRikt9j',t:'보쉬 트리머 라운드 지그'}
+  ],
+  spanguide:[
+    {p:'Dc0wCeGoHgS',t:'거리측정기와 같이 쓰면 최고'},
+    {p:'DZNOECzP6Gm',t:'1,220mm까지 재단'},
+    {p:'DY3iPkUPFhR',t:'빅사이즈로 해결했어요'},
+    {p:'DYR-98xvBhl',t:'미니폴더 확장조기대'}
+  ],
+  levelholder:[
+    {p:'DedbDtUILgu',t:'어디든 매달리는 사용 꿀팁'},
+    {p:'DacrY5Jvuu3',t:'봉·각재·테이블쏘에 매달려요'},
+    {p:'DYHepgEP3xC',t:'봉에도 각재에도 거치 OK'}
+  ],
+  footswitch:[
+    {p:'Dfrv65bIZ9E',t:'안 눌릴 때 정비 방법'},
+    {p:'DZcsNq1v-tT',t:'옆쪽에 달면 안전해요'},
+    {p:'DYj77GbPGIz',t:'발로 누르고 끄는 편리함'}
+  ],
+  doorfit:[
+    {p:'DfmglBoISV2',t:'출고 전 주의사항'},
+    {p:'DfM3m8SI3hI',t:'도어다리 치수 맞추기'},
+    {p:'Deg5hO8IgYz',t:'38·40mm 원터치 전환'}
+  ],
+  distkit:[
+    {p:'DewRXXsoyPu',t:'값이 튈 때 강제 세팅'},
+    {p:'DeY7CKpInK5',t:'정밀 세팅 방법'},
+    {p:'DdbYo0HoCtk',t:'세팅 방법, 간단해요'},
+    {p:'DdMWLuxIMIH',t:'설치 방법 따라하기'},
+    {p:'Dc0wCeGoHgS',t:'스판가이드와 함께 쓰면 최고'},
+    {p:'DcqWILaviIN',t:'부착 키트 간편 설치'}
+  ],
+  flatguide:[
+    {p:'DgeL8kfIlJb',t:'덜컹거리지 않게 쓰세요'}
+  ]
+};
+function igUrl(short){ return 'https://www.instagram.com/reel/' + short + '/'; }
+function igCardHtml(v, color){
+  return `<a class="igcard" style="--igc:${color}" href="${igUrl(v.p)}" target="_blank" rel="noopener" aria-label="${v.t} — 인스타그램 릴스 열기"><span class="ph"><img src="assets/ig-reels/${v.p}.webp" alt="${v.t}" width="480" height="853" loading="lazy"><span class="play" aria-hidden="true">▶</span></span><span class="tt">${v.t}</span></a>`;
+}
+function igGalleryHtml(ids, isSet){
+  const seen = new Set(), groups = [];
+  ids.forEach(id=>{
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+    const list = (IG_VIDEOS[id]||[]).filter(v=>{ if(seen.has(v.p)) return false; seen.add(v.p); return true; });
+    if(list.length) groups.push({p, list});
+  });
+  const total = groups.reduce((n,g)=>n+g.list.length, 0);
+  if(!total) return '';
+  if(!isSet){
+    const g = groups[0], c = IG_COLOR[g.p.id] || '#b45309';
+    return `<div class="igg" style="--igc:${c}">
+      <div class="igg-h"><span class="igg-ic">🎬</span><span>사용법 인스타 영상</span><small>${g.list.length}개</small></div>
+      <div class="igg-sub">썸네일을 누르면 인스타그램 릴스가 새 창으로 열려요.</div>
+      <div class="iggrid">${g.list.map(v=>igCardHtml(v, c)).join('')}</div>
+    </div>`;
+  }
+  return `<div class="igg">
+    <div class="igg-h"><span class="igg-ic">🎬</span><span>포함된 지그 사용법 인스타 영상</span><small>${total}개</small></div>
+    <div class="igg-sub">상품마다 색으로 구분돼 있어요 — 썸네일을 누르면 인스타그램 릴스가 새 창으로 열려요.</div>
+    ${groups.map(g=>{const c = IG_COLOR[g.p.id] || '#b45309'; return `<div class="igg-grp">
+      <div class="igg-pl" style="--igc:${c}"><i></i>${g.p.name}<b>${g.list.length}개</b></div>
+      <div class="iggrid">${g.list.map(v=>igCardHtml(v, c)).join('')}</div>
+    </div>`;}).join('')}
+  </div>`;
+}
 
 /* ============ 추천 세트 데이터 ============ */
 /* 세트 가격 = 구성 상품 정가 합계 − 5,000원 (SET_DISCOUNT). 12차는 세트 3종(미니 4종 풀세트·현장 베스트 2종·도어·마감 2종)이다. */
@@ -1733,7 +1826,6 @@ function closePicker(){
 
 /* ============ 상품·세트 상세 모달 (기존 상세 내용 전부 유지) ============ */
 function productDetailHtml(p){
-  const igs = Array.isArray(p.ig) ? p.ig : (p.ig ? [p.ig] : []);
   const so = isSoldOut(p.id);
   const oi = selOptOf('p', p.id);
   return `
@@ -1769,7 +1861,7 @@ function productDetailHtml(p){
         </div>
         <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
       </div>
-      ${igs.map(g=>`<a class="igbtn" href="${g.url}" target="_blank" rel="noopener">🎬 인스타 사용영상 보기 <small>${g.label}</small></a>`).join('')}
+      ${igGalleryHtml([p.id], false)}
     </div>
   </div>`;
 }
@@ -1811,6 +1903,7 @@ function setDetailHtml(s){
         <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 세트 담기'}</button>
       </div>
     </div>
+    ${igGalleryHtml(s.parts.map(pt=>pt.id), true)}
   </div>`;
 }
 function openDetail(kind, id){
