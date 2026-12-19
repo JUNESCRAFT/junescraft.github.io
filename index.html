@@ -68,7 +68,22 @@ header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0
 /* 장바구니 무료배송 안내 줄 */
 .shipstat{margin:9px 0 2px;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;line-height:1.55;background:var(--bg2);border:1px solid var(--line2);color:var(--text2)}
 .shipstat.ok{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.tot .row.disc{color:#047857;font-weight:700}
+/* 할인 내역 (영수증형: 정가 · 세트 할인 · 배송비 할인 · 총 할인 배지) */
+.tot .row.disc,.acct .row.disc,.lreceipt .row.disc{color:#047857;font-weight:800}
+.tot .row.tagrow,.acct .row.tagrow,.lreceipt .row.tagrow{justify-content:flex-end;margin-top:4px}
+.acct .row.tagrow{padding:0}
+.save-tag{display:inline-flex;align-items:center;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap}
+.acct .row .save-tag{color:#047857}
+.was{color:var(--muted);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}
+.now{color:#047857;font-weight:800}
+.acct .row b.now,.tot .row b.now,.lreceipt .row b.now{color:#047857}
+.savedbox{display:flex;flex-direction:column;align-items:center;gap:1px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:11px;padding:8px 10px;margin-top:10px;text-align:center;line-height:1.45}
+.savedbox b{color:#047857;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.savedbox small{color:#059669;font-size:11.5px;font-weight:700}
+.lreceipt{border-top:1px dashed var(--line);margin-top:8px;padding-top:9px;font-size:13.5px;color:var(--text2)}
+.lreceipt .row{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.lreceipt .row:first-child{margin-top:0}
+.lreceipt .savedbox{margin-top:9px}
 
 /* 섹션 */
 section{padding:26px 0 4px}
@@ -332,6 +347,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .litems{font-size:13px;color:var(--text2);line-height:1.6;margin-top:6px;padding:8px 10px;background:var(--bg2);border-radius:9px;border:1px solid var(--line2);white-space:pre-wrap;word-break:break-word}
 .lcard.old .litems{background:#fff}
 .ltotal{display:flex;justify-content:space-between;font-size:14px;margin-top:7px;font-weight:700}
+.lreceipt+.ltotal{margin-top:9px;padding-top:8px;border-top:1px solid var(--line2)}
 .ltotal b{color:var(--amber-dark);font-size:15.5px}
 .lact{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .lact .btn{border-radius:11px;padding:10px 12px;font-size:13px;flex:1 1 auto;background:#fff;border:1.5px solid var(--line);color:var(--text2)}
@@ -772,10 +788,12 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <div class="acct">
           <div class="row"><span>입금 계좌</span><span class="acctval"><b>카카오뱅크 3333-37-0702785 (허준)</b><button type="button" class="acct-copy" id="acct_copy" onclick="copyAccount()">계좌 복사</button></span></div>
           <div class="row"><span>주문자</span><span id="d_name"></span></div>
-          <div class="row"><span>상품 합계</span><span id="d_goods"></span></div>
-          <div class="row" id="d_disc_row" style="display:none"><span>세트 할인</span><span id="d_disc"></span></div>
+          <div class="row"><span>상품 정가</span><span id="d_goods"></span></div>
+          <div class="row disc" id="d_disc_row" style="display:none"><span>세트 할인</span><span id="d_disc"></span></div>
           <div class="row"><span>배송비</span><span id="d_ship"></span></div>
-          <div class="row"><span>총 결제금액</span><b id="d_total"></b></div>
+          <div id="d_ship_tag"></div>
+          <div id="d_saved"></div>
+          <div class="row total"><span>총 결제금액</span><b id="d_total"></b></div>
         </div>
         <div class="ordertxt" id="ordertxt"></div>
         <button class="btn-main" onclick="copyOrder()">📋 주문내역 복사</button>
@@ -1205,6 +1223,31 @@ function shipFee(){
   return isJeju() ? SHIP_JEJU : SHIP;
 }
 
+/* ============ 할인 내역 (영수증형) ============ */
+/* 기본 배송비(일반 5,000원 · 제주 8,000원)에서 실제 배송비를 뺀 무료배송 할인액 */
+function shipSaveInfo(isJ, free, sf){
+  const base = isJ ? SHIP_JEJU : SHIP;
+  const disc = free ? Math.max(0, base - (Number(sf) || 0)) : 0;
+  return { base, disc, tag: isJ ? '기본 배송비 할인' : '무료배송 할인' };
+}
+/* 배송비 표시: 할인이 있으면 ~~기본 배송비~~ 실제 배송비 */
+function shipPriceHtml(info, sf){
+  return info.disc ? `<s class="was">${won(info.base)}</s> <b class="now">${won(sf)}</b>` : won(sf);
+}
+/* 배송비 할인 태그 줄 */
+function shipTagRowHtml(info){
+  return info.disc ? `<div class="row tagrow"><span class="save-tag">${info.tag} −${won(info.disc)}</span></div>` : '';
+}
+/* 최종 결제금액 바로 위 총 할인 배지 */
+function savedBadgeHtml(setDisc, info, isJ){
+  const totalSaved = (setDisc || 0) + (info.disc || 0);
+  if(!totalSaved) return '';
+  const parts = [];
+  if(setDisc) parts.push('세트 ' + won(setDisc));
+  if(info.disc) parts.push((isJ ? '기본 배송비 ' : '무료배송 ') + won(info.disc));
+  return `<div class="savedbox"><b>🎉 총 ${won(totalSaved)} 할인받았어요!</b><small>(${parts.join(' + ')})</small></div>`;
+}
+
 function toast(msg){
   const t = document.getElementById('toast');
   if(!t) return;
@@ -1346,24 +1389,27 @@ function renderCart(){
       </div>`;
     }).join('');
   }
-  const sfLabel = free
-    ? (isJeju() ? '배송비 <small style="color:#047857;font-weight:800">무료배송</small> (제주 +3,000원)' : '배송비 <small style="color:#047857;font-weight:800">무료배송</small>')
-    : (isJeju() ? '배송비 (제주도)' : '배송비 <small style="color:var(--muted)">일반 5,000원 · 제주 8,000원</small>');
+  const jejuNow = isJeju();
+  const shipInfo = shipSaveInfo(jejuNow, free, sf);
   const shipStat = !n ? '' : (free
-    ? `<div class="shipstat ok">✓ ${hasSet() ? '세트 무료배송 적용됨' : '무료배송 적용됨 (단품 2개 이상 · 12만 원 이상)'}${isJeju() ? ' · 제주 +3,000원' : ''}</div>`
+    ? ''
     : `<div class="shipstat">🚚 무료배송까지 <b>${freeShipHint()}</b> 담으면 무료배송 (단품 2개 이상 · 12만 원 이상)</div>`);
   document.getElementById('tottop').innerHTML = !n ? '' : `
-    <div class="row"><span>상품 합계</span><span>${won(gross)}</span></div>
+    <div class="row"><span>상품 정가</span><span>${won(gross)}</span></div>
     ${disc ? `<div class="row disc"><span>세트 할인</span><span>−${won(disc)}</span></div>` : ''}
-    <div class="row"><span>${sfLabel}</span><span>${won(sf)}</span></div>
-    ${shipStat}
+    <div class="row"><span>배송비${jejuNow ? ' (제주도)' : ''}</span><span>${shipPriceHtml(shipInfo, sf)}</span></div>
+    ${free ? shipTagRowHtml(shipInfo) : shipStat}
+    ${savedBadgeHtml(disc, shipInfo, jejuNow)}
     <div class="row grand"><span>총 결제금액</span><span>${won(gt+sf)}</span></div>`;
   document.getElementById('d_goods').textContent = won(gross);
   const dDiscRow = document.getElementById('d_disc_row');
   if(dDiscRow){ dDiscRow.style.display = disc ? '' : 'none'; document.getElementById('d_disc').textContent = '−' + won(disc); }
-  document.getElementById('d_ship').textContent = n ? (free
-    ? (isJeju() ? '무료배송 (제주 +3,000원)' : '무료배송')
-    : won(sf) + (isJeju()?' (제주)':'')) : '—';
+  const dShip = document.getElementById('d_ship');
+  if(dShip) dShip.innerHTML = n ? shipPriceHtml(shipInfo, sf) : '—';
+  const dShipTag = document.getElementById('d_ship_tag');
+  if(dShipTag) dShipTag.innerHTML = n ? shipTagRowHtml(shipInfo) : '';
+  const dSaved = document.getElementById('d_saved');
+  if(dSaved) dSaved.innerHTML = n ? savedBadgeHtml(disc, shipInfo, jejuNow) : '';
   document.getElementById('d_total').textContent = won(gt + sf);
   try{ renderRowUI(); }catch(e){}
 }
@@ -2127,6 +2173,49 @@ function reqFormHtml(i, kind){
     </div>
   </div>`;
 }
+/* 12차 주문(내 주문 조회)의 할인 내역 — 주문내역(품목)·상품금액·배송비에서 계산한다.
+   품목 합계가 시트의 상품금액과 다르면 추정하지 않고 상품 합계만 보여 준다. 1~11차 이력에는 쓰지 않는다. */
+function lookupSavings(o){
+  if(!o || o.old) return null;
+  const goods = Number(o.goodsTotal) || 0;
+  const ship = Number(o.shipping) || 0;
+  const addr = String(o.addrBase || o.addr || '') + ' ' + String(o.addrDetail || '');
+  const jeju = /제주|서귀포/.test(addr);
+  let gross = null, setDisc = 0;
+  const parsed = parseSummaryToCart(o.summary || '');
+  const keys = Object.keys(parsed.cart);
+  if(keys.length && !parsed.unmatched.length){
+    let g = 0, d = 0, ok = true;
+    for(const k of keys){
+      let i = null;
+      try{ i = itemInfo(k); }catch(e){ ok = false; break; }
+      if(!i || !i.unit){ ok = false; break; }
+      g += i.unit * parsed.cart[k];
+      if(i.set) d += SET_DISCOUNT * parsed.cart[k];
+    }
+    if(ok && g - d === goods){ gross = g; setDisc = d; }
+  }
+  const base = jeju ? SHIP_JEJU : SHIP;
+  let shipDisc = 0;
+  if(jeju && ship === SHIP_JEJU_FREE) shipDisc = SHIP_JEJU - SHIP_JEJU_FREE;
+  else if(!jeju && ship === 0) shipDisc = SHIP;
+  const info = { base, disc: shipDisc, tag: jeju ? '기본 배송비 할인' : '무료배송 할인' };
+  return { goods, ship, jeju, gross, setDisc, info };
+}
+function lookupReceiptHtml(o){
+  const s = lookupSavings(o);
+  if(!s) return '';
+  const rows = [];
+  if(s.gross != null){
+    rows.push(`<div class="row"><span>상품 정가</span><span>${won(s.gross)}</span></div>`);
+    if(s.setDisc) rows.push(`<div class="row disc"><span>세트 할인</span><span>−${won(s.setDisc)}</span></div>`);
+  } else {
+    rows.push(`<div class="row"><span>상품 합계</span><span>${won(s.goods)}</span></div>`);
+  }
+  rows.push(`<div class="row"><span>배송비${s.jeju ? ' (제주도)' : ''}</span><span>${shipPriceHtml(s.info, s.ship)}</span></div>`);
+  if(s.info.disc) rows.push(`<div class="row tagrow"><span class="save-tag">${s.info.tag} −${won(s.info.disc)}</span></div>`);
+  return `<div class="lreceipt">${rows.join('')}</div>${savedBadgeHtml(s.setDisc, s.info, s.jeju)}`;
+}
 function homeCardHtml(o, i){
   const st = statusLabelOf(o);
   const b = [`<span class="stbadge ${st.cls}">${escHtml(st.label)}</span>`];
@@ -2137,6 +2226,7 @@ function homeCardHtml(o, i){
     <div class="lhead"><b>접수번호 ${escHtml(o.orderNo)}</b>${b.join('')}</div>
     <div class="lmeta">12차 신년특별판매 · ${meta}</div>
     <div class="litems">${escHtml(o.summary)}</div>
+    ${lookupReceiptHtml(o)}
     <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>`;
   if(o.requestStatus){
     html += `<div class="lnote" style="margin-top:8px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:8px 10px">📩 <b>${escHtml(o.requestStatus)}</b> 접수됨${o.requestAt ? ' · ' + escHtml(o.requestAt) : ''}<br>${escHtml(o.requestDetail || '')}</div>`;
@@ -2388,7 +2478,15 @@ function orderText(o){
     }
     return `· ${i.name}${i.option?'('+i.option+')':''} x${i.qty} — ${i.amount.toLocaleString()}원`;
   }).join('\n');
-  const shipNote = o.freeShipping ? (o.jeju ? ' (무료배송 · 제주 +3,000원)' : ' (무료배송)') : (o.jeju ? ' (제주)' : '');
+  const siText = shipSaveInfo(!!o.jeju, !!o.freeShipping, Number(o.shipping) || 0);
+  const shipNote = o.freeShipping
+    ? (o.jeju ? ` (${siText.tag} -${siText.disc.toLocaleString()}원 · 제주 +3,000원)` : ` (${siText.tag} -${siText.disc.toLocaleString()}원)`)
+    : (o.jeju ? ' (제주)' : '');
+  const savedTotalText = (o.setDiscount || 0) + siText.disc;
+  const savedPartsText = [];
+  if(o.setDiscount) savedPartsText.push('세트 ' + o.setDiscount.toLocaleString() + '원');
+  if(siText.disc) savedPartsText.push((o.jeju ? '기본 배송비 ' : '무료배송 ') + siText.disc.toLocaleString() + '원');
+  const savedLineText = savedTotalText ? `총 할인: ${savedTotalText.toLocaleString()}원 (${savedPartsText.join(' + ')})\n` : '';
   return `【준크래프트 주문서】
 성함: ${o.name}
 연락처: ${o.phone}
@@ -2399,10 +2497,10 @@ ${o.memo?'요청사항: '+o.memo+'\n':''}
 구매목록:
 ${lines}
 
-상품 합계: ${o.goodsRegular.toLocaleString()}원
+상품 정가: ${o.goodsRegular.toLocaleString()}원
 ${o.setDiscount?`세트 할인: -${o.setDiscount.toLocaleString()}원
 `:''}배송비: ${o.shipping.toLocaleString()}원${shipNote}
-총 결제금액: ${o.total.toLocaleString()}원
+${savedLineText}총 결제금액: ${o.total.toLocaleString()}원
 
 입금 계좌: 카카오뱅크 3333-37-0702785 (허준)`;
 }
@@ -2432,9 +2530,14 @@ function showDone(o, stateHtml, stateClass){
   document.getElementById('d_goods').textContent = won(o.goodsRegular);
   document.getElementById('d_disc_row').style.display = o.setDiscount ? '' : 'none';
   document.getElementById('d_disc').textContent = '−' + won(o.setDiscount);
-  document.getElementById('d_ship').textContent = o.freeShipping
-    ? (o.jeju ? '무료배송 (제주 +3,000원)' : '무료배송')
-    : won(o.shipping) + (o.jeju ? ' (제주)' : '');
+  const jejuDone = !!o.jeju, freeDone = !!o.freeShipping, sfDone = Number(o.shipping) || 0;
+  const doneInfo = shipSaveInfo(jejuDone, freeDone, sfDone);
+  const dShipDone = document.getElementById('d_ship');
+  if(dShipDone) dShipDone.innerHTML = freeDone ? shipPriceHtml(doneInfo, sfDone) : won(sfDone) + (jejuDone ? ' (제주)' : '');
+  const dShipTagDone = document.getElementById('d_ship_tag');
+  if(dShipTagDone) dShipTagDone.innerHTML = shipTagRowHtml(doneInfo);
+  const dSavedDone = document.getElementById('d_saved');
+  if(dSavedDone) dSavedDone.innerHTML = savedBadgeHtml(o.setDiscount || 0, doneInfo, jejuDone);
   document.getElementById('d_total').textContent = won(o.total);
   document.getElementById('ordertxt').textContent = orderText(o);
   const sv = document.getElementById('save_state');
