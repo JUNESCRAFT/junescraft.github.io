@@ -250,6 +250,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .phone-hint.bad{color:#b91c1c;font-weight:700}
 .email-hint{color:var(--muted);font-size:12px;font-weight:600;line-height:1.45;margin-top:5px;letter-spacing:-.01em}
 .email-hint.bad{color:#b91c1c;font-weight:700}
+.emaildone{margin:10px 0 0;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left}
+.emaildone.wait{background:#fffbeb;border-color:#fde68a;color:#92400e}
 .order input.bad,.order input.bad:focus{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important;background:#fffafa!important}
 /* 🎟️ 5,000원 할인 쿠폰 */
 .coupon-box{background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1.5px solid #fcd34d;border-radius:13px;padding:11px 12px}
@@ -965,7 +967,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
-          <div class="f"><label>이메일 (선택 · 주문 확인 메일 받기)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 확인·입금 계좌 안내 메일을 바로 보내 드려요 (선택).</div></div>
+          <div class="f"><label>이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f">
             <div class="coupon-box" id="coupon_box">
               <div class="cp-head"><span>🎟️</span><b>할인 쿠폰</b><span class="cp-pill">3만 원 이상</span></div>
@@ -1031,6 +1033,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <h4 id="done_title">주문이 접수되었습니다</h4>
         <div class="sub" id="done_sub" style="margin-top:2px">아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span></div>
         <div class="shipstat ok" id="save_state" style="text-align:left;margin:10px 0 0"></div>
+        <div class="emaildone" id="done_email" style="display:none"></div>
         <div class="acct">
           <div class="row"><span>입금 계좌</span><span class="acctval"><b>카카오뱅크 3333-37-0702785 (허준)</b><button type="button" class="acct-copy" id="acct_copy" onclick="copyAccount()">계좌 복사</button></span></div>
           <div class="row"><span>주문자</span><span id="d_name"></span></div>
@@ -3565,7 +3568,7 @@ async function saveOrder(o){
       body: JSON.stringify(Object.assign({type:'order'}, o)) });
     if(r.ok){ try{ j = await r.json(); }catch(e){ j = null; } }
   }catch(e){ j = null; }
-  if(j && j.ok) return {state:'ok', orderNo:o.orderNo};
+  if(j && j.ok) return {state:'ok', orderNo:o.orderNo, emailStatus:j.emailStatus || ''};
   if(j && !j.ok) return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
   /* 응답을 못 읽은 경우(CORS·네트워크)는 예전처럼 접수번호로 시트 적재를 확인한다 */
   for(let i=0;i<3;i++){
@@ -3621,6 +3624,24 @@ function showDone(o, stateHtml, stateClass, status){
     sv.style.background = ''; sv.style.borderColor = ''; sv.style.color = '';
     if(stateHtml){ sv.className = stateClass || 'shipstat ok'; sv.innerHTML = stateHtml; }
     else sv.style.display = 'none';
+  }
+  /* v17: 이메일을 적은 주문이면 완료 화면에 메일 발송 안내 (발송대기면 접수 순서대로 안내) */
+  const doneEmailEl = document.getElementById('done_email');
+  if(doneEmailEl){
+    const emAddr = String(o.email || '').trim();
+    if(emAddr && (status === 'ok' || status === 'sent')){
+      const emSt = String(o.emailStatus || '');
+      const isWait = (emSt === '발송대기') || (status === 'sent');
+      doneEmailEl.textContent = isWait
+        ? '접수 순서대로 이메일로 주문 내역과 입금 계좌를 보내 드려요.'
+        : '입력하신 이메일(' + emAddr + ')로 주문 내역과 입금 계좌를 보내 드렸어요.';
+      doneEmailEl.classList.toggle('wait', isWait);
+      doneEmailEl.style.display = '';
+    } else {
+      doneEmailEl.style.display = 'none';
+      doneEmailEl.textContent = '';
+      doneEmailEl.classList.remove('wait');
+    }
   }
   showStep('step2');
 }
@@ -3690,6 +3711,7 @@ async function confirmOrder(){
     if(res.state === 'ok'){ couponState.phone = couponDigits(); couponState.status = 'ineligible'; couponState.reason = 'already_used'; }
     try{ renderCart(); }catch(e){}
   }
+  o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
   if(res.state === 'ok'){ status = 'ok'; html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
   else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
