@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f7f4">
 <title>준크래프트 목공지그 LAB | 12차 신년특별판매 (1/8 오픈)</title>
-<meta name="description" content="준크래프트 공식 스토어. 현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다. — 스냅가이드, 스판가이드, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
+<meta name="description" content="준크래프트 공식 스토어. 현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다. — 스냅가이드, 스판가이드 맥스, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
 <link rel="canonical" href="https://junescraft.github.io/">
 <meta property="og:title" content="준크래프트 목공지그 LAB">
 <meta property="og:description" content="현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다 — 공식 스토어 & 주문 안내">
@@ -726,7 +726,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <h2 style="margin-top:16px">단품 7종</h2>
     <ul style="margin:8px 0 0 18px;font-size:14px;line-height:1.8">
       <li>스냅가이드 — 트리머(라우터)를 원터치로 고정하는 라운드 가이드 (보쉬·마끼다·밀워키 105,000원 / 디월트 110,000원)</li>
-      <li>스판가이드 — 미니 테이블쏘 확장대 슬라이딩 지그 (165,000원)</li>
+      <li>스판가이드 맥스 — 미니 테이블쏘 확장대 슬라이딩 지그 (165,000원)</li>
       <li>레벨기용 거치대 — 봉·각재·창틀에 물리는 거치대 (50,000원)</li>
       <li>풋스위치 고정대 — 테이블쏘 다리에 물리는 고정대 · 풋스위치 본체 별도 구매 (45,000원)</li>
       <li>도어핏가이드 — 도어다리·문선·콘센트 타공 가이드 (32,000원)</li>
@@ -735,8 +735,8 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     </ul>
     <h2 style="margin-top:16px">추천 세트 3종 (5,000원 할인 + 무료배송)</h2>
     <ul style="margin:8px 0 0 18px;font-size:14px;line-height:1.8">
-      <li>슈나이더 미니 4종 풀세트 — 스판가이드 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드 (245,000원)</li>
-      <li>현장 베스트 2종 세트 — 스냅가이드 + 스판가이드 (265,000원)</li>
+      <li>슈나이더 미니 4종 풀세트 — 스판가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드 (245,000원)</li>
+      <li>현장 베스트 2종 세트 — 스냅가이드 + 스판가이드 맥스 (265,000원)</li>
       <li>도어·마감 2종 세트 — 스냅가이드 + 도어핏가이드 (132,000원)</li>
     </ul>
   </div>
@@ -1063,7 +1063,7 @@ const PRODUCTS = [
       {label:'밀워키 M18 FTR-0X0', price:105000},
       {label:'디월트 DCW600N (+5,000원)', price:110000}
     ]},
-  { id:'spanguide', name:'스판가이드', pid:'13947288196', img:'assets/spanguide.webp',
+  { id:'spanguide', name:'스판가이드 맥스', pid:'13947288196', img:'assets/spanguide.webp',
     desc:'재단폭 1,080 → 1,220mm 확장',
     feat:[
       '확장대를 1,000mm → 1,220mm까지 — 원장 재단이 가능해집니다',
@@ -1279,7 +1279,7 @@ function igGalleryHtml(ids, isSet){
 const SET_DISCOUNT = 5000;
 const SETS = [
   { id:'mini4', emoji:'🪚', name:'슈나이더 미니 4종 풀세트',
-    desc:'스판가이드 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
+    desc:'스판가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
     why:'원장 재단(스판) + 발로 안전 제어(풋스위치) + 줄자 없이 치수 확인(거리측정기) + 마이터 슬롯 평탄화(플랫)까지 — 슈나이더 미니폴더에 쓰는 지그를 <b>한 번에 풀세팅</b>하는 구성입니다.',
     note:'풋스위치 버튼(본체) · 거리측정기 본체는 각각 별도 구매입니다.',
     warn:'⚠️ <b>거리측정기 본체는 별도 구매입니다 — 꼭 2m짜리 모델로 구매해 주세요!</b> (아래 알리익스프레스 구매처에서 꼭 2m짜리 마그네틱 모델 LP02-2000mm로 골라 주세요 — 다른 길이는 호환되지 않습니다.)',
@@ -1289,7 +1289,7 @@ const SETS = [
     ],
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'},{id:'flatguide'}] },
   { id:'best2', emoji:'🏆', name:'현장 베스트 2종 세트',
-    desc:'스냅가이드 + 스판가이드',
+    desc:'스냅가이드 + 스판가이드 맥스',
     why:'1~11차 공구에서 <b>목수분들이 가장 많이 함께 구매한 1위 조합</b>입니다. 현장에서 제일 자주 쓰는 트리머(스냅)와 테이블쏘(스판) 작업을 한 번에 해결해요.',
     warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
     links:[
@@ -1306,7 +1306,7 @@ const SETS = [
     ],
     parts:[{id:'snapguide', brand:true},{id:'doorfit'}] }
 ];
-const SHORT = { snapguide:'스냅가이드', spanguide:'스판가이드', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
+const SHORT = { snapguide:'스냅가이드', spanguide:'스판가이드 맥스', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
 const thumbOf = p => 'assets/thumbs/' + p.id + '.jpg';
 const mobileImgOf = p => 'assets/m/' + p.id + '.webp';
 function optLabel(o){ return o.label.replace(/\s*\(\+[\d,]+원\)\s*$/,''); }
