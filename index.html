@@ -531,6 +531,14 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .revcard .rvinsta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#be185d;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;padding:3px 9px;text-decoration:none}
 .revcard .rvinsta:active{background:#fce7f3}
 .revempty{font-size:12.5px;color:var(--muted);background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:12px;text-align:center;line-height:1.6}
+/* 상품·세트 상세 팝업 안 제품별 후기 (2026-12-20) — 후기가 있을 때만 표시 */
+.dreviews{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);padding:9px 9px 10px}
+.dreviews[hidden]{display:none}
+.drev-h{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
+.drev-h small{font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:999px;padding:1px 7px;letter-spacing:0;white-space:nowrap}
+.drev-sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.drev-list{display:flex;flex-direction:column;gap:8px;margin-top:7px}
+.dreviews .revcard{border-radius:12px}
 .editbar{background:var(--amber-soft);border:1.5px solid var(--amber-line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#5b3a12;margin:2px 0 12px;line-height:1.55}
 .editbar .small{font-size:12px;color:#6b4a22;margin-top:2px}
 .editbar .btn-ghost{margin-top:8px;padding:9px 12px;font-size:13px;border-radius:10px}
@@ -2235,6 +2243,7 @@ function productDetailHtml(p){
         <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
       </div>
       ${igGalleryHtml([p.id], false)}
+      <div class="dreviews" id="drevbox" hidden></div>
     </div>
   </div>`;
 }
@@ -2277,6 +2286,7 @@ function setDetailHtml(s){
       </div>
     </div>
     ${igGalleryHtml(s.parts.map(pt=>pt.id), true)}
+    <div class="dreviews" id="drevbox" hidden></div>
   </div>`;
 }
 function openDetail(kind, id){
@@ -2290,6 +2300,7 @@ function openDetail(kind, id){
     document.getElementById('dbody').innerHTML = setDetailHtml(s);
   }
   detailCtx = { kind, id };
+  try{ renderDetailReviews(kind, id); }catch(e){}
   const dm = document.getElementById('dmodal'); dm.classList.add('on'); dm.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
   renderInCartBadges();
@@ -3954,6 +3965,37 @@ async function loadStats(){
    후기 글·이름·상품명은 textContent로만 그려서 XSS를 막는다. 사진·인스타 URL은 https 패턴을 다시 검증한다. */
 function reviewSafeDriveUrl(u){ return /^https:\/\/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:thumbnail\?id=|file\/d\/))[A-Za-z0-9_\-]+(?:[?][A-Za-z0-9_=&%.\-+~#]*)?$/.test(String(u || '')); }
 function reviewSafeInstaUrl(u){ return /^https:\/\/www\.instagram\.com\/[A-Za-z0-9_.\-][A-Za-z0-9_.\-\/]*(?:\?[A-Za-z0-9_=&%.\-+~#]*)?$/.test(String(u || '')); }
+/* 공개 후기 카드 1장 — 글·이름·상품명은 textContent로만, 사진·인스타 URL은 https 패턴을 다시 검증(XSS 안전) */
+function buildReviewCard(rv){
+  if(!rv || typeof rv !== 'object') return null;
+  const card = document.createElement('div'); card.className = 'revcard';
+  const top = document.createElement('div'); top.className = 'rvtop';
+  const nm = document.createElement('span'); nm.className = 'rvname'; nm.textContent = String(rv.name || '*'); top.appendChild(nm);
+  if(rv.round){ const rd = document.createElement('span'); rd.className = 'rvmeta'; rd.textContent = String(rv.round) + ' 구매'; top.appendChild(rd); }
+  if(rv.at){ const dt = document.createElement('span'); dt.className = 'rvmeta'; dt.textContent = String(rv.at).slice(0, 10).replace(/-/g, '.'); top.appendChild(dt); }
+  card.appendChild(top);
+  const tx = document.createElement('div'); tx.className = 'rvtext'; tx.textContent = String(rv.text || ''); card.appendChild(tx);
+  const photos = Array.isArray(rv.photos) ? rv.photos.filter(reviewSafeDriveUrl).slice(0, 3) : [];
+  if(photos.length){
+    const ph = document.createElement('div'); ph.className = 'rvphotos';
+    photos.forEach((u, idx)=>{
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', '후기 사진 ' + (idx + 1) + ' 크게 보기');
+      const img = document.createElement('img'); img.src = u; img.alt = '고객 후기 사진 ' + (idx + 1); img.loading = 'lazy';
+      b.appendChild(img);
+      b.addEventListener('click', ()=>{ try{ openLightbox(u, '고객 후기 사진 ' + (idx + 1)); }catch(e){} });
+      ph.appendChild(b);
+    });
+    card.appendChild(ph);
+  }
+  const foot = document.createElement('div'); foot.className = 'rvfoot';
+  if(rv.items){ const it = document.createElement('span'); it.className = 'rvitems'; it.textContent = String(rv.items); foot.appendChild(it); }
+  if(rv.insta && reviewSafeInstaUrl(rv.insta)){
+    const a = document.createElement('a'); a.className = 'rvinsta'; a.href = rv.insta; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = '📸 인스타 후기 보기';
+    foot.appendChild(a);
+  }
+  if(foot.childNodes.length) card.appendChild(foot);
+  return card;
+}
 function renderPublicReviews(list){
   const box = document.getElementById('reviewlist'); if(!box) return;
   box.textContent = '';
@@ -3963,36 +4005,77 @@ function renderPublicReviews(list){
     box.appendChild(e);
     return;
   }
-  list.forEach(rv=>{
-    if(!rv || typeof rv !== 'object') return;
-    const card = document.createElement('div'); card.className = 'revcard';
-    const top = document.createElement('div'); top.className = 'rvtop';
-    const nm = document.createElement('span'); nm.className = 'rvname'; nm.textContent = String(rv.name || '*'); top.appendChild(nm);
-    if(rv.round){ const rd = document.createElement('span'); rd.className = 'rvmeta'; rd.textContent = String(rv.round) + ' 구매'; top.appendChild(rd); }
-    if(rv.at){ const dt = document.createElement('span'); dt.className = 'rvmeta'; dt.textContent = String(rv.at).slice(0, 10).replace(/-/g, '.'); top.appendChild(dt); }
-    card.appendChild(top);
-    const tx = document.createElement('div'); tx.className = 'rvtext'; tx.textContent = String(rv.text || ''); card.appendChild(tx);
-    const photos = Array.isArray(rv.photos) ? rv.photos.filter(reviewSafeDriveUrl).slice(0, 3) : [];
-    if(photos.length){
-      const ph = document.createElement('div'); ph.className = 'rvphotos';
-      photos.forEach((u, idx)=>{
-        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', '후기 사진 ' + (idx + 1) + ' 크게 보기');
-        const img = document.createElement('img'); img.src = u; img.alt = '고객 후기 사진 ' + (idx + 1); img.loading = 'lazy';
-        b.appendChild(img);
-        b.addEventListener('click', ()=>{ try{ openLightbox(u, '고객 후기 사진 ' + (idx + 1)); }catch(e){} });
-        ph.appendChild(b);
-      });
-      card.appendChild(ph);
-    }
-    const foot = document.createElement('div'); foot.className = 'rvfoot';
-    if(rv.items){ const it = document.createElement('span'); it.className = 'rvitems'; it.textContent = String(rv.items); foot.appendChild(it); }
-    if(rv.insta && reviewSafeInstaUrl(rv.insta)){
-      const a = document.createElement('a'); a.className = 'rvinsta'; a.href = rv.insta; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = '📸 인스타 후기 보기';
-      foot.appendChild(a);
-    }
-    if(foot.childNodes.length) card.appendChild(foot);
-    box.appendChild(card);
-  });
+  list.forEach(rv=>{ const card = buildReviewCard(rv); if(card) box.appendChild(card); });
+}
+/* ============ 상세 팝업 안 '이 제품 후기' ============
+   loadPublicReviews()가 받은 공개 후기 배열을 그대로 쓴다(추가 API 호출 0).
+   후기 items(주문 상품명 목록)에 그 상품/세트(또는 세트 구성품) 이름이 있을 때만 노출.
+   '스냅가이드'와 '스판가이드'는 완전히 다른 이름이라 substring 매칭에서도 서로 섞이지 않는다. */
+let publicReviews = null;
+const REVIEW_NAME_ALIASES = {
+  snapguide: ['스냅가이드'],
+  spanguide: ['스판가이드 맥스', '스판가이드'],
+  levelholder: ['레벨기용 거치대', '레벨기 거치대'],
+  footswitch: ['풋스위치 고정대'],
+  doorfit: ['도어핏가이드', '도어핏 가이드'],
+  distkit: ['거리측정기 부착 키트', '거리측정기 부착키트', '거리측정기 키트'],
+  flatguide: ['플랫가이드']
+};
+/* 공백·구분자·괄호 옵션을 지우고 비교용 문자열로 — '스냅가이드(보쉬 GKF)' → '스냅가이드' */
+function reviewNorm(s){ return String(s == null ? '' : s).replace(/\([^()]*\)/g, ' ').replace(/[\s,\/·]+/g, '').toLowerCase(); }
+function reviewHasNames(rv, names){
+  const hay = reviewNorm(rv && rv.items);
+  if(!hay) return false;
+  return names.some(n=>{ const t = reviewNorm(n); return !!t && hay.indexOf(t) >= 0; });
+}
+/* 추후 서버가 공개용 tags 배열(예: ['snapguide'] 또는 ['스냅가이드'])을 내려주면 그걸 우선 사용 — 현재 v14 응답에는 없어서 items 매칭으로 동작 */
+function reviewTagList(rv){
+  return (rv && Array.isArray(rv.tags)) ? rv.tags.filter(t=>typeof t === 'string' && t.trim()).map(t=>reviewNorm(t)).filter(Boolean) : [];
+}
+function reviewTagsHave(tags, names){
+  return names.some(n=>{ const t = reviewNorm(n); return !!t && tags.indexOf(t) >= 0; });
+}
+function reviewMatchesProduct(rv, pid){
+  const p = PRODUCTS.find(x=>x.id===pid); if(!p) return false;
+  const names = [pid, p.name, SHORT[pid]].concat(REVIEW_NAME_ALIASES[pid] || []);
+  const tags = reviewTagList(rv);
+  if(tags.length) return reviewTagsHave(tags, names);
+  return reviewHasNames(rv, names);
+}
+function reviewMatchesSet(rv, s){
+  if(!s) return false;
+  const partNames = (s.parts || []).map(pt=>{ const p = PRODUCTS.find(x=>x.id===pt.id); return p ? p.name : ''; });
+  const tags = reviewTagList(rv);
+  if(tags.length) return reviewTagsHave(tags, [s.id, s.name].concat(partNames)) || (s.parts || []).some(pt=>reviewMatchesProduct(rv, pt.id));
+  if(reviewHasNames(rv, [s.name].concat(partNames))) return true;
+  return (s.parts || []).some(pt=>reviewMatchesProduct(rv, pt.id));
+}
+function detailReviewsFor(kind, id){
+  const list = Array.isArray(publicReviews) ? publicReviews.filter(rv=>rv && typeof rv === 'object') : [];
+  if(kind === 'p') return list.filter(rv=>reviewMatchesProduct(rv, id));
+  const s = SETS.find(x=>x.id===id);
+  return s ? list.filter(rv=>reviewMatchesSet(rv, s)) : [];
+}
+function renderDetailReviews(kind, id){
+  const box = document.getElementById('drevbox'); if(!box) return;
+  box.textContent = '';
+  const list = detailReviewsFor(kind, id);
+  if(!list.length){ box.hidden = true; return; }   /* 후기 0건이면 섹션 숨김 */
+  box.hidden = false;
+  const h = document.createElement('div'); h.className = 'drev-h';
+  const tt = document.createElement('span'); tt.textContent = '⭐ 이 제품 후기'; h.appendChild(tt);
+  const cnt = document.createElement('small'); cnt.textContent = list.length + '건'; h.appendChild(cnt);
+  box.appendChild(h);
+  const sub = document.createElement('div'); sub.className = 'drev-sub';
+  sub.textContent = '이 제품을 구매하신 분이 남긴 후기예요. 사진을 누르면 크게 볼 수 있어요.';
+  box.appendChild(sub);
+  const lst = document.createElement('div'); lst.className = 'drev-list';
+  list.forEach(rv=>{ const c = buildReviewCard(rv); if(c) lst.appendChild(c); });
+  box.appendChild(lst);
+}
+function refreshDetailReviews(){
+  if(!detailCtx) return;
+  try{ renderDetailReviews(detailCtx.kind, detailCtx.id); }catch(e){}
 }
 async function loadPublicReviews(){
   const box = document.getElementById('reviewlist'); if(!box || !ORDER_ENDPOINT) return;
@@ -4003,9 +4086,13 @@ async function loadPublicReviews(){
     const e = document.createElement('div'); e.className = 'revempty';
     e.textContent = '고객 후기를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
     box.appendChild(e);
+    publicReviews = []; window._publicReviews = publicReviews; refreshDetailReviews();
     return;
   }
-  renderPublicReviews(j.reviews || []);
+  publicReviews = Array.isArray(j.reviews) ? j.reviews : [];
+  window._publicReviews = publicReviews;
+  renderPublicReviews(publicReviews);
+  refreshDetailReviews();
 }
 
 /* ============ 시작 ============ */
