@@ -505,6 +505,38 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .reqform .rqphoto{margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;color:#1e3a8a;font-weight:600}
 .reqform .rqphoto b{color:#1d4ed8}
 .reqform .rqsec{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--text2);margin:10px 0 0}
+/* ⭐ 고객 후기 (2026-12-20 v13) — 내 주문 조회 작성 폼 + 홈페이지 공개 목록 */
+.revform .rvstars{display:flex;align-items:center;gap:4px;margin-top:4px}
+.revform .rvstar{width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:22px;line-height:1;color:#d6d3d1;cursor:pointer;font-family:inherit;padding:0;-webkit-tap-highlight-color:transparent}
+.revform .rvstar.on{color:#f59e0b;border-color:#fbbf24;background:#fffbeb}
+.revform .rvstar:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(180,83,9,.18)}
+.revform .rvrate{font-size:12.5px;font-weight:800;color:var(--amber-dark);margin-left:4px;min-width:84px}
+.revform .rvphotos{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.revform .rvthumb{position:relative;width:74px;height:74px;border-radius:11px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.revform .rvthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.revform .rvthumb .rm{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(24,24,27,.78);color:#fff;font-size:12px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+.revform .rvthumb .kb{position:absolute;left:0;right:0;bottom:0;background:rgba(24,24,27,.72);color:#fff;font-size:10px;font-weight:700;text-align:center;line-height:1.5;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.revform .rvadd{display:flex;align-items:center;justify-content:center;gap:5px;border:1.5px dashed var(--amber-line);background:#fff;border-radius:11px;padding:11px 10px;font-size:13px;font-weight:800;color:var(--amber-dark);cursor:pointer;font-family:inherit;width:100%}
+.revform .rvadd:disabled{opacity:.5;cursor:not-allowed}
+.revform .rvhint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px;font-weight:600}
+.revform .rvnotice{margin-top:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;color:#78350f;font-weight:600}
+.lact .btn.rev{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#d97706;color:#fff;box-shadow:0 2px 6px rgba(180,83,9,.2)}
+.lnote.revdone{margin-top:8px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px}
+.revlist{display:flex;flex-direction:column;gap:8px}
+.revcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+.revcard .rvtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.revcard .rvstars{color:#f59e0b;font-size:14px;letter-spacing:1px;line-height:1}
+.revcard .rvname{font-size:13px;font-weight:800;color:var(--text)}
+.revcard .rvmeta{font-size:11.5px;color:var(--muted);font-weight:600}
+.revcard .rvtext{font-size:13.5px;color:var(--text);line-height:1.6;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.revcard .rvphotos{display:flex;gap:6px;margin-top:8px}
+.revcard .rvphotos button{padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;width:84px;height:84px;flex:0 0 auto}
+.revcard .rvphotos img{width:100%;height:100%;object-fit:cover;display:block}
+.revcard .rvfoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}
+.revcard .rvitems{font-size:11.5px;color:var(--text2);font-weight:700;background:var(--bg2);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.revcard .rvinsta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#be185d;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;padding:3px 9px;text-decoration:none}
+.revcard .rvinsta:active{background:#fce7f3}
+.revempty{font-size:12.5px;color:var(--muted);background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:12px;text-align:center;line-height:1.6}
 .editbar{background:var(--amber-soft);border:1.5px solid var(--amber-line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#5b3a12;margin:2px 0 12px;line-height:1.55}
 .editbar .small{font-size:12px;color:#6b4a22;margin-top:2px}
 .editbar .btn-ghost{margin-top:8px;padding:9px 12px;font-size:13px;border-radius:10px}
@@ -805,6 +837,14 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div id="list" class="rowlist"></div>
   </section>
 
+  <section id="reviews" aria-labelledby="reviews_h">
+    <div class="sechead">
+      <h2 id="reviews_h">⭐ 고객 후기</h2>
+      <span class="secsub">실제 구매자 후기 · 사장님 확인 후 공개</span>
+    </div>
+    <div id="reviewlist" class="revlist"><div class="revempty">고객 후기를 불러오는 중…</div></div>
+  </section>
+
   <section>
     <h2>🚚 배송 · A/S 안내</h2>
     <div class="sub">알아두면 좋은 것들</div>
@@ -812,6 +852,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운. <b>세트가 포함되면 무료배송</b>(제주 +<span class="nw">3,000원</span>), <b>단품만</b> 담았을 때는 <b>총 수량 2개 이상 &amp; 상품 합계 <span class="nw">120,000원</span> 이상</b>이면 무료배송입니다(그 외 <span class="nw">5,000원</span> · 제주 <span class="nw">8,000원</span>). 선주문 후 제작으로 출고까지 2~3주 걸립니다.</div>
       <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 단순 변심은 <b>선불 택배</b>(배송비 고객 부담), 제품 불량·파손·오배송은 <b>착불 택배</b>(왕복 배송비 준크래프트 부담)로 보내 주세요. 반송지: 경기도 안양시 동안구 경수대로544번길 32 (호계동, 진우아파트). 상세 반송지(호수)는 <b>내 주문 조회 → 반품·교환 요청</b>에서 안내해 드립니다.</div>
       <div style="margin-bottom:9px">🎟️ <b>5,000원 할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 적용). 회차별 쿠폰 조건은 주문서에 표시됩니다.</div>
+      <div style="margin-bottom:9px">⭐ <b>고객 후기</b> — <b>배송완료</b> 주문을 내 주문 조회에서 확인하고 <b>⭐ 후기 쓰기</b>(별점·후기·사진 최대 3장·인스타 링크)로 남기면 <b>사장님 확인 후 홈페이지에 공개</b>되고, 다음 회차(13차~) <b>3,000원 후기 쿠폰</b>이 지급됩니다.</div>
       <div style="margin-bottom:9px">🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
       <div style="background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;color:#6b4a22"><b>⚖️ 주문제작 청약철회 안내</b> — 입금 확인 후 제작 착수 시 단순 변심 취소 제한 · 불량·파손·오배송은 착불 교환/환불</div>
     </div>
@@ -884,7 +925,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       주문이 바로 접수되고 입금 계좌가 나옵니다 — <b>계좌이체</b>로 입금해 주세요.
     </div>
     <div id="stepLookup" style="display:none">
-      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.</div>
+      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.<br>📦 <b>배송완료</b> 주문은 <b>⭐ 후기 쓰기</b>로 별점·후기·사진(최대 3장)·인스타 링크를 남길 수 있어요 — 사장님 확인 후 홈페이지에 공개되고 <b>다음 회차 3,000원 후기 쿠폰</b>이 지급됩니다.</div>
       <div class="order">
         <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
         <div class="f"><label>연락처 (하이픈 없이 숫자만 쳐도 돼요)</label><input id="l_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="off"><div class="phone-hint" id="l_phone_hint"></div></div>
@@ -1362,6 +1403,8 @@ let cart = {};
 let editingOrder = null, editingAuth = null;   // 12차 미입금 주문 수정 중일 때
 let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
+let reviewOpen = null;                          // 열려 있는 ⭐ 후기 쓰기 양식 {i}
+let reviewDraft = null;                         // 후기 작성 중인 내용 {i, rating, text, insta, photos[]}
 let cancelArm = null;                           // '주문 취소' 두 번 누르기 확인 중인 카드 index
 let clearArm = null;                            // 장바구니함 '전체 비우기' 두 번 누르기 확인 중
 let selOpt = {};                               // 상세 모달의 기종 select가 지금 고른 기종(index)
@@ -2633,6 +2676,7 @@ async function doLookup(){
   lookupOrders = data.orders || [];
   lookupAuth = { name, phone };
   reqOpen = null;
+  reviewOpen = null; reviewDraft = null;
   cancelArm = null;
   if(!lookupOrders.length){ box.innerHTML = '<div class="lnote">일치하는 주문을 찾지 못했어요. 주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>를 그대로 적어 주세요.</div>'; return; }
   renderLookupResults();
@@ -2915,6 +2959,17 @@ function homeCardHtml(o, i){
   } else if(o.cancelled){
     html += `<div class="lnote">취소된 주문이에요.</div>`;
   }
+  /* ⭐ 고객 후기 — 배송완료 12차 주문만 작성 가능(주문번호당 1회) */
+  if(!o.old && o.shipped && !o.cancelled){
+    if(o.reviewed){
+      const rst = String(o.reviewStatus || '승인 대기');
+      html += `<div class="lnote revdone">⭐ <b>후기 ${escHtml(rst)}</b> — ${rst === '공개' ? '홈페이지에 공개되었어요.' : '사장님 확인 후 홈페이지에 공개되고, 다음 회차 3,000원 후기 쿠폰이 활성화돼요.'}</div>`;
+    } else if(reviewOpen && reviewOpen.i === i){
+      html += reviewFormHtml(i);
+    } else {
+      html += `<div class="lact"><button type="button" class="btn rev" onclick="openReviewForm(${i})">⭐ 후기 쓰기</button></div><div class="lnote">사진·한 줄 후기를 남기면 사장님 확인 후 홈페이지에 공개되고 <b>다음 회차 3,000원 후기 쿠폰</b>이 지급돼요.</div>`;
+    }
+  }
   if(reqOpen && reqOpen.i === i) html += reqFormHtml(i, reqOpen.kind);
   html += '</div>';
   return html;
@@ -2925,7 +2980,229 @@ function renderLookupResults(){
   const head = `<div class="lnote" style="margin-top:12px">총 <b>${lookupOrders.length}건</b>${home ? ` · 12차 ${home}건` : ''}${old ? ` · 지난 회차 ${old}건` : ''}</div>`;
   box.innerHTML = head + lookupOrders.map((o, i)=> o.old ? oldCardHtml(o, i) : homeCardHtml(o, i)).join('');
 }
+/* ============ ⭐ 후기 쓰기 (내 주문 조회 · 배송완료 주문) ============ */
+const REVIEW_PHOTO_MAX = 3;
+const REVIEW_PHOTO_EDGE = 800;                 /* 긴 변 최대 800px */
+const REVIEW_PHOTO_QUALITY = 0.78;             /* JPEG/WebP 품질 0.78 */
+const REVIEW_PHOTO_ORIG_MAX = 10 * 1024 * 1024; /* 원본 1장 최대 10MB */
+const REVIEW_TEXT_MAX = 500;
+const REVIEW_INSTA_MAX = 300;
+const REVIEW_STAR_LABEL = { 1:'1점 · 아쉬워요', 2:'2점 · 보통이에요', 3:'3점 · 괜찮아요', 4:'4점 · 만족해요', 5:'5점 · 아주 좋아요' };
+function reviewStarButtonsHtml(i, rating){
+  let h = '';
+  for(let n = 1; n <= 5; n++){
+    h += `<button type="button" class="rvstar${n <= rating ? ' on' : ''}" id="rvstar_${i}_${n}" aria-label="${n}점" aria-pressed="${n === rating ? 'true' : 'false'}" onclick="setReviewRating(${i},${n})">★</button>`;
+  }
+  return h;
+}
+function reviewFormHtml(i){
+  const d = (reviewDraft && reviewDraft.i === i) ? reviewDraft : { rating:5, text:'', insta:'', photos:[] };
+  const rating = Math.max(1, Math.min(5, Number(d.rating) || 5));
+  const photos = d.photos || [];
+  const thumbs = photos.map((p, idx)=>`<div class="rvthumb"><img src="${p.data}" alt="첨부 사진 ${idx+1}"><button type="button" class="rm" aria-label="사진 ${idx+1} 삭제" onclick="removeReviewPhoto(${i},${idx})">✕</button><span class="kb">${p.kb}KB</span></div>`).join('');
+  return `<div class="reqform revform" id="revform-${i}">
+    <h5>⭐ 후기 쓰기 <span style="font-weight:700;color:var(--muted);font-size:11.5px"> · 사진·인스타 링크는 선택</span></h5>
+    <label>별점 <span style="font-weight:700">(필수)</span></label>
+    <div class="rvstars" id="rv_stars_${i}" role="group" aria-label="별점 선택">${reviewStarButtonsHtml(i, rating)}<span class="rvrate" id="rv_rate_${i}">${REVIEW_STAR_LABEL[rating]}</span></div>
+    <label>후기 내용 <span style="font-weight:700">(필수 · ${REVIEW_TEXT_MAX}자 이하)</span></label>
+    <textarea id="rv_text_${i}" rows="3" maxlength="${REVIEW_TEXT_MAX}" placeholder="제품을 써 보신 솔직한 후기를 한 줄~짧게 적어 주세요." oninput="reviewDraftInput('text', this.value)">${escHtml(d.text || '')}</textarea>
+    <label>사진 · 짤 첨부 <span style="font-weight:700">(선택 · 최대 ${REVIEW_PHOTO_MAX}장 · 자동 압축)</span></label>
+    <input type="file" id="rv_photos_${i}" accept="image/*" multiple onchange="onReviewPhotos(this, ${i})" style="display:none">
+    <div class="rvphotos" id="rv_photos_view_${i}">${thumbs}<button type="button" class="rvadd" id="rv_add_${i}" onclick="document.getElementById('rv_photos_${i}').click()"${photos.length >= REVIEW_PHOTO_MAX ? ' disabled' : ''}>📷 사진/짤 추가 (${photos.length}/${REVIEW_PHOTO_MAX})</button></div>
+    <div class="rvhint">긴 변 800px · 품질 0.78로 자동 압축돼요 (원본 1장 최대 10MB) · 인스타에 올린 짤도 여기에 사진으로 첨부할 수 있어요.</div>
+    <label>인스타그램 링크 <span style="font-weight:700">(선택)</span></label>
+    <input id="rv_insta_${i}" type="url" inputmode="url" maxlength="${REVIEW_INSTA_MAX}" placeholder="https://www.instagram.com/p/..." value="${escHtml(d.insta || '')}" oninput="reviewDraftInput('insta', this.value)" onblur="normalizeReviewInsta(${i})">
+    <div class="rvhint">인스타에 후기를 올리셨다면 게시물 링크를 붙여 주세요. 사장님 확인 후 홈페이지에 '인스타 후기 보기' 버튼으로 연결돼요.</div>
+    <div class="rvnotice">🔒 후기는 <b>사장님 확인 후 공개</b>돼요. 승인되면 <b>다음 회차(13차~) 3,000원 후기 쿠폰</b>이 <b>사용가능</b>으로 활성화돼요. 공개될 때 이름은 <b>허*</b>처럼 마스킹해서 표시돼요.</div>
+    <div class="err2" id="rv_err_${i}"></div>
+    <div class="lact">
+      <button type="button" class="btn primary" id="rv_submit_${i}" onclick="submitReview(${i})">✅ 후기 제출</button>
+      <button type="button" class="btn" onclick="closeReviewForm(${i})">닫기</button>
+    </div>
+  </div>`;
+}
+function openReviewForm(i){
+  const o = lookupOrders[i]; if(!o) return;
+  reqOpen = null;
+  reviewOpen = { i };
+  reviewDraft = { i, rating: 5, text: '', insta: '', photos: [] };
+  renderLookupResults();
+  const f = document.getElementById('revform-' + i);
+  if(f && f.scrollIntoView) f.scrollIntoView({ behavior:'smooth', block:'center' });
+  const ta = document.getElementById('rv_text_' + i); if(ta) setTimeout(()=>{ try{ ta.focus(); }catch(e){} }, 120);
+}
+function closeReviewForm(i){
+  reviewOpen = null; reviewDraft = null;
+  renderLookupResults();
+}
+function reviewDraftInput(k, v){
+  if(!reviewDraft) return;
+  if(k === 'text') reviewDraft.text = String(v || '');
+  else if(k === 'insta') reviewDraft.insta = String(v || '');
+}
+function normalizeReviewInsta(i){
+  const el = document.getElementById('rv_insta_' + i); if(!el) return;
+  let v = String(el.value || '').trim();
+  if(!v){ if(reviewDraft && reviewDraft.i === i) reviewDraft.insta = ''; return; }
+  if(/^(?:www\.)?instagram\.com\//i.test(v)) v = 'https://www.instagram.com/' + v.replace(/^(?:www\.)?instagram\.com\//i, '');
+  else if(/^https?:\/\/instagram\.com\//i.test(v)) v = v.replace(/^https?:\/\/instagram\.com\//i, 'https://www.instagram.com/');
+  if(v !== el.value) el.value = v;
+  if(reviewDraft && reviewDraft.i === i) reviewDraft.insta = v;
+}
+function isInstaUrlClient(v){
+  const s = String(v || '').trim();
+  if(!s) return true;
+  if(s.length > REVIEW_INSTA_MAX) return false;
+  if(s.indexOf('..') >= 0) return false;
+  return /^https:\/\/www\.instagram\.com\/[A-Za-z0-9_.\-][A-Za-z0-9_.\-\/]*(?:\?[A-Za-z0-9_=&%.\-+~#]*)?$/.test(s);
+}
+function setReviewRating(i, n){
+  if(!reviewDraft || reviewDraft.i !== i) return;
+  n = Math.max(1, Math.min(5, Number(n) || 5));
+  reviewDraft.rating = n;
+  for(let k = 1; k <= 5; k++){
+    const b = document.getElementById('rvstar_' + i + '_' + k);
+    if(b){ b.classList.toggle('on', k <= n); b.setAttribute('aria-pressed', k === n ? 'true' : 'false'); }
+  }
+  const lb = document.getElementById('rv_rate_' + i);
+  if(lb) lb.textContent = REVIEW_STAR_LABEL[n] || (n + '점');
+}
+function renderReviewPhotos(i){
+  const box = document.getElementById('rv_photos_view_' + i);
+  if(!box || !reviewDraft || reviewDraft.i !== i) return;
+  const photos = reviewDraft.photos || [];
+  box.innerHTML = photos.map((p, idx)=>`<div class="rvthumb"><img src="${p.data}" alt="첨부 사진 ${idx+1}"><button type="button" class="rm" aria-label="사진 ${idx+1} 삭제" onclick="removeReviewPhoto(${i},${idx})">✕</button><span class="kb">${p.kb}KB</span></div>`).join('')
+    + `<button type="button" class="rvadd" id="rv_add_${i}" onclick="document.getElementById('rv_photos_${i}').click()"${photos.length >= REVIEW_PHOTO_MAX ? ' disabled' : ''}>📷 사진/짤 추가 (${photos.length}/${REVIEW_PHOTO_MAX})</button>`;
+}
+function removeReviewPhoto(i, idx){
+  if(!reviewDraft || reviewDraft.i !== i) return;
+  reviewDraft.photos.splice(idx, 1);
+  renderReviewPhotos(i);
+}
+/* 브라우저 캔버스 자동 압축 — 긴 변 최대 800px · WebP(지원 시)/JPEG 품질 0.78 → 350KB 넘으면 품질을 낮춰 재시도 */
+function loadImageFromFile(file){
+  return new Promise((resolve, reject)=>{
+    let url = '';
+    try{ url = URL.createObjectURL(file); }catch(e){ reject(new Error('url')); return; }
+    const img = new Image();
+    img.onload = ()=>{ try{ URL.revokeObjectURL(url); }catch(e){} resolve(img); };
+    img.onerror = ()=>{ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+async function compressReviewPhoto(file){
+  if(!file || !/^image\//.test(String(file.type || ''))) return { ok:false, error:'이미지 파일만 첨부할 수 있어요.' };
+  if(file.size > REVIEW_PHOTO_ORIG_MAX) return { ok:false, error:'원본 사진은 1장당 10MB 이하만 첨부할 수 있어요.' };
+  let img;
+  try{ img = await loadImageFromFile(file); }catch(e){ return { ok:false, error:'사진을 읽지 못했어요. 다른 사진으로 시도해 주세요.' }; }
+  const sw = img.naturalWidth || img.width || 0, sh = img.naturalHeight || img.height || 0;
+  if(!sw || !sh) return { ok:false, error:'사진 크기를 확인하지 못했어요.' };
+  const scale = Math.min(1, REVIEW_PHOTO_EDGE / Math.max(sw, sh));
+  const w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return { ok:false, error:'이 브라우저에서는 사진을 압축할 수 없어요.' };
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  let webpOk = false;
+  try{ const probe = canvas.toDataURL('image/webp', REVIEW_PHOTO_QUALITY); webpOk = probe.indexOf('data:image/webp') === 0; }catch(e){ webpOk = false; }
+  const mime = webpOk ? 'image/webp' : 'image/jpeg';
+  const tries = [[REVIEW_PHOTO_QUALITY, w, h], [0.65, w, h], [0.55, w, h], [0.62, Math.round(w * 0.75), Math.round(h * 0.75)]];
+  let data = '', bytesLen = 0;
+  for(let t = 0; t < tries.length; t++){
+    const q = tries[t][0], tw = tries[t][1], th = tries[t][2];
+    if(tw !== canvas.width || th !== canvas.height){
+      canvas.width = tw; canvas.height = th;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(img, 0, 0, tw, th);
+    }
+    data = canvas.toDataURL(mime, q);
+    if(data.indexOf('data:' + mime) !== 0) continue;
+    bytesLen = Math.floor((data.length - data.indexOf(',') - 1) * 3 / 4);
+    if(bytesLen <= 350 * 1024) break;
+  }
+  const cm = data.match(/^data:(image\/(?:jpeg|webp|png));base64,([A-Za-z0-9+\/]+={0,2})$/);
+  if(!cm) return { ok:false, error:'사진 자동 압축에 실패했어요.' };
+  return { ok:true, data: data, mime: cm[1], b64: cm[2], kb: Math.max(1, Math.round(bytesLen / 1024)), w: canvas.width, h: canvas.height };
+}
+async function onReviewPhotos(input, i){
+  if(!reviewDraft || reviewDraft.i !== i){ if(input) input.value = ''; return; }
+  const files = Array.from(input.files || []);
+  if(input) input.value = '';
+  if(!files.length) return;
+  const room = REVIEW_PHOTO_MAX - reviewDraft.photos.length;
+  if(room <= 0){ toast('사진은 최대 ' + REVIEW_PHOTO_MAX + '장까지 첨부할 수 있어요.'); return; }
+  const take = files.slice(0, room);
+  if(files.length > room) toast('사진은 최대 ' + REVIEW_PHOTO_MAX + '장까지 첨부할 수 있어요. ' + room + '장만 추가했어요.');
+  const addBtn = document.getElementById('rv_add_' + i);
+  if(addBtn){ addBtn.disabled = true; addBtn.textContent = '📷 사진 압축 중…'; }
+  const errEl = document.getElementById('rv_err_' + i);
+  if(errEl){ errEl.style.display = 'none'; errEl.textContent = ''; }
+  if(reviewDraft && reviewDraft.i === i) reviewDraft.busyPhotos = (reviewDraft.busyPhotos || 0) + 1;
+  try{
+    for(const f of take){
+      const r = await compressReviewPhoto(f);
+      if(!r.ok){ toast('⚠️ ' + (r.error || '사진을 첨부하지 못했어요.')); continue; }
+      if(reviewDraft && reviewDraft.i === i) reviewDraft.photos.push({ data:r.data, mime:r.mime, b64:r.b64, kb:r.kb, w:r.w, h:r.h });
+    }
+  } finally {
+    if(reviewDraft && reviewDraft.i === i) reviewDraft.busyPhotos = Math.max(0, (reviewDraft.busyPhotos || 0) - 1);
+  }
+  if(reviewDraft && reviewDraft.i === i) renderReviewPhotos(i);
+}
+async function submitReview(i){
+  const o = lookupOrders[i]; if(!o) return;
+  if(!reviewDraft || reviewDraft.i !== i) return;
+  const errEl = document.getElementById('rv_err_' + i);
+  const fail = msg => { if(errEl){ errEl.textContent = msg; errEl.style.display = 'block'; try{ errEl.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){} } };
+  const ta = document.getElementById('rv_text_' + i);
+  const text = String(ta ? ta.value : (reviewDraft.text || '')).trim();
+  reviewDraft.text = text;
+  normalizeReviewInsta(i);
+  const instaEl = document.getElementById('rv_insta_' + i);
+  const instaRaw = String(instaEl ? instaEl.value : (reviewDraft.insta || '')).trim();
+  reviewDraft.insta = instaRaw;
+  const rating = Number(reviewDraft.rating) || 0;
+  if(!(rating >= 1 && rating <= 5)){ fail('별점을 1~5점 사이에서 선택해 주세요.'); return; }
+  if(!text){ fail('후기 내용을 적어 주세요.'); return; }
+  if(text.length > REVIEW_TEXT_MAX){ fail('후기는 ' + REVIEW_TEXT_MAX + '자 이하로 적어 주세요.'); return; }
+  if(instaRaw && !isInstaUrlClient(instaRaw)){ fail('인스타그램 링크는 https://www.instagram.com/... 주소만 넣을 수 있어요.'); return; }
+  if((reviewDraft.photos || []).length > REVIEW_PHOTO_MAX){ fail('사진은 최대 ' + REVIEW_PHOTO_MAX + '장까지 첨부할 수 있어요.'); return; }
+  if(reviewDraft.busyPhotos > 0){ fail('사진을 압축하는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
+  if(reviewDraft.busySubmitting) return;
+  reviewDraft.busySubmitting = true;
+  if(errEl) errEl.style.display = 'none';
+  const btn = document.getElementById('rv_submit_' + i);
+  if(btn){ btn.disabled = true; btn.textContent = '후기 제출 중…'; }
+  const payload = {
+    type: 'submit_review', orderNo: o.orderNo,
+    authName: (lookupAuth && lookupAuth.name) || '', authPhone: (lookupAuth && lookupAuth.phone) || '',
+    rating: rating, text: text, insta: instaRaw,
+    photos: (reviewDraft.photos || []).map(p => p.data)
+  };
+  const j = await postJson(payload);
+  if(!j || !j.ok){
+    if(reviewDraft) reviewDraft.busySubmitting = false;
+    if(btn){ btn.disabled = false; btn.textContent = '✅ 후기 제출'; }
+    const map = { not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', forbidden:'주문자 정보가 일치하지 않아요.',
+      not_delivered:'배송완료된 주문만 후기를 작성할 수 있어요.', already_reviewed:'이미 이 주문에 후기를 작성했어요.',
+      bad_rating:'별점은 1~5점 사이에서 선택해 주세요.', bad_text:'후기 내용을 적어 주세요.', too_long:'후기는 500자 이하로 적어 주세요.',
+      bad_insta:'인스타그램 링크는 https://www.instagram.com/... 주소만 넣을 수 있어요.',
+      bad_photo:'JPG · PNG · WebP 사진만 첨부할 수 있어요.', photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.',
+      too_many_photos:'사진은 최대 3장까지 첨부할 수 있어요.', rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',
+      upload_failed:'사진 저장에 실패했어요. 잠시 후 다시 시도해 주세요.' };
+    fail((j && (map[j.error] || j.message || j.error)) || '후기를 제출하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  o.reviewed = true;
+  o.reviewStatus = j.status || '승인 대기';
+  reviewOpen = null; reviewDraft = null;
+  renderLookupResults();
+  toast('⭐ 후기가 접수되었어요! 사장님 확인 후 홈페이지에 공개돼요.');
+}
 function toggleReqForm(i, kind){
+  reviewOpen = null; reviewDraft = null;
   if(reqOpen && reqOpen.i === i && reqOpen.kind === kind) reqOpen = null;
   else reqOpen = { i, kind, sub:null, act:null, draft:null };
   renderLookupResults();
@@ -3569,15 +3846,15 @@ const POLICY_HTML = {
 <p>입금 확인 후 발송 전에는 취소·환불을 요청할 수 있으며, 확인 후 안내드린 계좌로 환불합니다.</p>
 <div class="meta">시행일 2026년 12월 19일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`,
   privacy: `<h4>수집하는 개인정보 항목</h4>
-<p>주문자명, 연락처, 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역</p>
+<p>주문자명, 연락처, 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역, 고객 후기 내용·첨부 사진·인스타그램 링크(선택)</p>
 <h4>수집 · 이용 목적</h4>
-<p>주문 접수·입금 확인, 제작·배송, A/S 및 반품·교환·환불 처리, 고객 문의 응대</p>
+<p>주문 접수·입금 확인, 제작·배송, A/S 및 반품·교환·환불 처리, 고객 문의 응대, 고객 후기 게시(사장님 확인 후 공개)</p>
 <h4>보유 · 이용 기간</h4>
 <p>주문 처리(배송·A/S 포함) 완료 후 1년까지 보관하고 지체 없이 파기합니다. 다만 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 아래 기록은 법정 기간 동안 보관합니다.</p>
 <p>· 계약·청약철회 기록: <b>5년</b><br>· 대금결제·재화 공급 기록: <b>5년</b><br>· 소비자 불만·분쟁 처리 기록: <b>3년</b></p>
 <h4>제3자 제공 · 처리 위탁 및 배송 제공</h4>
 <p>원칙적으로 제3자에게 제공하지 않습니다. 주문 접수·배송을 위해 아래 업무를 처리 위탁하거나 제공합니다.</p>
-<p>· 처리 위탁: <b>Google</b> (Google Sheets · Apps Script — 주문 접수·저장)<br>· 배송 제공: <b>택배사</b> (CJ대한통운 · GS25 편의점택배 — 받는 분 성명·주소·연락처)</p>
+<p>· 처리 위탁: <b>Google</b> (Google Sheets · Apps Script — 주문 접수·저장, Google Drive — 후기 사진 저장)<br>· 배송 제공: <b>택배사</b> (CJ대한통운 · GS25 편의점택배 — 받는 분 성명·주소·연락처)</p>
 <h4>이용자의 권리</h4>
 <p>개인정보의 열람·정정·삭제·처리정지를 언제든지 요청할 수 있으며, 연락처로 요청하시면 지체 없이 처리합니다.</p>
 <h4>동의 거부 권리</h4>
@@ -3702,10 +3979,72 @@ async function loadStats(){
   elT.parentElement.title = '한 세션에 한 번만 집계됩니다. 새로고침은 숫자 다시 읽기입니다.';
 }
 
+/* ============ ⭐ 홈페이지 공개 고객 후기 (GET/POST reviews) ============
+   서버가 상태 === '공개'인 행만 돌려준다. 이름은 이미 마스킹(허*)된 값이며,
+   후기 글·이름·상품명은 textContent로만 그려서 XSS를 막는다. 사진·인스타 URL은 https 패턴을 다시 검증한다. */
+function reviewStarsText(n){ n = Math.max(1, Math.min(5, Math.round(Number(n) || 5))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+function reviewSafeDriveUrl(u){ return /^https:\/\/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:thumbnail\?id=|file\/d\/))[A-Za-z0-9_\-]+(?:[?][A-Za-z0-9_=&%.\-+~#]*)?$/.test(String(u || '')); }
+function reviewSafeInstaUrl(u){ return /^https:\/\/www\.instagram\.com\/[A-Za-z0-9_.\-][A-Za-z0-9_.\-\/]*(?:\?[A-Za-z0-9_=&%.\-+~#]*)?$/.test(String(u || '')); }
+function renderPublicReviews(list){
+  const box = document.getElementById('reviewlist'); if(!box) return;
+  box.textContent = '';
+  if(!Array.isArray(list) || !list.length){
+    const e = document.createElement('div'); e.className = 'revempty';
+    e.textContent = '아직 공개된 후기가 없어요. 배송완료 주문을 조회해 ⭐ 후기 쓰기로 첫 후기를 남겨 주세요!';
+    box.appendChild(e);
+    return;
+  }
+  list.forEach(rv=>{
+    if(!rv || typeof rv !== 'object') return;
+    const card = document.createElement('div'); card.className = 'revcard';
+    const top = document.createElement('div'); top.className = 'rvtop';
+    const stars = document.createElement('span'); stars.className = 'rvstars'; stars.setAttribute('aria-label', '별점 ' + (Number(rv.rating) || 0) + '점'); stars.textContent = reviewStarsText(rv.rating); top.appendChild(stars);
+    const nm = document.createElement('span'); nm.className = 'rvname'; nm.textContent = String(rv.name || '*'); top.appendChild(nm);
+    if(rv.round){ const rd = document.createElement('span'); rd.className = 'rvmeta'; rd.textContent = String(rv.round) + ' 구매'; top.appendChild(rd); }
+    if(rv.at){ const dt = document.createElement('span'); dt.className = 'rvmeta'; dt.textContent = String(rv.at).slice(0, 10).replace(/-/g, '.'); top.appendChild(dt); }
+    card.appendChild(top);
+    const tx = document.createElement('div'); tx.className = 'rvtext'; tx.textContent = String(rv.text || ''); card.appendChild(tx);
+    const photos = Array.isArray(rv.photos) ? rv.photos.filter(reviewSafeDriveUrl).slice(0, 3) : [];
+    if(photos.length){
+      const ph = document.createElement('div'); ph.className = 'rvphotos';
+      photos.forEach((u, idx)=>{
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', '후기 사진 ' + (idx + 1) + ' 크게 보기');
+        const img = document.createElement('img'); img.src = u; img.alt = '고객 후기 사진 ' + (idx + 1); img.loading = 'lazy';
+        b.appendChild(img);
+        b.addEventListener('click', ()=>{ try{ openLightbox(u, '고객 후기 사진 ' + (idx + 1)); }catch(e){} });
+        ph.appendChild(b);
+      });
+      card.appendChild(ph);
+    }
+    const foot = document.createElement('div'); foot.className = 'rvfoot';
+    if(rv.items){ const it = document.createElement('span'); it.className = 'rvitems'; it.textContent = String(rv.items); foot.appendChild(it); }
+    if(rv.insta && reviewSafeInstaUrl(rv.insta)){
+      const a = document.createElement('a'); a.className = 'rvinsta'; a.href = rv.insta; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = '📸 인스타 후기 보기';
+      foot.appendChild(a);
+    }
+    if(foot.childNodes.length) card.appendChild(foot);
+    box.appendChild(card);
+  });
+}
+async function loadPublicReviews(){
+  const box = document.getElementById('reviewlist'); if(!box || !ORDER_ENDPOINT) return;
+  let j = null;
+  try{ j = await postJson({ type:'reviews' }); }catch(e){ j = null; }
+  if(!j || !j.ok){
+    box.textContent = '';
+    const e = document.createElement('div'); e.className = 'revempty';
+    e.textContent = '고객 후기를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+    box.appendChild(e);
+    return;
+  }
+  renderPublicReviews(j.reviews || []);
+}
+
 /* ============ 시작 ============ */
 cart = loadCartSession();
 try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계를 막지 않게 */ }
 try{ applyOrderLock(); scheduleOpenUnlock(); }catch(e){}
+try{ loadPublicReviews(); }catch(e){}
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} } });
 
 function syncStatsHeight(){
