@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#f8f7f4">
 <title>준크래프트 목공지그 LAB | 12차 신년특별판매 (1/8 오픈)</title>
 <meta name="description" content="준크래프트 공식 스토어. 현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다. — 스냅가이드, 스판가이드 맥스, 레벨기용 거치대, 풋스위치 고정대, 도어핏가이드, 거리측정기 부착 키트, 플랫가이드.">
@@ -2062,7 +2065,7 @@ function renderCart(){
         const optSel = bopts ? `<select class="copt" onchange="changeCartOpt('${k}', this.value)">${bopts.map((o,xi)=>`<option value="${xi}"${xi===oiNow?' selected':''}>${optLabel(o)}</option>`).join('')}</select>` : '';
         return `<div class="citem">
           <img src="${i.thumb}" alt="${i.set.name}">
-          <div class="n"><b>${i.set.emoji} ${i.set.name}${i.opt ? ' (' + brandShort(i.opt) + ')' : ''}</b><small>${i.sub}</small><small>정가 ${won(i.unit)} · <span class="cdisc">세트 할인 −${won(SET_DISCOUNT)}</span> · × ${cart[k]}</small>${optSel}</div>
+          <div class="n"><b>${i.set.emoji} ${i.set.name}${i.opt ? ' (' + brandShort(i.opt) + ')' : ''}</b><small>${i.sub}</small><small>정가 ${won(i.unit)} × ${cart[k]} · <span class="cdisc">세트 할인 −${won(SET_DISCOUNT * cart[k])}</span></small>${optSel}</div>
           <div class="qty">
             <button type="button" onclick="chQty('${k}',-1)" aria-label="수량 줄이기">−</button><span>${cart[k]}</span><button type="button" onclick="chQty('${k}',1)" aria-label="수량 늘리기">+</button>
           </div>
@@ -3125,6 +3128,38 @@ function lookupSavings(o){
   const info = { base, disc: shipDisc, tag: jeju ? '기본 배송비 할인' : '무료배송 할인' };
   return { goods, ship, jeju, gross, setDisc, couponDisc, info };
 }
+/* v20: 내 주문 조회 카드의 주문내역(품목 줄) 표시 — 예전에 저장된 행(세트 줄이 세트 할인가 245,000원)도
+   세트 금액을 정가(구성품 정가 합계, 250,000원)로 바꿔 보여 품목 줄 합계가 항상 '상품 정가'와 같아지게 한다.
+   서버 저장본(o.summary)은 바꾸지 않는다. 세트로 매칭되지 않으면 저장된 금액 그대로 둔다. */
+function normalizedSummary(summary){
+  const s = String(summary || '');
+  const re = /(.+?)\s*[xX×]\s*(\d+)\s*개?\s*=\s*([\d,]+)\s*원/g;
+  const out = [];
+  let m;
+  while((m = re.exec(s))){
+    const rawName = m[1].trim().replace(/^\/\s*/, '').replace(/\s*\/\s*$/, '').trim();
+    const qty = Number(m[2]) || 0;
+    if(!rawName || qty <= 0) continue;
+    let amount = Number(String(m[3]).replace(/,/g, '')) || 0;
+    let name = rawName, optTxt = '';
+    const mo = name.match(/^(.*)\(([^()]*)\)\s*$/);
+    if(mo){ name = mo[1].trim(); optTxt = mo[2].trim(); }
+    const set = SETS.find(x => ((x.emoji + ' ' + x.name) === name) || x.name === name);
+    if(set){
+      const bp = set.parts.find(x=>x.brand);
+      let oi = 0;
+      if(bp && optTxt){
+        const opts = (PRODUCTS.find(p=>p.id===bp.id) || {}).options || [];
+        const k = opts.findIndex(op => optLabel(op) === optTxt);
+        if(k >= 0) oi = k;
+      }
+      const reg = setRegular(set, oi);
+      if(reg > 0) amount = reg * qty;
+    }
+    out.push(rawName + ' x' + qty + ' = ' + amount.toLocaleString('ko-KR') + '원');
+  }
+  return out.length ? out.join(' / ') : s;
+}
 function lookupReceiptHtml(o){
   const s = lookupSavings(o);
   if(!s) return '';
@@ -3149,7 +3184,7 @@ function homeCardHtml(o, i){
   let html = `<div class="lcard">
     <div class="lhead"><b>접수번호 ${escHtml(o.orderNo)}</b>${b.join('')}</div>
     <div class="lmeta">12차 신년특별판매 · ${meta}</div>
-    <div class="litems">${escHtml(o.summary)}</div>
+    <div class="litems">${escHtml(normalizedSummary(o.summary))}</div>
     ${lookupReceiptHtml(o)}
     <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>
     ${trackingBoxHtml(o)}`;
@@ -3681,13 +3716,16 @@ function orderPayload(){
 function itemsSummary(o){
   return o.items.map(i=>{
     const opt = i.option ? '(' + i.option.replace(/\s*\(\+[\d,]+원\)\s*$/,'') + ')' : '';
-    return i.name + opt + ' x' + i.qty + ' = ' + (i.amount||0).toLocaleString('ko-KR') + '원';
+    /* v20: 품목 줄 금액은 세트 할인 전 정가(regular × qty) — 품목 줄 합계 === 상품 정가 */
+    const lineAmt = (i.set && i.regular != null) ? (Number(i.regular) || 0) * (Number(i.qty) || 0) : (i.amount || 0);
+    return i.name + opt + ' x' + i.qty + ' = ' + lineAmt.toLocaleString('ko-KR') + '원';
   }).join(' / ');
 }
 function orderText(o){
   const lines = o.items.map(i=>{
     if(i.set){
-      return `· ${i.name}${i.option?' ('+i.option+')':''} x${i.qty} — ${i.amount.toLocaleString()}원\n   구성: ${i.parts.join(' + ')}`;
+      const lineAmt = (i.regular != null ? (Number(i.regular) || 0) * (Number(i.qty) || 0) : (i.amount || 0));
+      return `· ${i.name}${i.option?' ('+i.option+')':''} x${i.qty} — ${lineAmt.toLocaleString()}원\n   구성: ${i.parts.join(' + ')}`;
     }
     return `· ${i.name}${i.option?'('+i.option+')':''} x${i.qty} — ${i.amount.toLocaleString()}원`;
   }).join('\n');
