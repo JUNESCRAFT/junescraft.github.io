@@ -253,26 +253,50 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .emaildone{margin:10px 0 0;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left}
 .emaildone.wait{background:#fffbeb;border-color:#fde68a;color:#92400e}
 .order input.bad,.order input.bad:focus{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important;background:#fffafa!important}
-/* 🎟️ 5,000원 할인 쿠폰 */
-.coupon-box{background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1.5px solid #fcd34d;border-radius:13px;padding:11px 12px}
-.coupon-box.on{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.12)}
-.coupon-box.below{background:var(--bg2);border-color:var(--line)}
-.cp-head{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.4}
-.cp-head b{font-size:14.5px}
-.cp-pill{margin-left:auto;font-size:11px;font-weight:800;color:#b45309;background:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.cp-terms{font-size:11.5px;color:#8a5a1a;font-weight:600;line-height:1.5;margin-top:3px}
-.cp-terms .cp-sub{color:#a16207;font-weight:600}
-.cp-check{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:13.5px;font-weight:800;color:var(--text);line-height:1.45;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.cp-check.off{opacity:.55;cursor:default}
-.coupon-box input#f_coupon[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;flex:0 0 auto;width:22px!important;max-width:22px!important;min-width:22px;height:22px!important;min-height:22px;margin:0!important;padding:0!important;border:2px solid #a8a29e!important;border-radius:6px;background:#fff no-repeat center/14px 11px!important;box-shadow:none!important;color:transparent;font-size:16px;line-height:1;accent-color:var(--amber);cursor:pointer;touch-action:manipulation;position:relative;z-index:2;vertical-align:top}
-.coupon-box input#f_coupon[type=checkbox]:checked{border-color:var(--amber)!important;background-color:var(--amber)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'><path d='M1.5 5.4l3.6 3.6L12.5 1.3' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
-.coupon-box input#f_coupon[type=checkbox]:disabled{border-color:#d6d3d1!important;background-color:#f5f5f4!important;cursor:default}
-.coupon-box input#f_coupon[type=checkbox]:focus{outline:none;box-shadow:0 0 0 3px rgba(180,83,9,.18)!important}
-.cp-status{font-size:12.5px;font-weight:700;line-height:1.5;color:var(--text2);margin-top:7px}
-.cp-status:empty{display:none}
-.cp-status.near{color:#b45309}
-.cp-status.ok{color:#047857}
-.cp-status.no{color:#b91c1c}
+/* 🎟️ 할인 쿠폰 선택 (v19: 주문서 컴팩트 행 + 3종 카드 선택 팝업) */
+.coupon-pick{margin:2px 0 12px}
+.coupon-pick-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-family:inherit;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+.coupon-pick-btn:active{background:var(--bg2)}
+.coupon-pick.on .coupon-pick-btn{border-color:#f59e0b;background:linear-gradient(135deg,#fff7ed,#fffbeb);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.cpr-title{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cpr-pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap;line-height:1.35;letter-spacing:-.01em}
+.cpr-pill.need{background:#fff7ed;border-color:#fcd34d;color:#b45309}
+.cpr-pill.ok{background:#ecfdf5;border-color:#6ee7b7;color:#047857}
+.cpr-pill.on{background:#fde68a;border-color:#f59e0b;color:#92400e}
+.cpr-pill.no{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.coupon-pick-applied{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:11px;font-size:12.5px;font-weight:700;color:#92400e;line-height:1.45}
+.coupon-pick-applied b{font-weight:800}
+.coupon-pick-applied .cpa-amt{font-weight:800;color:#b45309}
+.cpa-change{flex:0 0 auto;background:#fff;border:1px solid #f59e0b;color:#b45309;border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.cpa-change:active{background:#fde68a}
+/* 쿠폰 선택 팝업 (#cmodal) */
+#cmodal{z-index:58}
+#cmodal .mbody{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.cq-notice{font-size:13px;font-weight:700;line-height:1.5;border-radius:11px;padding:10px 12px;margin-bottom:10px;background:var(--bg2);color:var(--text2)}
+.cq-notice.warn,.cq-notice.need{background:#fff7ed;border:1px solid #fcd34d;color:#92400e}
+.cq-notice.err{background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c}
+.cq-jump{display:block;width:100%;background:#fff;border:1.5px solid var(--amber);color:var(--amber-dark);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;margin:-4px 0 10px}
+.cq-cards{display:flex;flex-direction:column;gap:9px}
+.cq-card{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 12px;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--text)}
+.cq-card:active{background:var(--bg2)}
+.cq-card.on{border-color:#f59e0b;background:linear-gradient(135deg,#fff7ed,#fffbeb);box-shadow:0 0 0 3px rgba(245,158,11,.14)}
+.cq-card.off,.cq-card:disabled{background:var(--bg2);border-color:var(--line);cursor:default;opacity:.62}
+.cq-card.off:active{background:var(--bg2)}
+.cq-radio{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid #a8a29e;background:#fff;position:relative;box-sizing:border-box}
+.cq-card.on .cq-radio{border-color:var(--amber);background:var(--amber)}
+.cq-card.on .cq-radio:after{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#fff}
+.cq-card.off .cq-radio{border-color:#d6d3d1;background:#f5f5f4}
+.cq-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cq-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.cq-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:#e7e5e4;color:#57534e;white-space:nowrap;line-height:1.4}
+.cq-card.on .cq-badge{background:#fde68a;color:#92400e}
+.cq-cond{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
+.cq-amt{flex:0 0 auto;font-size:15px;font-weight:800;color:var(--amber-dark);letter-spacing:-.03em;white-space:nowrap}
+.cq-card.off .cq-amt{color:#78716c}
+.cq-none{display:block;width:100%;margin-top:11px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--text2);cursor:pointer}
+.cq-none.on{border-color:var(--amber);color:var(--amber-dark);background:var(--amber-soft)}
+.cq-none.off{opacity:.5;cursor:default}
 .shipstat.cp{background:#fff7ed;border-color:#fcd34d;color:#8a5a1a}
 .paylinks .citem{cursor:pointer}
 .paylinks .citem:hover{border-color:var(--amber)}
@@ -861,7 +885,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div class="card" style="padding:18px;font-size:14.5px;line-height:1.8;color:var(--text2)">
       <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운. <b>세트가 포함되면 무료배송</b>(제주 +<span class="nw">3,000원</span>), <b>단품만</b> 담았을 때는 <b>총 수량 2개 이상 &amp; 상품 합계 <span class="nw">120,000원</span> 이상</b>이면 무료배송입니다(그 외 <span class="nw">5,000원</span> · 제주 <span class="nw">8,000원</span>). 선주문 후 제작으로 출고까지 2~3주 걸립니다.</div>
       <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 단순 변심은 <b>선불 택배</b>(배송비 고객 부담), 제품 불량·파손·오배송은 <b>착불 택배</b>(왕복 배송비 준크래프트 부담)로 보내 주세요. 반송지: 경기도 안양시 동안구 경수대로544번길 32 (호계동, 진우아파트). 상세 반송지(호수)는 <b>내 주문 조회 → 반품·교환 요청</b>에서 안내해 드립니다.</div>
-      <div style="margin-bottom:9px">🎟️ <b>할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 적용). 13차부터는 <span class="nw">5,000원</span> 쿠폰을 아직 한 번도 쓰지 않은 분(기존 구매자 포함)께 한 번만 <span class="nw">5,000원</span> 쿠폰·후기 작성자는 <span class="nw">3,000원</span> 후기 쿠폰이 자동 적용됩니다. 회차별 쿠폰 조건은 주문서에 표시됩니다.</div>
+      <div style="margin-bottom:9px">🎟️ <b>할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 <b>🎟️ 할인 쿠폰 선택</b>). 주문서 <b>🎟️ 할인 쿠폰 선택</b>을 누르면 쿠폰 3종이 뜨고, 쓸 수 있는 쿠폰만 고를 수 있어요 — <b>첫 구매 감사 쿠폰</b> <span class="nw">5,000원</span>(첫 구매 1회) · <b>재구매 감사 쿠폰</b> <span class="nw">5,000원</span>(기존 고객 1회) · <b>후기 감사 쿠폰</b> <span class="nw">3,000원</span>(후기 작성 지급). 5,000원 쿠폰은 첫 구매·재구매 합쳐 전화번호당 한 번, 후기 3,000원 쿠폰은 별개입니다.</div>
       <div style="margin-bottom:9px">⭐ <b>고객 후기</b> — <b>배송완료</b> 주문을 내 주문 조회에서 확인하고 <b>⭐ 후기 쓰기</b>(후기·사진 최대 3장·인스타 링크)로 남기면 홈페이지에 <b>작성 즉시 바로 공개</b>되고, 다음 회차(13차~)에 <b>같은 전화번호</b>로 주문서 연락처를 입력하면 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).</div>
       <div style="margin-bottom:9px">🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
       <div style="background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;color:#6b4a22"><b>⚖️ 주문제작 청약철회 안내</b> — 입금 확인 후 제작 착수 시 단순 변심 취소 제한 · 불량·파손·오배송은 착불 교환/환불</div>
@@ -968,17 +992,6 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f"><label>이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
-          <div class="f">
-            <div class="coupon-box" id="coupon_box">
-              <div class="cp-head"><span>🎟️</span><b>할인 쿠폰</b><span class="cp-pill">3만 원 이상</span></div>
-              <div class="cp-terms">세트 할인 중복 가능 · 1인 1회<br><span class="cp-sub">12차 전원 5,000원 · 13차부터는 5,000원 쿠폰 1회 한정 / 후기 작성자는 3,000원 쿠폰 자동 적용</span></div>
-              <label class="cp-check" for="f_coupon" id="cp_check_label">
-                <input type="checkbox" id="f_coupon" onchange="onCouponToggle()">
-                <span id="f_coupon_label">할인 쿠폰 사용</span>
-              </label>
-              <div class="cp-status" id="f_coupon_status" aria-live="polite"></div>
-            </div>
-          </div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
             <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
           </div>
@@ -1017,6 +1030,17 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
                 <div>수집 항목: 주문자명, 연락처, 이메일(선택), 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역<br>이용 목적: 주문·입금 확인, 주문 확인·입금 계좌 안내 메일 발송(이메일을 적은 경우), 제작·배송, A/S·반품·교환·환불 처리, 문의 응대<br>보유 기간: 주문 처리 완료 후 1년 파기. 단, 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 계약·청약철회 기록 5년 / 대금결제·재화 공급 기록 5년 / 소비자 불만·분쟁 처리 기록 3년 보관<br>처리 위탁·배송 제공: Google(Google Sheets·Apps Script 주문 접수·저장, Gmail 주문 확인 메일 발송), 택배사(CJ대한통운·GS25 편의점택배 배송)</div>
               </details>
               <div class="agree-err" id="f_agree_err"></div>
+            </div>
+          </div>
+          <!-- v19: 🎟️ 할인 쿠폰 선택 행 — 할인 내역(#tottop) 바로 위에 놓인다 (showStep 이 step1 안 이 자리로 #tottop 을 옮김) -->
+          <div class="coupon-pick" id="coupon_pick_wrap">
+            <button type="button" class="coupon-pick-btn" id="coupon_open_btn" onclick="openCouponModal()" aria-haspopup="dialog" aria-controls="cmodal">
+              <span class="cpr-title">🎟️ 할인 쿠폰 선택</span>
+              <span class="cpr-pill" id="coupon_row_pill">연락처 입력</span>
+            </button>
+            <div class="coupon-pick-applied" id="coupon_applied_line" style="display:none">
+              <span id="coupon_applied_txt"></span>
+              <button type="button" class="cpa-change" onclick="openCouponModal()">변경</button>
             </div>
           </div>
           <div class="err" id="f_err"></div>
@@ -1113,6 +1137,23 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       </h3>
     </div>
     <div class="mbody"><div class="policy-body" id="pbody"></div></div>
+  </div>
+</div>
+
+<!-- 🎟️ 할인 쿠폰 선택 팝업 (v19: 3종 카드 — 첫 구매 / 재구매 / 후기) -->
+<div id="cmodal" class="modal-root" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cmodal_title">
+  <div class="dim" onclick="closeCouponModal()"></div>
+  <div class="sheet">
+    <div class="mhead">
+      <h3><span id="cmodal_title">🎟️ 쿠폰 선택</span>
+        <button type="button" class="modal-close" onclick="closeCouponModal()" aria-label="닫기">✕</button>
+      </h3>
+    </div>
+    <div class="mbody">
+      <div class="cq-notice" id="cmodal_notice" style="display:none"></div>
+      <div class="cq-cards" id="cmodal_cards"></div>
+      <button type="button" class="cq-none" id="cmodal_none" onclick="selectCoupon('')">적용 안 함</button>
+    </div>
   </div>
 </div>
 
@@ -1511,31 +1552,42 @@ const won = n => (n == null ? 0 : n).toLocaleString('ko-KR') + '원';
 const SHIP = 5000, SHIP_JEJU = 8000, SHIP_JEJU_FREE = 3000;
 const FREE_SHIP_MIN = 120000, FREE_SHIP_QTY = 2;
 
-/* ============ 🎟️ 할인 쿠폰 — 회차 5,000원 / 후기 3,000원 (coupon_check 응답의 amount·label 동적 사용) ============ */
+/* ============ 🎟️ 할인 쿠폰 — 첫 구매/재구매 감사 쿠폰 5,000원 · 후기 감사 쿠폰 3,000원 (v19 3종 카드 선택 팝업) ============ */
 const COUPON_MIN_SUBTOTAL = 30000;
-const couponState = { want:false, owned:false, eligible:false, phone:'', status:'idle', label:'', reason:'', message:'', amount:0, reqId:0, timer:null };
+const COUPON_CARD_DEFS = [
+  { id:'first',  label:'첫 구매 감사 쿠폰', amount:5000, cond:'3만 원 이상 · 첫 구매 1회' },
+  { id:'repeat', label:'재구매 감사 쿠폰', amount:5000, cond:'3만 원 이상 · 기존 고객 1회' },
+  { id:'review', label:'후기 감사 쿠폰',   amount:3000, cond:'3만 원 이상 · 후기 작성 지급' }
+];
+const couponState = { want:false, owned:false, kind:'', phone:'', status:'idle', coupons:[], cardsPhone:'', message:'', amount:0, label:'', reason:'', reqId:0, timer:null, modalOpen:false };
+function couponEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function couponDigits(){ const el = document.getElementById('f_phone'); return digitsOnly(el ? el.value : ''); }
 function couponPhoneValid(){ const el = document.getElementById('f_phone'); return !!el && isValidPhone(el.value.trim()); }
 function couponBelowMin(){ return goodsTotal() < COUPON_MIN_SUBTOTAL; }
-function couponOkState(){ return !!(couponState.eligible || couponState.owned); }
+function couponDef(id){ return COUPON_CARD_DEFS.find(function(c){ return c.id === id; }) || null; }
+function couponCardOf(id){ return (couponState.coupons || []).find(function(c){ return c.id === id; }) || null; }
+function couponSelectedCard(){ return couponState.kind ? couponCardOf(couponState.kind) : null; }
 function couponAmountNow(){ const a = Number(couponState.amount); return (isFinite(a) && a > 0) ? Math.round(a) : 0; }
+/* 지금 이 주문에 쿠폰이 실제로 적용되는 상태인가 — 수정 중 보유 쿠폰(owned)은 서버가 유지(kept)해 준다 */
+function couponAppliedOk(){
+  if(!couponState.want) return false;
+  if(!cartCount() || couponBelowMin()) return false;
+  if(couponState.owned) return true;
+  const c = couponSelectedCard();
+  return !!(c && c.eligible);
+}
 function couponDiscount(){
-  if(!couponState.want || !cartCount()) return 0;
-  if(couponBelowMin()) return 0;
-  if(!couponOkState()) return 0;
+  if(!couponAppliedOk()) return 0;
   return couponAmountNow();
 }
-function onCouponToggle(){
-  const el = document.getElementById('f_coupon');
-  couponState.want = !!(el && el.checked);
-  renderCart();
-}
+function couponEligibleCount(){ return (couponState.coupons || []).filter(function(c){ return c.eligible; }).length; }
 function couponReset(){
   clearTimeout(couponState.timer);
   couponState.reqId++;
-  couponState.want = false; couponState.owned = false; couponState.eligible = false;
-  couponState.phone = ''; couponState.status = 'idle'; couponState.label = ''; couponState.reason = ''; couponState.message = ''; couponState.amount = 0;
-  const el = document.getElementById('f_coupon'); if(el) el.checked = false;
+  couponState.want = false; couponState.owned = false; couponState.kind = ''; couponState.phone = '';
+  couponState.status = 'idle'; couponState.coupons = []; couponState.cardsPhone = ''; couponState.message = '';
+  couponState.amount = 0; couponState.label = ''; couponState.reason = '';
+  if(couponState.modalOpen) closeCouponModal();
 }
 function couponInitForEdit(o){
   clearTimeout(couponState.timer);
@@ -1543,17 +1595,16 @@ function couponInitForEdit(o){
   const cd = Number(o && o.couponDiscount) || 0;
   couponState.owned = cd > 0;
   couponState.want = couponState.owned;
-  couponState.eligible = false;
   couponState.amount = couponState.owned ? cd : 0;
-  /* 보유 쿠폰 수정: 후기 쿠폰은 3,000원 고정이라 금액으로 종류를 표시한다 */
-  couponState.label = (couponState.owned && cd === 3000) ? '후기 3,000원 쿠폰' : '';
+  couponState.kind = '';
+  couponState.label = couponState.owned ? (cd === 3000 ? '후기 감사 쿠폰' : '5,000원 할인 쿠폰') : '';
   couponState.reason = ''; couponState.message = '';
+  couponState.coupons = []; couponState.cardsPhone = '';
   couponState.phone = couponDigits();
-  couponState.status = couponState.owned ? 'owned' : 'idle';
-  const el = document.getElementById('f_coupon'); if(el) el.checked = couponState.owned;
-  if(!couponState.owned && couponPhoneValid()){
+  couponState.status = couponState.owned ? 'ready' : 'idle';
+  if(couponPhoneValid()){
     couponState.status = 'loading';
-    couponScheduleCheck(250);
+    couponScheduleCheck(200);
   }
 }
 function couponScheduleCheck(ms){
@@ -1577,15 +1628,28 @@ async function couponFetchCheck(d){
   if(!j){ couponState.status = 'error'; couponState.message = '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; }
   else if(!j.ok){
     if(j.error === 'rate_limited'){ couponState.status = 'error'; couponState.message = j.message || '확인 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.'; }
-    else if(j.error === 'need_phone' || j.error === 'bad_phone'){ couponState.status = 'idle'; }
+    else if(j.error === 'need_phone' || j.error === 'bad_phone'){ couponState.status = 'idle'; couponState.coupons = []; couponState.cardsPhone = ''; }
     else { couponState.status = 'error'; couponState.message = '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; }
   } else {
-    couponState.eligible = !!j.eligible;
-    couponState.label = String(j.label || '');
-    couponState.reason = String(j.reason || '');
-    couponState.amount = j.eligible ? Math.max(0, Math.round(Number(j.amount) || 0)) : 0;
-    couponState.status = j.eligible ? 'eligible' : 'ineligible';
-    if(!j.eligible){ couponState.want = false; const el = document.getElementById('f_coupon'); if(el) el.checked = false; }
+    couponState.coupons = Array.isArray(j.coupons) ? j.coupons.map(function(c){
+      const def = couponDef(String(c && c.id));
+      if(!def) return null;
+      const amt = Math.round(Number(c && c.amount) || 0);
+      return { id: def.id, label: String((c && c.label) || def.label), amount: (amt > 0 ? amt : def.amount),
+               eligible: !!(c && c.eligible), reason: String((c && c.reason) || ''), badge: String((c && c.badge) || '') };
+    }).filter(Boolean) : [];
+    couponState.cardsPhone = d;
+    couponState.status = 'ready';
+    /* 이미 고른 카드가 아직 유효한지 확인 — 아니면 자동 해제 / 수정 진입(owned)이면 보유 쿠폰 종류를 추정 */
+    if(couponState.kind && !couponState.owned){
+      const c = couponSelectedCard();
+      if(!c || !c.eligible){ couponState.want = false; couponState.kind = ''; couponState.amount = 0; couponState.label = ''; }
+    } else if(couponState.owned && couponState.want && !couponState.kind){
+      if(couponAmountNow() === 3000) couponState.kind = 'review';
+      else { const f = couponCardOf('first'), r = couponCardOf('repeat');
+        if(f && f.eligible) couponState.kind = 'first'; else if(r && r.eligible) couponState.kind = 'repeat'; }
+    }
+    if(couponState.want && !couponAppliedOk()) couponState.want = false;
   }
   renderCouponBox();
   renderCart();   /* 쿠폰이 빠졌으면 총 결제금액도 다시 계산 */
@@ -1595,63 +1659,155 @@ function couponOnPhoneChange(){
   if(d === couponState.phone){ renderCouponBox(); return; }
   const had = couponState.want;
   couponState.phone = d;
-  couponState.eligible = false; couponState.label = ''; couponState.reason = ''; couponState.message = '';
-  if(!couponState.owned) couponState.amount = 0;
+  couponState.coupons = []; couponState.cardsPhone = ''; couponState.message = '';
   clearTimeout(couponState.timer);
-  if(!couponState.owned) couponState.want = false;
+  if(!couponState.owned){ couponState.kind = ''; couponState.amount = 0; couponState.label = ''; couponState.reason = ''; couponState.want = false; }
   if(couponPhoneValid()){
-    if(couponState.owned){ couponState.status = 'owned'; }
-    else { couponState.status = 'loading'; couponScheduleCheck(350); }
+    couponState.status = 'loading';
+    couponScheduleCheck(350);
   } else {
-    couponState.status = couponState.owned ? 'owned' : 'idle';
+    couponState.status = couponState.owned ? 'ready' : 'idle';
   }
-  if(had && !couponState.owned) renderCart(); else renderCouponBox();
+  if(had !== couponState.want) renderCart(); else renderCouponBox();
+}
+function couponPillInfo(){
+  const n = cartCount(), gt = goodsTotal();
+  if(!n) return { text:'상품 없음', cls:'off' };
+  if(gt < COUPON_MIN_SUBTOTAL) return { text:'3만 원 이상', cls:'off' };
+  if(!couponPhoneValid()) return { text:'연락처 입력', cls:'need' };
+  if(couponState.status === 'loading') return { text:'확인 중…', cls:'off' };
+  if(couponState.status === 'error') return { text:'확인 실패', cls:'no' };
+  if(couponState.want && couponDiscount() > 0) return { text:'적용됨 −' + won(couponDiscount()), cls:'on' };
+  const nAvail = couponEligibleCount();
+  if(nAvail > 0) return { text:'선택 가능 ' + nAvail + '장', cls:'ok' };
+  return { text:'적용 안 함', cls:'off' };
 }
 function renderCouponBox(){
-  const box = document.getElementById('coupon_box');
-  const el = document.getElementById('f_coupon');
-  const st = document.getElementById('f_coupon_status');
-  const lb = document.getElementById('f_coupon_label');
-  const wrap = document.getElementById('cp_check_label');
-  if(!box || !el) return;
-  const gt = goodsTotal(), cnt = cartCount();
-  const below = gt < COUPON_MIN_SUBTOTAL, ok = couponOkState();
-  if(!cnt || below || !ok){
-    if(el.checked) el.checked = false;
+  const btn = document.getElementById('coupon_open_btn');
+  const pill = document.getElementById('coupon_row_pill');
+  const line = document.getElementById('coupon_applied_line');
+  const txt = document.getElementById('coupon_applied_txt');
+  const wrap = document.getElementById('coupon_pick_wrap');
+  if(!btn || !pill){ if(couponState.modalOpen) renderCouponModal(); return; }
+  const cnt = cartCount(), below = goodsTotal() < COUPON_MIN_SUBTOTAL;
+  if(couponState.want && (!cnt || below || !couponAppliedOk())){
+    /* 상품이 빠지거나 3만 원 미만·자격 변동 → 적용 해제 */
     couponState.want = false;
-  } else {
-    el.checked = couponState.want;
+    if(!couponState.owned){ couponState.kind = ''; couponState.amount = 0; couponState.label = ''; }
   }
-  const enable = cnt > 0 && !below && ok;
-  el.disabled = !enable;
-  if(wrap) wrap.classList.toggle('off', !enable);
-  const amt = couponAmountNow();
-  const isRevCoupon = String(couponState.label || '').indexOf('후기 ') === 0;
-  const cShort = (isRevCoupon ? (amt ? won(amt) + ' ' : '') + '후기 쿠폰' : (amt ? won(amt) + ' ' : '') + '할인 쿠폰');
-  if(lb) lb.textContent = (couponState.want && ok && !below) ? cShort + ' 적용됨' : cShort + ' 사용';
-  box.classList.toggle('below', below);
-  box.classList.toggle('on', couponDiscount() > 0);
-  let msg = '', cls = '';
-  if(!cnt){ msg = '상품을 담으면 할인 쿠폰을 쓸 수 있어요.'; }
-  else if(below){ msg = '🎟️ ' + won(COUPON_MIN_SUBTOTAL - gt) + ' 더 담으면 ' + (amt ? won(amt) + ' ' : '') + '쿠폰 적용 가능'; cls = 'near'; }
-  else if(couponState.status === 'loading'){ msg = '쿠폰 사용 가능 여부를 확인하고 있어요…'; }
-  else if(couponState.status === 'error'){ msg = couponState.message || '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; cls = 'no'; }
-  else if(ok){
-    if(couponState.want){ msg = '✅ ' + (couponState.owned ? '이 주문에 적용된 ' + won(amt) + ' 쿠폰 할인이 적용됐어요.' : '쿠폰 적용됨 — ' + (couponState.label || '할인 쿠폰') + ' (−' + won(amt) + ')'); cls = 'ok'; }
-    else if(couponState.owned){ msg = '이 주문에 적용했던 쿠폰이에요 — 체크하면 계속 ' + won(amt) + ' 할인이 적용돼요.'; }
-    else { msg = '✅ 사용 가능 — ' + (couponState.label || '할인 쿠폰') + ' (체크하면 ' + won(amt) + ' 할인)'; cls = 'ok'; }
+  const p = couponPillInfo();
+  pill.textContent = p.text;
+  pill.className = 'cpr-pill' + (p.cls ? ' ' + p.cls : '');
+  const cd = couponDiscount();
+  const applied = couponState.want && cd > 0;
+  if(wrap) wrap.classList.toggle('on', applied);
+  if(line && txt){
+    if(applied){
+      const nm = couponState.label || (couponState.kind ? (couponDef(couponState.kind) || {}).label : '') || '할인 쿠폰';
+      txt.innerHTML = '<b>' + couponEsc(nm) + '</b> <span class="cpa-amt">(−' + won(cd) + ')</span> 적용 중';
+      line.style.display = '';
+    } else {
+      line.style.display = 'none';
+      txt.textContent = '';
+    }
   }
-  else if(couponState.status === 'ineligible'){
-    msg = '이미 사용한 쿠폰이에요 (전화번호당 1회).';
-    cls = 'no';
+  if(couponState.modalOpen) renderCouponModal();
+}
+function couponModalCards(){
+  return COUPON_CARD_DEFS.map(function(def){
+    const c = couponCardOf(def.id);
+    if(couponState.status === 'ready' && couponState.cardsPhone === couponDigits() && c) return c;
+    const badge = !couponPhoneValid() ? '연락처 입력 후 확인' : (couponState.status === 'loading' ? '확인 중…' : (couponState.status === 'error' ? '확인 실패' : ''));
+    return { id:def.id, label:def.label, amount:def.amount, eligible:false, reason:'', badge:badge };
+  });
+}
+function renderCouponModal(){
+  if(!couponState.modalOpen) return;
+  const notice = document.getElementById('cmodal_notice');
+  const cardsEl = document.getElementById('cmodal_cards');
+  const noneBtn = document.getElementById('cmodal_none');
+  if(!notice || !cardsEl) return;
+  const cnt = cartCount(), gt = goodsTotal(), below = gt < COUPON_MIN_SUBTOTAL;
+  const phoneOk = couponPhoneValid();
+  let note = '', noteCls = '';
+  if(!cnt){ note = '상품을 담으면 할인 쿠폰을 쓸 수 있어요.'; noteCls = 'warn'; }
+  else if(below){ note = '상품 합계 3만 원 이상부터 쓸 수 있어요' + (gt > 0 ? ' (' + won(COUPON_MIN_SUBTOTAL - gt) + ' 더 담으면 돼요)' : ''); noteCls = 'warn'; }
+  else if(!phoneOk){ note = '연락처를 먼저 입력하면 사용 가능한 쿠폰을 확인할 수 있어요.'; noteCls = 'need'; }
+  else if(couponState.status === 'loading'){ note = '사용 가능한 쿠폰을 확인하고 있어요…'; }
+  else if(couponState.status === 'error'){ note = couponState.message || '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; noteCls = 'err'; }
+  let noticeHtml = '';
+  if(note){
+    noticeHtml = '<div class="cq-notice ' + noteCls + '">' + couponEsc(note) + '</div>';
+    if(!phoneOk && cnt && !below) noticeHtml += '<button type="button" class="cq-jump" onclick="couponJumpPhone()">연락처 입력하러 가기 ↓</button>';
   }
-  else { msg = '연락처를 입력하면 쿠폰 사용 가능 여부를 바로 확인해 드려요.'; }
-  if(st){ st.textContent = msg; st.className = 'cp-status' + (cls ? ' ' + cls : ''); }
+  notice.innerHTML = noticeHtml;
+  notice.style.display = note ? '' : 'none';
+  const canUse = cnt > 0 && phoneOk && couponState.status === 'ready' && !below;
+  const cards = couponModalCards();
+  const selectedId = (couponState.want && couponState.kind) ? couponState.kind : '';
+  cardsEl.innerHTML = cards.map(function(c){
+    const def = couponDef(c.id) || {};
+    const on = !!selectedId && selectedId === c.id;
+    const clickable = c.eligible && canUse;
+    const badge = on ? '적용 중' : (c.eligible ? '' : (c.badge || ''));
+    const cls = 'cq-card' + (on ? ' on' : (clickable ? '' : ' off'));
+    return '<button type="button" class="' + cls + '" id="cq_card_' + c.id + '" data-kind="' + c.id + '"'
+      + (clickable ? ' onclick="selectCoupon(\'' + c.id + '\')"' : ' disabled aria-disabled="true"')
+      + '>'
+      + '<span class="cq-radio" aria-hidden="true"></span>'
+      + '<span class="cq-main"><span class="cq-top"><b class="cq-name">' + couponEsc(c.label || def.label) + '</b>'
+      + (badge ? '<span class="cq-badge">' + couponEsc(badge) + '</span>' : '')
+      + '</span><span class="cq-cond">' + couponEsc(def.cond || '') + '</span></span>'
+      + '<span class="cq-amt">' + won(Math.round(Number(c.amount) || def.amount || 0)) + '</span>'
+      + '</button>';
+  }).join('');
+  if(noneBtn){
+    const noneOn = !couponState.want;
+    noneBtn.className = 'cq-none' + (noneOn ? ' on' : '') + (cnt > 0 ? '' : ' off');
+    noneBtn.disabled = !(cnt > 0);
+  }
+}
+function openCouponModal(){
+  if(!cartCount()){ toast('🧺 상품을 먼저 담아 주세요'); return; }
+  couponState.modalOpen = true;
+  const m = document.getElementById('cmodal');
+  if(m){ m.classList.add('on'); m.setAttribute('aria-hidden','false'); }
+  document.body.style.overflow = 'hidden';
+  renderCouponModal();
+  const body = m ? m.querySelector('.mbody') : null; if(body) body.scrollTop = 0;
+  /* 연락처가 이미 있고 아직 확인 전이면 팝업을 열 때 바로 확인 */
+  if(couponPhoneValid() && couponState.status !== 'ready' && couponState.status !== 'loading') couponScheduleCheck(50);
+}
+function closeCouponModal(){
+  couponState.modalOpen = false;
+  const m = document.getElementById('cmodal');
+  if(m){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); }
+  const anyOpen = ['modal','dmodal','pick','pmodal'].some(function(id){ const el = document.getElementById(id); return !!el && el.classList.contains('on'); });
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
+function couponJumpPhone(){
+  closeCouponModal();
+  const el = document.getElementById('f_phone');
+  if(el){ try{ el.scrollIntoView({ block:'center', behavior:'smooth' }); el.focus(); }catch(e){ try{ el.focus(); }catch(e2){} } }
+}
+function selectCoupon(kind){
+  if(!kind){
+    couponState.want = false; couponState.kind = ''; couponState.amount = 0; couponState.label = '';
+    closeCouponModal(); renderCart(); return;
+  }
+  const c = couponCardOf(String(kind));
+  if(!c || !c.eligible) return;
+  if(!cartCount() || couponBelowMin() || couponState.status !== 'ready') return;
+  couponState.want = true; couponState.owned = false;
+  couponState.kind = c.id; couponState.amount = Math.round(Number(c.amount) || 0); couponState.label = String(c.label || '');
+  closeCouponModal();
+  renderCart();
+  toast('🎟️ ' + couponState.label + ' (−' + won(couponState.amount) + ') 적용됐어요');
 }
 function couponCartHint(n, gt, cd){
   if(!n || cd || currentModalStep !== 'cart') return '';
-  if(gt < COUPON_MIN_SUBTOTAL) return `<div class="shipstat cp">🎟️ ${won(COUPON_MIN_SUBTOTAL - gt)} 더 담으면 할인 쿠폰 적용 가능 (주문서에서 연락처 입력 후 적용)</div>`;
-  return `<div class="shipstat cp">🎟️ 할인 쿠폰 — 주문서에서 연락처를 입력하면 사용 가능 여부를 확인해 드려요</div>`;
+  if(gt < COUPON_MIN_SUBTOTAL) return `<div class="shipstat cp">🎟️ ${won(COUPON_MIN_SUBTOTAL - gt)} 더 담으면 할인 쿠폰 적용 가능 (주문서에서 선택)</div>`;
+  return `<div class="shipstat cp">🎟️ 할인 쿠폰 — 주문서에서 연락처를 입력하고 쿠폰을 선택할 수 있어요</div>`;
 }
 
 function itemInfo(key){
@@ -1939,18 +2095,22 @@ function renderCart(){
     ${couponCartHint(n, gt, cd)}
     ${savedBadgeHtml(disc, shipInfo, jejuNow, cd)}
     <div class="row grand"><span>총 결제금액</span><span>${won(totalNow)}</span></div>`;
-  document.getElementById('d_goods').textContent = won(gross);
-  const dDiscRow = document.getElementById('d_disc_row');
-  if(dDiscRow){ dDiscRow.style.display = disc ? '' : 'none'; document.getElementById('d_disc').textContent = '−' + won(disc); }
-  const dCouponRow = document.getElementById('d_coupon_row');
-  if(dCouponRow){ dCouponRow.style.display = cd ? '' : 'none'; const dc = document.getElementById('d_coupon'); if(dc) dc.textContent = '−' + won(cd); }
-  const dShip = document.getElementById('d_ship');
-  if(dShip) dShip.innerHTML = n ? shipPriceHtml(shipInfo, sf) : '—';
-  const dShipTag = document.getElementById('d_ship_tag');
-  if(dShipTag) dShipTag.innerHTML = n ? shipTagRowHtml(shipInfo) : '';
-  const dSaved = document.getElementById('d_saved');
-  if(dSaved) dSaved.innerHTML = n ? savedBadgeHtml(disc, shipInfo, jejuNow, cd) : '';
-  document.getElementById('d_total').textContent = won(totalNow);
+  /* v19: 완료 화면(#step2)에 떠 있는 동안에는 비동기 쿠폰 재확인으로 renderCart가 다시 돌아도
+     완료 영수증(d_goods/d_coupon_row/d_total…)을 덮어쓰지 않는다 (완료 화면은 showDone 스냅샷) */
+  if(currentModalStep !== 'step2'){
+    document.getElementById('d_goods').textContent = won(gross);
+    const dDiscRow = document.getElementById('d_disc_row');
+    if(dDiscRow){ dDiscRow.style.display = disc ? '' : 'none'; document.getElementById('d_disc').textContent = '−' + won(disc); }
+    const dCouponRow = document.getElementById('d_coupon_row');
+    if(dCouponRow){ dCouponRow.style.display = cd ? '' : 'none'; const dc = document.getElementById('d_coupon'); if(dc) dc.textContent = '−' + won(cd); }
+    const dShip = document.getElementById('d_ship');
+    if(dShip) dShip.innerHTML = n ? shipPriceHtml(shipInfo, sf) : '—';
+    const dShipTag = document.getElementById('d_ship_tag');
+    if(dShipTag) dShipTag.innerHTML = n ? shipTagRowHtml(shipInfo) : '';
+    const dSaved = document.getElementById('d_saved');
+    if(dSaved) dSaved.innerHTML = n ? savedBadgeHtml(disc, shipInfo, jejuNow, cd) : '';
+    document.getElementById('d_total').textContent = won(totalNow);
+  }
   try{ renderRowUI(); }catch(e){}
   saveCartSession();
 }
@@ -2417,7 +2577,19 @@ function showStep(which){
   document.getElementById('stepLookup').style.display = which === 'lookup' ? '' : 'none';
   const tt = document.getElementById('mtitle_txt'); if(tt) tt.textContent = MODAL_TITLES[which] || MODAL_TITLES.step1;
   const showCart = which === 'cart' || which === 'step1';
-  ['cartlist','tottop'].forEach(id=>{ const el = document.getElementById(id); if(el) el.style.display = showCart ? '' : 'none'; });
+  ['cartlist'].forEach(id=>{ const el = document.getElementById(id); if(el) el.style.display = showCart ? '' : 'none'; });
+  /* v19: #tottop(할인 내역·총 결제금액)을 step1 주문서에서는 '🎟️ 할인 쿠폰 선택' 바로 아래에, 장바구니함에서는 상품 목록 아래에 놓는다 */
+  const ttEl = document.getElementById('tottop');
+  if(ttEl){
+    ttEl.style.display = showCart ? '' : 'none';
+    const couponWrapEl = document.getElementById('coupon_pick_wrap');
+    const listEl = document.getElementById('cartlist');
+    if(which === 'step1' && couponWrapEl && couponWrapEl.parentNode){
+      if(couponWrapEl.nextElementSibling !== ttEl) couponWrapEl.parentNode.insertBefore(ttEl, couponWrapEl.nextSibling);
+    } else if(listEl && listEl.parentNode){
+      if(listEl.nextElementSibling !== ttEl) listEl.parentNode.insertBefore(ttEl, listEl.nextSibling);
+    }
+  }
   ['carttools','cartactions'].forEach(id=>{ const el = document.getElementById(id); if(el) el.style.display = which === 'cart' ? '' : 'none'; });
   scrollModalTop();
 }
@@ -3499,7 +3671,7 @@ function orderPayload(){
     receipt: r, receiptValue: r==='none' ? '' : document.getElementById('f_receipt_val').value.trim(),
     memo: document.getElementById('f_memo').value.trim(),
     items, qty: cartCount(), summary: '', goodsRegular: gross, setDiscount: disc, goodsTotal: gt,
-    useCoupon: cd > 0, couponDiscount: cd,
+    useCoupon: cd > 0, couponDiscount: cd, couponKind: (cd > 0 ? (couponState.kind || '') : ''),
     freeShipping: freeShipEligible(), shipping: sf, total: gt - cd + sf,
     orderedAt: new Date().toISOString()
   };
@@ -3695,10 +3867,11 @@ async function confirmOrder(){
     err.textContent = '⚠️ ' + (res.message || '주문이 접수되지 않았어요. 내용을 확인한 뒤 다시 시도해 주세요.');
     err.style.display = 'block';
     if(res.error === 'coupon_used' || res.error === 'coupon_not_eligible' || res.error === 'coupon_min'){
-      couponState.eligible = false; couponState.owned = false; couponState.want = false; couponState.amount = 0; couponState.label = '';
+      couponState.owned = false; couponState.want = false; couponState.kind = ''; couponState.amount = 0; couponState.label = '';
       couponState.reason = (res.error === 'coupon_used') ? 'already_used' : '';
-      couponState.status = (res.error === 'coupon_used') ? 'ineligible' : 'idle';
-      const cel = document.getElementById('f_coupon'); if(cel) cel.checked = false;
+      couponState.coupons = []; couponState.cardsPhone = '';
+      couponState.status = couponPhoneValid() ? 'loading' : 'idle';
+      if(couponPhoneValid()) couponScheduleCheck(80);
     }
     try{ renderCart(); }catch(e){}
     try{ err.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){}
@@ -3706,9 +3879,10 @@ async function confirmOrder(){
   }
   if((res.state === 'ok' || res.state === 'sent') && o.couponDiscount > 0){
     /* 접수된 주문에 쓴 쿠폰은 새 주문에 다시 적용되지 않게 비운다 (완료 화면은 o 값으로 다시 그린다) */
-    couponState.want = false; couponState.eligible = false; couponState.owned = false; couponState.status = 'idle'; couponState.phone = ''; couponState.amount = 0; couponState.label = '';
-    const cel = document.getElementById('f_coupon'); if(cel) cel.checked = false;
-    if(res.state === 'ok'){ couponState.phone = couponDigits(); couponState.status = 'ineligible'; couponState.reason = 'already_used'; }
+    couponState.want = false; couponState.owned = false; couponState.kind = ''; couponState.phone = ''; couponState.amount = 0; couponState.label = '';
+    couponState.coupons = []; couponState.cardsPhone = '';
+    couponState.status = couponPhoneValid() ? 'loading' : 'idle';
+    if(res.state === 'ok' && couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
     try{ renderCart(); }catch(e){}
   }
   o.emailStatus = res.emailStatus || '';
@@ -3761,7 +3935,7 @@ async function submitUpdate(){
   lastOrder = o;
   editingOrder = null; editingAuth = null;
   couponReset();
-  if(o.couponDiscount > 0){ couponState.phone = couponDigits(); couponState.status = 'ineligible'; couponState.reason = 'already_used'; }
+  if(o.couponDiscount > 0 && couponPhoneValid()){ couponState.status = 'loading'; couponScheduleCheck(120); }
   document.getElementById('editbar').style.display = 'none';
   applyOrderLock();
   cart = {};
@@ -3953,6 +4127,7 @@ document.addEventListener('keydown', function(e){
   if(e.defaultPrevented || e.isComposing) return;
   const isOn = id => { const el = document.getElementById(id); return !!el && el.classList.contains('on'); };
   if(isOn('pmodal')){ e.preventDefault(); closePolicy(); return; }
+  if(isOn('cmodal')){ e.preventDefault(); closeCouponModal(); return; }
   if(isOn('pick')){ e.preventDefault(); closePicker(); return; }
   if(isOn('dmodal')){ e.preventDefault(); closeDetail(); return; }
   if(isOn('modal')){ e.preventDefault(); closeModal(); return; }
