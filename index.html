@@ -531,6 +531,8 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .revcard .rvinsta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#be185d;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;padding:3px 9px;text-decoration:none}
 .revcard .rvinsta:active{background:#fce7f3}
 .revempty{font-size:12.5px;color:var(--muted);background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:12px;text-align:center;line-height:1.6}
+.revcoup{margin:0 0 9px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#5b3a12;font-weight:600}
+.revcoup b{color:var(--amber-dark);font-weight:800}
 /* 상품·세트 상세 팝업 안 제품별 후기 (2026-12-20) — 후기가 있을 때만 표시 */
 .dreviews{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);padding:9px 9px 10px}
 .dreviews[hidden]{display:none}
@@ -803,6 +805,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div class="nline2">
       <span>⏳ 선주문 후 제작 · 발송 2~3주 · 한정 수량 조기 마감</span>
       <span>🎟️ <b>5,000원 쿠폰</b> · 12차 전원 · 상품 합계 <span class="nw">3만 원 이상</span> · 세트 할인 중복</span>
+      <span>⭐ <b>후기 작성</b> 시 다음 회차 <span class="nw">3,000원</span> 후기 쿠폰 · 같은 번호 자동 적용</span>
       <details class="nmore"><summary>배송비 기준 ▾</summary>
         <span class="shipnote">🎁 <b>세트 3종</b>은 <b><span class="nw">5,000원</span> 할인 + 무료배송</b>(제주 +<span class="nw">3,000원</span>) · <b>단품만</b> 담으면 <b>2개 이상 &amp; 상품 합계 <span class="nw">120,000원</span> 이상</b>일 때 무료배송 (그 외 <span class="nw">5,000원</span> · 제주 <span class="nw">8,000원</span>)</span>
       </details>
@@ -844,6 +847,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       <h2 id="reviews_h">⭐ 고객 후기</h2>
       <span class="secsub">실제 구매자 후기 · 사장님 확인 후 공개</span>
     </div>
+    <div class="revcoup" id="revcoupnote">⭐ 후기를 남기면 <b>사장님 확인 후 공개</b>되고, 다음 회차(13차~)에 <b>같은 전화번호</b>로 주문서 연락처를 입력하면 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).</div>
     <div id="reviewlist" class="revlist"><div class="revempty">고객 후기를 불러오는 중…</div></div>
   </section>
 
@@ -853,8 +857,8 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div class="card" style="padding:18px;font-size:14.5px;line-height:1.8;color:var(--text2)">
       <div style="margin-bottom:9px">📦 <b>배송</b> — CJ대한통운. <b>세트가 포함되면 무료배송</b>(제주 +<span class="nw">3,000원</span>), <b>단품만</b> 담았을 때는 <b>총 수량 2개 이상 &amp; 상품 합계 <span class="nw">120,000원</span> 이상</b>이면 무료배송입니다(그 외 <span class="nw">5,000원</span> · 제주 <span class="nw">8,000원</span>). 선주문 후 제작으로 출고까지 2~3주 걸립니다.</div>
       <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 단순 변심은 <b>선불 택배</b>(배송비 고객 부담), 제품 불량·파손·오배송은 <b>착불 택배</b>(왕복 배송비 준크래프트 부담)로 보내 주세요. 반송지: 경기도 안양시 동안구 경수대로544번길 32 (호계동, 진우아파트). 상세 반송지(호수)는 <b>내 주문 조회 → 반품·교환 요청</b>에서 안내해 드립니다.</div>
-      <div style="margin-bottom:9px">🎟️ <b>5,000원 할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 적용). 회차별 쿠폰 조건은 주문서에 표시됩니다.</div>
-      <div style="margin-bottom:9px">⭐ <b>고객 후기</b> — <b>배송완료</b> 주문을 내 주문 조회에서 확인하고 <b>⭐ 후기 쓰기</b>(후기·사진 최대 3장·인스타 링크)로 남기면 <b>사장님 확인 후 홈페이지에 공개</b>되고, 다음 회차(13차~) <b>3,000원 후기 쿠폰</b>이 지급됩니다.</div>
+      <div style="margin-bottom:9px">🎟️ <b>할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 적용). 13차부터는 첫구매 <span class="nw">5,000원</span> 쿠폰·후기 작성자는 <span class="nw">3,000원</span> 후기 쿠폰이 자동 적용됩니다. 회차별 쿠폰 조건은 주문서에 표시됩니다.</div>
+      <div style="margin-bottom:9px">⭐ <b>고객 후기</b> — <b>배송완료</b> 주문을 내 주문 조회에서 확인하고 <b>⭐ 후기 쓰기</b>(후기·사진 최대 3장·인스타 링크)로 남기면 <b>사장님 확인 후 홈페이지에 공개</b>되고, 다음 회차(13차~)에 <b>같은 전화번호</b>로 주문서 연락처를 입력하면 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).</div>
       <div style="margin-bottom:9px">🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
       <div style="background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;color:#6b4a22"><b>⚖️ 주문제작 청약철회 안내</b> — 입금 확인 후 제작 착수 시 단순 변심 취소 제한 · 불량·파손·오배송은 착불 교환/환불</div>
     </div>
@@ -927,7 +931,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       주문이 바로 접수되고 입금 계좌가 나옵니다 — <b>계좌이체</b>로 입금해 주세요.
     </div>
     <div id="stepLookup" style="display:none">
-      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.<br>📦 <b>배송완료</b> 주문은 <b>⭐ 후기 쓰기</b>로 후기·사진(최대 3장)·인스타 링크를 남길 수 있어요 — 사장님 확인 후 홈페이지에 공개되고 <b>다음 회차 3,000원 후기 쿠폰</b>이 지급됩니다.</div>
+      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.<br>📦 <b>배송완료</b> 주문은 <b>⭐ 후기 쓰기</b>로 후기·사진(최대 3장)·인스타 링크를 남길 수 있어요 — 사장님 확인 후 홈페이지에 공개되고, 다음 회차(13차~)에 같은 전화번호로 주문서 연락처를 입력하면 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).</div>
       <div class="order">
         <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
         <div class="f"><label>연락처 (하이픈 없이 숫자만 쳐도 돼요)</label><input id="l_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="off"><div class="phone-hint" id="l_phone_hint"></div></div>
@@ -961,11 +965,11 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f">
             <div class="coupon-box" id="coupon_box">
-              <div class="cp-head"><span>🎟️</span><b>5,000원 할인 쿠폰</b><span class="cp-pill">3만 원 이상</span></div>
-              <div class="cp-terms">세트 할인 중복 가능 · 1인 1회<br><span class="cp-sub">12차 전원 5,000원 · 13차부터 첫구매 전용</span></div>
+              <div class="cp-head"><span>🎟️</span><b>할인 쿠폰</b><span class="cp-pill">3만 원 이상</span></div>
+              <div class="cp-terms">세트 할인 중복 가능 · 1인 1회<br><span class="cp-sub">12차 전원 5,000원 · 13차부터는 첫구매 5,000원 / 후기 작성자는 3,000원 쿠폰 자동 적용</span></div>
               <label class="cp-check" for="f_coupon" id="cp_check_label">
                 <input type="checkbox" id="f_coupon" onchange="onCouponToggle()">
-                <span id="f_coupon_label">5,000원 할인 쿠폰 사용</span>
+                <span id="f_coupon_label">할인 쿠폰 사용</span>
               </label>
               <div class="cp-status" id="f_coupon_status" aria-live="polite"></div>
             </div>
@@ -1501,18 +1505,19 @@ const won = n => (n == null ? 0 : n).toLocaleString('ko-KR') + '원';
 const SHIP = 5000, SHIP_JEJU = 8000, SHIP_JEJU_FREE = 3000;
 const FREE_SHIP_MIN = 120000, FREE_SHIP_QTY = 2;
 
-/* ============ 🎟️ 5,000원 할인 쿠폰 ============ */
-const COUPON_AMOUNT = 5000, COUPON_MIN_SUBTOTAL = 30000;
-const couponState = { want:false, owned:false, eligible:false, phone:'', status:'idle', label:'', reason:'', message:'', reqId:0, timer:null };
+/* ============ 🎟️ 할인 쿠폰 — 회차 5,000원 / 후기 3,000원 (coupon_check 응답의 amount·label 동적 사용) ============ */
+const COUPON_MIN_SUBTOTAL = 30000;
+const couponState = { want:false, owned:false, eligible:false, phone:'', status:'idle', label:'', reason:'', message:'', amount:0, reqId:0, timer:null };
 function couponDigits(){ const el = document.getElementById('f_phone'); return digitsOnly(el ? el.value : ''); }
 function couponPhoneValid(){ const el = document.getElementById('f_phone'); return !!el && isValidPhone(el.value.trim()); }
 function couponBelowMin(){ return goodsTotal() < COUPON_MIN_SUBTOTAL; }
 function couponOkState(){ return !!(couponState.eligible || couponState.owned); }
+function couponAmountNow(){ const a = Number(couponState.amount); return (isFinite(a) && a > 0) ? Math.round(a) : 0; }
 function couponDiscount(){
   if(!couponState.want || !cartCount()) return 0;
   if(couponBelowMin()) return 0;
   if(!couponOkState()) return 0;
-  return COUPON_AMOUNT;
+  return couponAmountNow();
 }
 function onCouponToggle(){
   const el = document.getElementById('f_coupon');
@@ -1523,7 +1528,7 @@ function couponReset(){
   clearTimeout(couponState.timer);
   couponState.reqId++;
   couponState.want = false; couponState.owned = false; couponState.eligible = false;
-  couponState.phone = ''; couponState.status = 'idle'; couponState.label = ''; couponState.reason = ''; couponState.message = '';
+  couponState.phone = ''; couponState.status = 'idle'; couponState.label = ''; couponState.reason = ''; couponState.message = ''; couponState.amount = 0;
   const el = document.getElementById('f_coupon'); if(el) el.checked = false;
 }
 function couponInitForEdit(o){
@@ -1533,7 +1538,10 @@ function couponInitForEdit(o){
   couponState.owned = cd > 0;
   couponState.want = couponState.owned;
   couponState.eligible = false;
-  couponState.label = ''; couponState.reason = ''; couponState.message = '';
+  couponState.amount = couponState.owned ? cd : 0;
+  /* 보유 쿠폰 수정: 후기 쿠폰은 3,000원 고정이라 금액으로 종류를 표시한다 */
+  couponState.label = (couponState.owned && cd === 3000) ? '후기 3,000원 쿠폰' : '';
+  couponState.reason = ''; couponState.message = '';
   couponState.phone = couponDigits();
   couponState.status = couponState.owned ? 'owned' : 'idle';
   const el = document.getElementById('f_coupon'); if(el) el.checked = couponState.owned;
@@ -1569,6 +1577,7 @@ async function couponFetchCheck(d){
     couponState.eligible = !!j.eligible;
     couponState.label = String(j.label || '');
     couponState.reason = String(j.reason || '');
+    couponState.amount = j.eligible ? Math.max(0, Math.round(Number(j.amount) || 0)) : 0;
     couponState.status = j.eligible ? 'eligible' : 'ineligible';
     if(!j.eligible){ couponState.want = false; const el = document.getElementById('f_coupon'); if(el) el.checked = false; }
   }
@@ -1581,6 +1590,7 @@ function couponOnPhoneChange(){
   const had = couponState.want;
   couponState.phone = d;
   couponState.eligible = false; couponState.label = ''; couponState.reason = ''; couponState.message = '';
+  if(!couponState.owned) couponState.amount = 0;
   clearTimeout(couponState.timer);
   if(!couponState.owned) couponState.want = false;
   if(couponPhoneValid()){
@@ -1609,18 +1619,21 @@ function renderCouponBox(){
   const enable = cnt > 0 && !below && ok;
   el.disabled = !enable;
   if(wrap) wrap.classList.toggle('off', !enable);
-  if(lb) lb.textContent = (couponState.want && ok && !below) ? '5,000원 할인 쿠폰 적용됨' : '5,000원 할인 쿠폰 사용';
+  const amt = couponAmountNow();
+  const isRevCoupon = String(couponState.label || '').indexOf('후기 ') === 0;
+  const cShort = (isRevCoupon ? (amt ? won(amt) + ' ' : '') + '후기 쿠폰' : (amt ? won(amt) + ' ' : '') + '할인 쿠폰');
+  if(lb) lb.textContent = (couponState.want && ok && !below) ? cShort + ' 적용됨' : cShort + ' 사용';
   box.classList.toggle('below', below);
   box.classList.toggle('on', couponDiscount() > 0);
   let msg = '', cls = '';
-  if(!cnt){ msg = '상품을 담으면 5,000원 할인 쿠폰을 쓸 수 있어요.'; }
-  else if(below){ msg = '🎟️ ' + won(COUPON_MIN_SUBTOTAL - gt) + ' 더 담으면 5,000원 쿠폰 적용 가능'; cls = 'near'; }
+  if(!cnt){ msg = '상품을 담으면 할인 쿠폰을 쓸 수 있어요.'; }
+  else if(below){ msg = '🎟️ ' + won(COUPON_MIN_SUBTOTAL - gt) + ' 더 담으면 ' + (amt ? won(amt) + ' ' : '') + '쿠폰 적용 가능'; cls = 'near'; }
   else if(couponState.status === 'loading'){ msg = '쿠폰 사용 가능 여부를 확인하고 있어요…'; }
   else if(couponState.status === 'error'){ msg = couponState.message || '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; cls = 'no'; }
   else if(ok){
-    if(couponState.want){ msg = '✅ ' + (couponState.owned ? '이 주문에 적용된 5,000원 쿠폰 할인이 적용됐어요.' : '쿠폰 적용됨 — ' + (couponState.label || '5,000원 할인 쿠폰') + ' (−' + won(COUPON_AMOUNT) + ')'); cls = 'ok'; }
-    else if(couponState.owned){ msg = '이 주문에 적용했던 쿠폰이에요 — 체크하면 계속 5,000원 할인이 적용돼요.'; }
-    else { msg = '✅ 사용 가능 — ' + (couponState.label || '5,000원 할인 쿠폰') + ' (체크하면 5,000원 할인)'; cls = 'ok'; }
+    if(couponState.want){ msg = '✅ ' + (couponState.owned ? '이 주문에 적용된 ' + won(amt) + ' 쿠폰 할인이 적용됐어요.' : '쿠폰 적용됨 — ' + (couponState.label || '할인 쿠폰') + ' (−' + won(amt) + ')'); cls = 'ok'; }
+    else if(couponState.owned){ msg = '이 주문에 적용했던 쿠폰이에요 — 체크하면 계속 ' + won(amt) + ' 할인이 적용돼요.'; }
+    else { msg = '✅ 사용 가능 — ' + (couponState.label || '할인 쿠폰') + ' (체크하면 ' + won(amt) + ' 할인)'; cls = 'ok'; }
   }
   else if(couponState.status === 'ineligible'){
     msg = couponState.reason === 'not_first_buyer' ? '이전 회차 구매 이력이 있어 첫구매 쿠폰 대상이 아니에요.' : '이미 사용한 쿠폰이에요 (전화번호당 1회).';
@@ -1631,8 +1644,8 @@ function renderCouponBox(){
 }
 function couponCartHint(n, gt, cd){
   if(!n || cd || currentModalStep !== 'cart') return '';
-  if(gt < COUPON_MIN_SUBTOTAL) return `<div class="shipstat cp">🎟️ ${won(COUPON_MIN_SUBTOTAL - gt)} 더 담으면 5,000원 쿠폰 적용 가능 (주문서에서 연락처 입력 후 적용)</div>`;
-  return `<div class="shipstat cp">🎟️ 5,000원 할인 쿠폰 — 주문서에서 연락처를 입력하면 사용 가능 여부를 확인해 드려요</div>`;
+  if(gt < COUPON_MIN_SUBTOTAL) return `<div class="shipstat cp">🎟️ ${won(COUPON_MIN_SUBTOTAL - gt)} 더 담으면 할인 쿠폰 적용 가능 (주문서에서 연락처 입력 후 적용)</div>`;
+  return `<div class="shipstat cp">🎟️ 할인 쿠폰 — 주문서에서 연락처를 입력하면 사용 가능 여부를 확인해 드려요</div>`;
 }
 
 function itemInfo(key){
@@ -2906,13 +2919,8 @@ function lookupSavings(o){
   let shipDisc = 0;
   if(jeju && ship === SHIP_JEJU_FREE) shipDisc = SHIP_JEJU - SHIP_JEJU_FREE;
   else if(!jeju && ship === 0) shipDisc = SHIP;
-  /* 쿠폰 할인 — 서버가 준 U열 값(homeObj_.couponDiscount) 우선, 없으면 상품금액+배송비−총결제금액으로 역산 */
-  let couponDisc = Number(o.couponDiscount) || 0;
-  if(!couponDisc){
-    const diff = goods + ship - (Number(o.total) || 0);
-    if(diff === COUPON_AMOUNT) couponDisc = COUPON_AMOUNT;
-  }
-  if(couponDisc !== COUPON_AMOUNT) couponDisc = 0;
+  /* 쿠폰 할인 — 서버 U열에 기록된 실제 쿠폰 할인액(homeObj_.couponDiscount: 3,000원 또는 5,000원)을 그대로 표시 */
+  const couponDisc = Math.max(0, Math.round(Number(o.couponDiscount) || 0));
   const info = { base, disc: shipDisc, tag: jeju ? '기본 배송비 할인' : '무료배송 할인' };
   return { goods, ship, jeju, gross, setDisc, couponDisc, info };
 }
@@ -2964,15 +2972,26 @@ function homeCardHtml(o, i){
   } else if(o.cancelled){
     html += `<div class="lnote">취소된 주문이에요.</div>`;
   }
-  /* ⭐ 고객 후기 — 배송완료 12차 주문만 작성 가능(주문번호당 1회) */
+  /* ⭐ 고객 후기 — 배송완료 12차 주문만 작성 가능(주문번호당 1회). v15: couponStatus 연동 안내 */
   if(!o.old && o.shipped && !o.cancelled){
     if(o.reviewed){
       const rst = String(o.reviewStatus || '승인 대기');
-      html += `<div class="lnote revdone">⭐ <b>후기 ${escHtml(rst)}</b> — ${rst === '공개' ? '홈페이지에 공개되었어요.' : '사장님 확인 후 홈페이지에 공개되고, 다음 회차 3,000원 후기 쿠폰이 활성화돼요.'}</div>`;
+      const cs = String(o.couponStatus || '');
+      let rnote;
+      if(rst !== '공개'){
+        rnote = '사장님 확인 후 홈페이지에 공개되고, 공개되면 다음 회차(13차~)에 같은 전화번호로 주문서 연락처를 입력하면 3,000원 후기 쿠폰이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).';
+      } else if(cs === '사용' || cs === '사용완료'){
+        rnote = '홈페이지에 공개되었어요. 3,000원 후기 쿠폰은 사용 완료됐어요.';
+      } else if(cs === '사용가능'){
+        rnote = '홈페이지에 공개되었어요. 다음 회차(13차~)에 같은 전화번호로 주문서 연락처를 입력하면 3,000원 후기 쿠폰이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).';
+      } else {
+        rnote = '홈페이지에 공개되었어요. 사장님 확인 후 쿠폰이 활성화되면 다음 회차(13차~)에 같은 전화번호로 주문서 연락처를 입력할 때 3,000원 후기 쿠폰이 자동 적용돼요.';
+      }
+      html += `<div class="lnote revdone">⭐ <b>후기 ${escHtml(rst)}</b> — ${escHtml(rnote)}</div>`;
     } else if(reviewOpen && reviewOpen.i === i){
       html += reviewFormHtml(i);
     } else {
-      html += `<div class="lact"><button type="button" class="btn rev" onclick="openReviewForm(${i})">⭐ 후기 쓰기</button></div><div class="lnote">사진·한 줄 후기를 남기면 사장님 확인 후 홈페이지에 공개되고 <b>다음 회차 3,000원 후기 쿠폰</b>이 지급돼요.</div>`;
+      html += `<div class="lact"><button type="button" class="btn rev" onclick="openReviewForm(${i})">⭐ 후기 쓰기</button></div><div class="lnote">사진·한 줄 후기를 남기면 사장님 확인 후 홈페이지에 공개되고, 다음 회차(13차~)에 같은 전화번호로 주문서 연락처를 입력하면 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상).</div>`;
     }
   }
   if(reqOpen && reqOpen.i === i) html += reqFormHtml(i, reqOpen.kind);
@@ -3007,7 +3026,7 @@ function reviewFormHtml(i){
     <label>인스타그램 링크 <span style="font-weight:700">(선택)</span></label>
     <input id="rv_insta_${i}" type="url" inputmode="url" maxlength="${REVIEW_INSTA_MAX}" placeholder="https://www.instagram.com/p/..." value="${escHtml(d.insta || '')}" oninput="reviewDraftInput('insta', this.value)" onblur="normalizeReviewInsta(${i})">
     <div class="rvhint">인스타에 후기를 올리셨다면 게시물 링크를 붙여 주세요. 사장님 확인 후 홈페이지에 '인스타 후기 보기' 버튼으로 연결돼요.</div>
-    <div class="rvnotice">🔒 후기는 <b>사장님 확인 후 공개</b>돼요. 승인되면 <b>다음 회차(13차~) 3,000원 후기 쿠폰</b>이 <b>사용가능</b>으로 활성화돼요. 공개될 때 이름은 <b>허*</b>처럼 마스킹해서 표시돼요.</div>
+    <div class="rvnotice">🔒 후기는 <b>사장님 확인 후 공개</b>돼요. 공개되면 <b>다음 회차(13차~)</b>에 <b>같은 전화번호</b>로 주문서 연락처를 입력할 때 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상). 공개될 때 이름은 <b>허*</b>처럼 마스킹해서 표시돼요.</div>
     <div class="err2" id="rv_err_${i}"></div>
     <div class="lact">
       <button type="button" class="btn primary" id="rv_submit_${i}" onclick="submitReview(${i})">✅ 후기 제출</button>
@@ -3180,7 +3199,7 @@ async function submitReview(i){
   o.reviewStatus = j.status || '승인 대기';
   reviewOpen = null; reviewDraft = null;
   renderLookupResults();
-  toast('⭐ 후기가 접수되었어요! 사장님 확인 후 홈페이지에 공개돼요.');
+  toast('⭐ 후기가 접수되었어요! 사장님 확인 후 홈페이지에 공개되고, 다음 회차(13차~)에 같은 전화번호로 주문하면 3,000원 후기 쿠폰이 자동 적용돼요.');
 }
 function toggleReqForm(i, kind){
   reviewOpen = null; reviewDraft = null;
@@ -3622,7 +3641,7 @@ async function confirmOrder(){
     err.textContent = '⚠️ ' + (res.message || '주문이 접수되지 않았어요. 내용을 확인한 뒤 다시 시도해 주세요.');
     err.style.display = 'block';
     if(res.error === 'coupon_used' || res.error === 'coupon_not_eligible' || res.error === 'coupon_min'){
-      couponState.eligible = false; couponState.owned = false; couponState.want = false;
+      couponState.eligible = false; couponState.owned = false; couponState.want = false; couponState.amount = 0; couponState.label = '';
       couponState.reason = (res.error === 'coupon_used') ? 'already_used' : '';
       couponState.status = (res.error === 'coupon_used') ? 'ineligible' : 'idle';
       const cel = document.getElementById('f_coupon'); if(cel) cel.checked = false;
@@ -3633,7 +3652,7 @@ async function confirmOrder(){
   }
   if((res.state === 'ok' || res.state === 'sent') && o.couponDiscount > 0){
     /* 접수된 주문에 쓴 쿠폰은 새 주문에 다시 적용되지 않게 비운다 (완료 화면은 o 값으로 다시 그린다) */
-    couponState.want = false; couponState.eligible = false; couponState.owned = false; couponState.status = 'idle'; couponState.phone = '';
+    couponState.want = false; couponState.eligible = false; couponState.owned = false; couponState.status = 'idle'; couponState.phone = ''; couponState.amount = 0; couponState.label = '';
     const cel = document.getElementById('f_coupon'); if(cel) cel.checked = false;
     if(res.state === 'ok'){ couponState.phone = couponDigits(); couponState.status = 'ineligible'; couponState.reason = 'already_used'; }
     try{ renderCart(); }catch(e){}
@@ -3677,7 +3696,7 @@ async function submitUpdate(){
   }
   if(btn){ btn.disabled = false; btn.textContent = '💾 수정 저장'; }
   if(!j || !j.ok){
-    const map = { locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'5,000원 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
+    const map = { locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'할인 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
     err.textContent = (j && (map[j.error] || j.error)) || '수정 저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
     err.style.display = 'block';
     return;
@@ -4001,7 +4020,7 @@ function renderPublicReviews(list){
   box.textContent = '';
   if(!Array.isArray(list) || !list.length){
     const e = document.createElement('div'); e.className = 'revempty';
-    e.textContent = '아직 공개된 후기가 없어요. 배송완료 주문을 조회해 ⭐ 후기 쓰기로 첫 후기를 남겨 주세요!';
+    e.textContent = '아직 공개된 후기가 없어요. 배송완료 주문을 조회해 ⭐ 후기 쓰기로 첫 후기를 남겨 주세요! 후기가 공개되면 다음 회차(13차~)에 같은 전화번호로 주문할 때 3,000원 후기 쿠폰이 자동 적용돼요.';
     box.appendChild(e);
     return;
   }
