@@ -193,6 +193,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.04em}
 /* 토스트 */
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:70;background:rgba(24,24,27,.94);color:#fff;font-size:14px;font-weight:700;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 36px);text-align:center;line-height:1.5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* v22: 모달(주문서·쿠폰 선택 등)이 열려 있으면 토스트를 화면 맨 위로 띄워 360px 작은 화면에서 결제 내역(#tottop)을 가리지 않게 한다 */
+body:has(.modal-root.on) #toast{bottom:auto;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-12px)}
+body:has(.modal-root.on) #toast.on{transform:translate(-50%,0)}
 
 /* 모달 */
 .modal-root{position:fixed;inset:0;z-index:50;display:none}
@@ -994,7 +997,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
-          <div class="f"><label>이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
+          <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
             <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
           </div>
@@ -1154,7 +1157,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     </div>
     <div class="mbody">
       <div class="cq-notice" id="cmodal_notice" style="display:none"></div>
-      <div class="cq-cards" id="cmodal_cards"></div>
+      <div class="cq-cards" id="cmodal_cards" role="radiogroup" aria-label="할인 쿠폰 선택"></div>
       <button type="button" class="cq-none" id="cmodal_none" onclick="selectCoupon('')">적용 안 함</button>
     </div>
   </div>
@@ -1471,8 +1474,8 @@ let pickCtx = null, detailCtx = null;          // 기종별 수량 시트 · 상
 const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDyFS1qoVXrIR2IIMvzZWnG7sxlnzCDV8pA8W65mrs8UJpSjgoVHcOXlpJXr3Uck2G/exec';
 
 /* ============ 12차 판매 오픈·마감·품절 스위치 ============ */
-/* 오픈 전에는 장바구니 담기·금액 계산·미리보기·내 주문 조회/수정이 그대로 되고,
-   주문서 모달의 [✅ 주문 완료] 버튼만 잠근다. 오픈 시각이 지나면 자동으로 풀린다. */
+/* 오픈 전에는 장바구니 담기·금액 계산·미리보기·내 주문 조회는 그대로 되고,
+   주문서 모달의 [✅ 주문 완료]·[💾 수정 저장] 버튼을 잠근다(서버 closedGuard_ 와 같은 기준). 오픈 시각이 지나면 자동으로 풀린다. */
 const OPEN_AT = '2027-01-08T19:00:00+09:00';   // 2027.01.08(금) 19:00 오픈
 const SALE_CLOSED = false;                     // true = 전체 공구 마감(주문 완료 버튼 잠김)
 const SOLD_OUT_IDS = new Set();                // 품절로 막을 상품/세트 id (예: new Set(['snapguide', 'mini4']))
@@ -1516,17 +1519,17 @@ function applyOrderLock(){
   const btn = document.getElementById('order_main_btn');
   const note = document.getElementById('order_main_note');
   if(!btn || !note) return;
-  if(editingOrder){ btn.disabled = false; return; }   // 내 주문 수정 저장은 오픈 전에도 그대로
+  /* v22: 수정 저장(editingOrder)도 새 주문과 같은 잠금 기준을 쓴다 — 서버 update_ 의 closedGuard_ 와 일치 */
   const msg = orderLockMessage();
   if(msg){
     btn.disabled = true;
-    btn.textContent = SALE_CLOSED ? '🚫 공구 마감' : '✅ 주문 완료';
-    note.textContent = msg;
+    btn.textContent = editingOrder ? '💾 수정 저장' : (SALE_CLOSED ? '🚫 공구 마감' : '✅ 주문 완료');
+    note.textContent = msg + (editingOrder ? ' — 주문 수정도 오픈 후 가능합니다.' : '');
     note.classList.add('locknote');
   } else {
     btn.disabled = false;
-    btn.textContent = '✅ 주문 완료';
-    note.textContent = ORDER_NOTE_DEFAULT;
+    btn.textContent = editingOrder ? '💾 수정 저장' : '✅ 주문 완료';
+    note.textContent = editingOrder ? '수정 저장을 누르면 기존 접수번호의 주문이 바뀌고, 새 주문이 추가되지는 않아요.' : ORDER_NOTE_DEFAULT;
     note.classList.remove('locknote');
   }
 }
@@ -1562,7 +1565,7 @@ const COUPON_CARD_DEFS = [
   { id:'repeat', label:'재구매 감사 쿠폰', amount:5000, cond:'3만 원 이상 · 기존 고객 1회' },
   { id:'review', label:'후기 감사 쿠폰',   amount:3000, cond:'3만 원 이상 · 후기 작성 지급' }
 ];
-const couponState = { want:false, owned:false, kind:'', phone:'', status:'idle', coupons:[], cardsPhone:'', message:'', amount:0, label:'', reason:'', reqId:0, timer:null, modalOpen:false };
+const couponState = { want:false, owned:false, kind:'', phone:'', orderPhone:'', notifyPhoneChange:false, status:'idle', coupons:[], cardsPhone:'', message:'', amount:0, label:'', reason:'', reqId:0, timer:null, modalOpen:false };
 function couponEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function couponDigits(){ const el = document.getElementById('f_phone'); return digitsOnly(el ? el.value : ''); }
 function couponPhoneValid(){ const el = document.getElementById('f_phone'); return !!el && isValidPhone(el.value.trim()); }
@@ -1590,6 +1593,7 @@ function couponReset(){
   couponState.want = false; couponState.owned = false; couponState.kind = ''; couponState.phone = '';
   couponState.status = 'idle'; couponState.coupons = []; couponState.cardsPhone = ''; couponState.message = '';
   couponState.amount = 0; couponState.label = ''; couponState.reason = '';
+  couponState.orderPhone = ''; couponState.notifyPhoneChange = false;
   if(couponState.modalOpen) closeCouponModal();
 }
 function couponInitForEdit(o){
@@ -1604,6 +1608,8 @@ function couponInitForEdit(o){
   couponState.reason = ''; couponState.message = '';
   couponState.coupons = []; couponState.cardsPhone = '';
   couponState.phone = couponDigits();
+  couponState.orderPhone = couponState.owned ? couponState.phone : '';   /* v22: 이 주문에 적용된 쿠폰의 원래 연락처 */
+  couponState.notifyPhoneChange = false;
   couponState.status = couponState.owned ? 'ready' : 'idle';
   if(couponPhoneValid()){
     couponState.status = 'loading';
@@ -1624,8 +1630,12 @@ async function couponFetchCheck(d){
   const rid = ++couponState.reqId;
   couponState.status = 'loading'; couponState.message = '';
   renderCouponBox();
+  /* v22: 수정 모드에서는 이 주문번호를 함께 보내 그 주문이 이미 쓴 쿠폰 행을 서버가 제외하게 한다
+     (원래 주문 연락처일 때만 — 다른 번호로 바꾼 뒤에는 새 번호의 본래 자격으로 확인) */
+  const payload = { type:'coupon_check', phone:d };
+  if(editingOrder && editingOrder.orderNo && d === couponState.orderPhone) payload.orderId = editingOrder.orderNo;
   let j = null;
-  try{ j = await postJson({ type:'coupon_check', phone:d }); }catch(e){ j = null; }
+  try{ j = await postJson(payload); }catch(e){ j = null; }
   if(rid !== couponState.reqId) return;        /* 더 최신 요청이 있으면 무시 */
   if(couponDigits() !== d) return;            /* 그 사이 번호가 바뀌면 무시 */
   if(!j){ couponState.status = 'error'; couponState.message = '쿠폰 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; }
@@ -1643,16 +1653,32 @@ async function couponFetchCheck(d){
     }).filter(Boolean) : [];
     couponState.cardsPhone = d;
     couponState.status = 'ready';
-    /* 이미 고른 카드가 아직 유효한지 확인 — 아니면 자동 해제 / 수정 진입(owned)이면 보유 쿠폰 종류를 추정 */
+    /* 이미 고른 카드가 아직 유효한지 확인 — 아니면 자동 해제 */
     if(couponState.kind && !couponState.owned){
       const c = couponSelectedCard();
       if(!c || !c.eligible){ couponState.want = false; couponState.kind = ''; couponState.amount = 0; couponState.label = ''; }
-    } else if(couponState.owned && couponState.want && !couponState.kind){
-      if(couponAmountNow() === 3000) couponState.kind = 'review';
-      else { const f = couponCardOf('first'), r = couponCardOf('repeat');
-        if(f && f.eligible) couponState.kind = 'first'; else if(r && r.eligible) couponState.kind = 'repeat'; }
+    } else if(couponState.owned && couponState.want && d === couponState.orderPhone){
+      /* v22: 수정 모드 — 서버가 알려준 ownedCouponKind 로 지금 적용 중인 카드를 정확히 고른다 */
+      const ownedKind = String(j.ownedCouponKind || '');
+      let picked = null;
+      if(ownedKind === 'first' || ownedKind === 'repeat' || ownedKind === 'review') picked = couponCardOf(ownedKind);
+      if(!picked || !picked.eligible){
+        if(couponAmountNow() === 3000) picked = couponCardOf('review');
+        else { const f = couponCardOf('first'), r = couponCardOf('repeat'); picked = (f && f.eligible) ? f : ((r && r.eligible) ? r : null); }
+      }
+      if(picked && picked.eligible){
+        couponState.kind = picked.id;
+        couponState.label = String(picked.label || '');
+      }
     }
     if(couponState.want && !couponAppliedOk()) couponState.want = false;
+  }
+  /* v22: 수정 중 연락처를 바꿔 적용 중이던 쿠폰을 해제했으면 결과에 맞춰 안내 */
+  if(couponState.notifyPhoneChange && couponState.status === 'ready'){
+    couponState.notifyPhoneChange = false;
+    const none = couponEligibleCount() === 0;
+    const used = (couponState.coupons || []).some(function(c){ return c.reason === 'already_used' || c.badge === '사용 완료'; });
+    toast(used ? '이 연락처는 쿠폰 사용 이력이 있어 적용 중이던 쿠폰을 해제했어요' : (none ? '연락처가 바뀌어 적용 중이던 쿠폰을 해제했어요' : '연락처가 바뀌어 적용 중이던 쿠폰을 해제했어요. 새 연락처의 쿠폰을 선택할 수 있어요'));
   }
   renderCouponBox();
   renderCart();   /* 쿠폰이 빠졌으면 총 결제금액도 다시 계산 */
@@ -1664,7 +1690,16 @@ function couponOnPhoneChange(){
   couponState.phone = d;
   couponState.coupons = []; couponState.cardsPhone = ''; couponState.message = '';
   clearTimeout(couponState.timer);
-  if(!couponState.owned){ couponState.kind = ''; couponState.amount = 0; couponState.label = ''; couponState.reason = ''; couponState.want = false; }
+  if(couponState.owned){
+    if(d !== couponState.orderPhone){
+      /* v22: 수정 중 연락처를 원래 주문 번호에서 다른 번호로 바꾸면 이 주문에 적용된 쿠폰은 더 이상 유지되지 않는다 */
+      couponState.owned = false;
+      couponState.want = false; couponState.kind = ''; couponState.amount = 0; couponState.label = ''; couponState.reason = '';
+      couponState.notifyPhoneChange = true;
+    }
+  } else {
+    couponState.kind = ''; couponState.amount = 0; couponState.label = ''; couponState.reason = ''; couponState.want = false;
+  }
   if(couponPhoneValid()){
     couponState.status = 'loading';
     couponScheduleCheck(350);
@@ -1754,7 +1789,7 @@ function renderCouponModal(){
     const clickable = c.eligible && canUse;
     const badge = on ? '적용 중' : (c.eligible ? '' : (c.badge || ''));
     const cls = 'cq-card' + (on ? ' on' : (clickable ? '' : ' off'));
-    return '<button type="button" class="' + cls + '" id="cq_card_' + c.id + '" data-kind="' + c.id + '"'
+    return '<button type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" class="' + cls + '" id="cq_card_' + c.id + '" data-kind="' + c.id + '"'
       + (clickable ? ' onclick="selectCoupon(\'' + c.id + '\')"' : ' disabled aria-disabled="true"')
       + '>'
       + '<span class="cq-radio" aria-hidden="true"></span>'
@@ -2604,6 +2639,7 @@ function scrollModalTop(){
   const body = document.querySelector('#modal .mbody'); if(body) body.scrollTop = 0;
 }
 function openModal(step){
+  if(!editingOrder) setEditEmailMode(false);
   renderCart(); const mm = document.getElementById('modal'); mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   showStep(step === 'lookup' ? 'lookup' : 'step1');
   applyOrderLock();
@@ -2806,16 +2842,36 @@ function wirePhoneField(id){
   });
   updatePhoneHint(id, false);
 }
-/* v17: 이메일(선택) — 비워 두면 그대로 주문, 적었는데 형식이 틀리면 토스트 안내 후 제출 차단 */
+/* v22: 주문 수정 모드에서는 이메일 칸을 숨기고 짧은 안내로 바꾼다 — 수정 저장은 이메일을 다시 보내지 않는다 */
+const EMAIL_HINT_DEFAULT = '이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).';
+const EMAIL_HINT_EDIT = '주문 확인 메일은 최초 접수 시 발송되었어요 — 수정 저장 때는 이메일을 새로 보내지 않아요.';
+function setEditEmailMode(on){
+  const wrap = document.getElementById('f_email_wrap');
+  const label = document.getElementById('f_email_label');
+  const el = document.getElementById('f_email');
+  const hint = document.getElementById('f_email_hint');
+  if(el){
+    if(on){ el.value = ''; el.classList.remove('bad'); el.removeAttribute('aria-invalid'); }
+    el.disabled = !!on;
+    el.style.display = on ? 'none' : '';
+  }
+  if(wrap) wrap.classList.toggle('edit-off', !!on);
+  if(label) label.textContent = on ? '이메일' : '이메일 (선택)';
+  if(hint){ hint.textContent = on ? EMAIL_HINT_EDIT : EMAIL_HINT_DEFAULT; hint.classList.remove('bad'); }
+}
+/* v17: 이메일(선택) — 비워 두면 그대로 주문, 적었는데 형식이 틀리면 토스트 안내 후 제출 차단
+   v22: 엄격한 검사 — 연속 점(..), 로컬부 앞뒤 점, 빈 도메인 라벨, 로컬부 64자 초과 거부 */
 function isValidEmail(v){
   const s = String(v == null ? '' : v).trim();
   if(!s || s.length > 254) return false;
-  return /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(s);
+  const at = s.indexOf('@');
+  if(at <= 0 || at > 64 || at !== s.lastIndexOf('@')) return false;
+  return /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(s);
 }
 function validateOrderEmail(){
   const el = document.getElementById('f_email');
   const hint = document.getElementById('f_email_hint');
-  if(!el) return true;
+  if(!el || el.disabled) return true;
   const v = el.value.trim();
   if(!v){ el.classList.remove('bad'); el.removeAttribute('aria-invalid'); if(hint) hint.classList.remove('bad'); return true; }
   if(!isValidEmail(v)){
@@ -3488,10 +3544,10 @@ async function sendRequest(idx, extra){
     authName:(lookupAuth && lookupAuth.name) || o.name, authPhone:(lookupAuth && lookupAuth.phone) || o.phone }, extra);
   const j = await postJson(payload);
   if(!j || !j.ok){
-    const map = { already:'이미 요청이 접수된 주문이에요.', not_cancelable:'미입금 상태일 때만 바로 취소할 수 있어요.',
+    const map = { closed:'판매 오픈 전에는 요청할 수 없어요.', already:'이미 요청이 접수된 주문이에요.', not_cancelable:'미입금 상태일 때만 바로 취소할 수 있어요.',
       not_refundable:'입금완료 상태에서만 취소·환불을 요청할 수 있어요.', shipped:'이미 배송완료된 주문은 반품·교환으로 요청해 주세요.',
       not_shipped:'아직 배송 전이에요. 취소·환불 요청을 이용해 주세요.', period_over:'배송완료 7일이 지나 요청할 수 없어요.' };
-    toast('⚠️ ' + ((j && (map[j.error] || j.error)) || '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.'));
+    toast('⚠️ ' + ((j && (map[j.error] || j.message || j.error)) || '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.'));
     return false;
   }
   if(j.status) o.status = j.status;
@@ -3620,8 +3676,7 @@ function startEdit(o){
   fp.value = formatPhoneInput(o.phone || '');
   fp.classList.remove('bad');
   document.getElementById('f_insta').value = o.insta || '';
-  const fe = document.getElementById('f_email'); if(fe){ fe.value = ''; fe.classList.remove('bad'); fe.removeAttribute('aria-invalid'); }
-  const feh = document.getElementById('f_email_hint'); if(feh) feh.classList.remove('bad');
+  setEditEmailMode(true);   /* v22: 수정 모드에서는 이메일 칸을 숨기고 안내로 바꾼다 */
   const fa = document.getElementById('f_addr'); fa.value = o.addrBase || ''; fa.readOnly = true; fa.classList.remove('manual');
   document.getElementById('f_addr_detail').value = o.addrDetail || '';
   document.getElementById('f_memo').value = o.memo || '';
@@ -3635,9 +3690,7 @@ function startEdit(o){
   updatePhoneHint('f_phone', false); updatePhoneHint('f_receipt_val', false);
   document.getElementById('edit_no').textContent = o.orderNo;
   document.getElementById('editbar').style.display = '';
-  document.getElementById('order_main_btn').disabled = false;
-  document.getElementById('order_main_btn').textContent = '💾 수정 저장';
-  document.getElementById('order_main_note').textContent = '수정 저장을 누르면 기존 접수번호의 주문이 바뀌고, 새 주문이 추가되지는 않아요.';
+  applyOrderLock();   /* v22: 수정 저장 버튼도 새 주문과 같은 잠금 기준(오픈 전에는 잠김) */
   const ferr = document.getElementById('f_err'); if(ferr) ferr.style.display = 'none';
   couponInitForEdit(o);
   showStep('step1');
@@ -3647,6 +3700,7 @@ function startEdit(o){
 function cancelEdit(){
   editingOrder = null; editingAuth = null;
   couponReset();
+  setEditEmailMode(false);
   document.getElementById('editbar').style.display = 'none';
   applyOrderLock();
   cart = {};
@@ -3915,13 +3969,19 @@ async function confirmOrder(){
     try{ err.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){}
     return;
   }
-  if((res.state === 'ok' || res.state === 'sent') && o.couponDiscount > 0){
+  const succeeded = (res.state === 'ok' || res.state === 'sent');
+  if(succeeded && o.couponDiscount > 0){
     /* 접수된 주문에 쓴 쿠폰은 새 주문에 다시 적용되지 않게 비운다 (완료 화면은 o 값으로 다시 그린다) */
     couponState.want = false; couponState.owned = false; couponState.kind = ''; couponState.phone = ''; couponState.amount = 0; couponState.label = '';
-    couponState.coupons = []; couponState.cardsPhone = '';
+    couponState.coupons = []; couponState.cardsPhone = ''; couponState.orderPhone = ''; couponState.notifyPhoneChange = false;
     couponState.status = couponPhoneValid() ? 'loading' : 'idle';
-    if(res.state === 'ok' && couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
+  }
+  if(succeeded){
+    /* v22: 주문 접수 성공 후 장바구니를 비운다 — 완료 화면 스냅샷(o)·영수증은 그대로 두고 중복 주문을 막는다 (submitUpdate 와 동일) */
+    cart = {};
+    saveCartSession();
     try{ renderCart(); }catch(e){}
+    if(res.state === 'ok' && couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
   }
   o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
@@ -3964,14 +4024,15 @@ async function submitUpdate(){
   }
   if(btn){ btn.disabled = false; btn.textContent = '💾 수정 저장'; }
   if(!j || !j.ok){
-    const map = { locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'할인 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
-    err.textContent = (j && (map[j.error] || j.error)) || '수정 저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    const map = { closed:'판매 오픈 전에는 주문을 수정할 수 없어요.', locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'할인 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
+    err.textContent = (j && (map[j.error] || j.message || j.error)) || '수정 저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
     err.style.display = 'block';
     return;
   }
   const origNo = editingOrder.orderNo;
   lastOrder = o;
   editingOrder = null; editingAuth = null;
+  setEditEmailMode(false);
   couponReset();
   if(o.couponDiscount > 0 && couponPhoneValid()){ couponState.status = 'loading'; couponScheduleCheck(120); }
   document.getElementById('editbar').style.display = 'none';
