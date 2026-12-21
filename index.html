@@ -1076,6 +1076,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <div class="row total"><span>총 결제금액</span><b id="d_total"></b></div>
         </div>
         <div class="ordertxt" id="ordertxt"></div>
+        <button class="btn-main" id="done_retry_btn" style="display:none" onclick="retryUnconfirmedOrder()">📨 주문서 다시 보내기</button>
         <button class="btn-main" id="done_copy_btn" onclick="copyOrder()">📋 주문내역 복사</button>
         <button class="btn-ghost" id="done_sms_btn" onclick="smsOrder()">💬 문자로 주문서 보내기 (010-3368-5507)</button>
         <button class="btn-ghost" onclick="closeModal()">닫기</button>
@@ -1982,6 +1983,31 @@ function loadCartSession(){
     }
     return clean;
   }catch(e){ return {}; }
+}
+
+/* ============ v24: 접수 중 새로고침 대비 — 같은 장바구니면 같은 접수번호를 다시 쓴다 ============ */
+const PENDING_ORDER_SS_KEY = 'jc_pending_order_v1';
+function readPendingOrder(){
+  try{
+    const raw = sessionStorage.getItem(PENDING_ORDER_SS_KEY);
+    if(!raw) return null;
+    const p = JSON.parse(raw);
+    if(!p || typeof p !== 'object' || !p.orderNo) return null;
+    return p;
+  }catch(e){ return null; }
+}
+function writePendingOrder(p){ try{ sessionStorage.setItem(PENDING_ORDER_SS_KEY, JSON.stringify(p)); }catch(e){} }
+function clearPendingOrder(){ try{ sessionStorage.removeItem(PENDING_ORDER_SS_KEY); }catch(e){} }
+/* 장바구니(상품·옵션·수량·쿠폰 선택)로 만든 짧은 해시 — 이 값이 같을 때만 이전 접수번호를 재사용한다 */
+function cartOrderHash(o){
+  try{
+    const items = (o && Array.isArray(o.items) ? o.items : []).map(i => [i.id, i.option || '', i.qty].join('|')).sort().join(';');
+    const cpn = (o && o.useCoupon) ? ((o.couponKind || '') + ':' + (Number(o.couponDiscount) || 0)) : '';
+    const base = items + '#' + cpn;
+    let h = 2166136261 >>> 0;
+    for(let i = 0; i < base.length; i++){ h ^= base.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36) + '_' + base.length;
+  }catch(e){ return ''; }
 }
 
 /* 카드 안 수량 선택 (상품·세트 공통) — 기본 1개, − 1 + */
@@ -2948,7 +2974,12 @@ async function doLookup(){
   data = await postJson({ type:'lookup', name, phone });
   if(btn){ btn.disabled = false; btn.textContent = '🔍 주문 찾기'; }
   if(!data){ box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">조회에 실패했어요. 잠시 후 다시 시도해 주세요.</div>'; return; }
-  if(!data.ok){ box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">조회할 수 없어요. 주문자명과 연락처를 확인해 주세요.</div>'; return; }
+  if(!data.ok){
+    /* v24(#11): 레이트리밋·서버 오류는 서버 안내를 그대로 보여 준다 — '이름·연락처 확인'으로 오안내해 재시도를 부추기지 않는다 */
+    const serverMsg = (data.error === 'rate_limited' || data.error === 'server_error') ? String(data.message || '').trim() : '';
+    box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">' + escHtml(serverMsg || '조회할 수 없어요. 주문자명과 연락처를 확인해 주세요.') + '</div>';
+    return;
+  }
   lookupOrders = data.orders || [];
   lookupAuth = { name, phone };
   reqOpen = null;
@@ -3819,9 +3850,16 @@ function makeOrderNo(){
   }catch(e){ rnd = Math.floor(Math.random()*900000+100000).toString(36).toUpperCase(); }
   return 'H' + Date.now().toString(36).toUpperCase() + rnd;
 }
+/* v24: 응답 유실 시 ?check= 확인 간격(ms) — 첫 확인은 즉시, 이후 2·3·5·5·5·5·5초 = 누적 30초(서버 락 대기 25초보다 길게) */
+const ORDER_CHECK_DELAYS = [2000, 3000, 5000, 5000, 5000, 5000, 5000];
 async function saveOrder(o){
   if(!ORDER_ENDPOINT) return {state:'off'};
-  o.orderNo = makeOrderNo();
+  /* v24: 제출 직전 {접수번호, 장바구니 해시}를 sessionStorage에 저장 — 새로고침 후 같은 장바구니로 다시 제출하면 같은 접수번호를 재사용해 중복 주문을 막는다 */
+  const cartHash = cartOrderHash(o);
+  const pend = readPendingOrder();
+  if(pend && cartHash && pend.cartHash === cartHash && /^[A-Za-z0-9_-]{4,40}$/.test(String(pend.orderNo))) o.orderNo = String(pend.orderNo);
+  else o.orderNo = makeOrderNo();
+  writePendingOrder({ orderNo: o.orderNo, cartHash: cartHash, ts: Date.now() });
   /* 먼저 응답을 읽는 일반 POST — 서버가 거절(쿠폰 사용 불가·금액 불일치 등)하면 그 이유를 그대로 보여 준다 */
   let j = null;
   /* 서버가 'busy'(오픈 직후 주문 폭주로 락 대기 초과)라고 하면 저장되지 않은 것이므로 같은 접수번호로 최대 3번까지 자동 재시도 */
@@ -3839,16 +3877,20 @@ async function saveOrder(o){
     }
     break;
   }
-  if(j && j.ok) return {state:'ok', orderNo:o.orderNo, emailStatus:j.emailStatus || ''};
-  if(j && !j.ok) return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
-  /* 응답을 못 읽은 경우(CORS·네트워크)는 예전처럼 접수번호로 시트 적재를 확인한다 */
-  for(let i=0;i<3;i++){
+  if(j && j.ok){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, emailStatus:j.emailStatus || ''}; }
+  /* v24: 같은 접수번호가 이미 저장돼 있다는 응답은 '이미 접수됨(성공)'으로 깨끗하게 처리 */
+  if(j && !j.ok && j.error === 'duplicate_orderNo'){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, duplicate:true, emailStatus:''}; }
+  /* v24(#10): server_error 는 행 저장 뒤 예외일 수 있으니 ?check= 확인으로 넘긴다. 그 밖의 거절은 그대로 안내 */
+  if(j && !j.ok && j.error !== 'server_error') return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
+  /* 응답을 못 읽었거나 server_error — 접수번호로 시트 적재를 최대 30초까지 확인한다(#4) */
+  for(let i = 0; i <= ORDER_CHECK_DELAYS.length; i++){
     try{
       const r = await fetch(ORDER_ENDPOINT + '?check=' + encodeURIComponent(o.orderNo), { cache:'no-store' });
-      if(r.ok){ const c = await r.json(); if(c && c.found) return {state:'ok', orderNo:o.orderNo, row:c.row}; }
+      if(r.ok){ const c = await r.json(); if(c && c.found){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, row:c.row}; } }
     }catch(e){ /* 확인 실패는 접수 실패가 아니다 */ }
-    await new Promise(res=>setTimeout(res, 1000));
+    if(i < ORDER_CHECK_DELAYS.length) await new Promise(res=>setTimeout(res, ORDER_CHECK_DELAYS[i]));
   }
+  if(j && !j.ok && j.error === 'server_error') return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
   return {state:'sent', orderNo:o.orderNo};
 }
 /* 주문 완료 화면 — 접수 상태별로 제목·안내문·입금 계좌 표시를 분리한다.
@@ -3857,7 +3899,7 @@ async function saveOrder(o){
 const DONE_TITLE = { ok:'✅ 주문 접수 완료', sent:'⏳ 주문 확인 중 · 입금 대기', fail:'⚠️ 주문 접수 실패' };
 const DONE_SUB = {
   ok:'아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span>',
-  sent:'접수 확인 문자를 받으신 뒤 입금해 주세요.',
+  sent:'아직 접수 확인이 끝나지 않았어요. 장바구니는 그대로 두었으니 [📨 주문서 다시 보내기]를 눌러 주세요. 같은 접수번호로 안전하게 이어서 접수돼요.',
   fail:'자동 접수가 되지 않았습니다. 아래 💬 문자로 주문서 보내기를 눌러 주세요.'
 };
 function showDone(o, stateHtml, stateClass, status){
@@ -3872,6 +3914,9 @@ function showDone(o, stateHtml, stateClass, status){
   if(smsBtn) smsBtn.classList.toggle('suggest', status === 'fail');
   const copyBtn = document.getElementById('done_copy_btn');
   if(copyBtn) copyBtn.classList.toggle('demote', status === 'fail');
+  /* v24: 'sent'(접수 미확인)일 때만 같은 접수번호로 다시 보내는 버튼을 보여 준다 */
+  const retryBtn = document.getElementById('done_retry_btn');
+  if(retryBtn) retryBtn.style.display = (status === 'sent') ? '' : 'none';
   document.getElementById('d_name').textContent = o.name;
   document.getElementById('d_goods').textContent = won(o.goodsRegular);
   document.getElementById('d_disc_row').style.display = o.setDiscount ? '' : 'none';
@@ -3976,30 +4021,37 @@ async function confirmOrder(){
     try{ err.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){}
     return;
   }
-  const succeeded = (res.state === 'ok' || res.state === 'sent');
-  if(succeeded && o.couponDiscount > 0){
+  const accepted = (res.state === 'ok');
+  /* v24(#4): 'sent'(접수 미확인)에서는 장바구니·쿠폰을 그대로 둔다 — 주문이 사라진 줄 알고 다시 오지 않게, 같은 접수번호로 재시도할 수 있게 */
+  if(accepted && o.couponDiscount > 0){
     /* 접수된 주문에 쓴 쿠폰은 새 주문에 다시 적용되지 않게 비운다 (완료 화면은 o 값으로 다시 그린다) */
     couponState.want = false; couponState.owned = false; couponState.kind = ''; couponState.phone = ''; couponState.amount = 0; couponState.label = '';
     couponState.coupons = []; couponState.cardsPhone = ''; couponState.orderPhone = ''; couponState.notifyPhoneChange = false;
     couponState.status = couponPhoneValid() ? 'loading' : 'idle';
   }
-  if(succeeded){
+  if(accepted){
     /* v22: 주문 접수 성공 후 장바구니를 비운다 — 완료 화면 스냅샷(o)·영수증은 그대로 두고 중복 주문을 막는다 (submitUpdate 와 동일) */
     cart = {};
     saveCartSession();
     try{ renderCart(); }catch(e){}
-    if(res.state === 'ok' && couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
+    if(couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
   }
   o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
   if(res.state === 'ok'){ status = 'ok'; html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
-  else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '📩 주문서를 보냈습니다 · 접수 확인 문자를 드릴게요'; }
+  else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '⏳ 접수 확인 중이에요 · 아직 확정되지 않았어요 — [📨 주문서 다시 보내기]를 눌러 주세요'; }
   else { status = 'fail'; cls = 'shipstat'; html = '⚠️ 자동 접수가 되지 않았어요 — 아래 <b>💬 문자로 주문서 보내기</b>를 눌러 주세요'; }
   showDone(o, html, cls, status);
   if(status === 'fail'){
     const sv = document.getElementById('save_state');
     if(sv){ sv.style.background='#fef2f2'; sv.style.borderColor='#fca5a5'; sv.style.color='#7f1d1d'; }
   }
+}
+/* v24: 접수 미확인('sent') 화면의 [📨 주문서 다시 보내기] — 장바구니·입력값 그대로, 같은 접수번호로 다시 제출한다 */
+async function retryUnconfirmedOrder(){
+  try{ showStep('step1'); }catch(e){}
+  await new Promise(res=>setTimeout(res, 30));
+  try{ await confirmOrder(); }catch(e){}
 }
 async function submitUpdate(){
   const o = orderPayload(), err = document.getElementById('f_err');
