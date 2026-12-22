@@ -1431,7 +1431,7 @@ function igGalleryHtml(ids, isSet){
 /* ============ 추천 세트 데이터 ============ */
 /* 세트 가격 = 구성 상품 정가 합계 − 세트별 discount (v26 · 약 10% 할인). 단품 수량 할인 없음(최종 확정) — 단품은 정가 그대로:
    mini4 25,000(250,000→225,000 · 약 10%) / door2 19,000(187,000→168,000 · 디월트 192,000→173,000 · 약 10%) / best2 27,000(270,000→243,000 · 디월트 275,000→248,000 · 약 10%) + 무료배송
-   노출 순서: 4종(미니 4종) → 3종(도어·문틀 마감) → 2종(현장 베스트) */
+   노출 순서(v26b · v25 원래 순서 원복): 4종(미니 4종) → 2종(현장 베스트) → 3종(도어·문틀 마감) */
 const SETS = [
   { id:'mini4', emoji:'🪚', name:'슈나이더 미니 4종 풀세트', discount:25000,
     desc:'스판가이드 맥스 + 풋스위치 고정대 + 거리측정기 부착 키트 + 플랫가이드',
@@ -1443,6 +1443,14 @@ const SETS = [
       {url:'https://ko.aliexpress.com/item/1005005308138581.html', label:'🔗 거리측정기 본체 구매처 (꼭 2m 옵션)'}
     ],
     parts:[{id:'spanguide'},{id:'footswitch'},{id:'distkit'},{id:'flatguide'}] },
+  { id:'best2', emoji:'🏆', name:'현장 베스트 2종 세트', discount:27000,
+    desc:'스냅가이드 + 스판가이드 맥스',
+    why:'1~11차 공구에서 <b>목수분들이 가장 많이 함께 구매한 1위 조합</b>입니다. 현장에서 제일 자주 쓰는 트리머(스냅)와 테이블쏘(스판) 작업을 한 번에 해결해요.',
+    warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
+    links:[
+      {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
+    ],
+    parts:[{id:'snapguide', brand:true},{id:'spanguide'}] },
   { id:'door2', emoji:'🚪', name:'도어·문틀 마감 3종 세트', discount:19000,
     img:'assets/set_door3.webp',
     desc:'스냅가이드 + 도어핏가이드 + 레벨기용 거치대',
@@ -1451,15 +1459,7 @@ const SETS = [
     links:[
       {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
     ],
-    parts:[{id:'snapguide', brand:true},{id:'doorfit'},{id:'levelholder'}] },
-  { id:'best2', emoji:'🏆', name:'현장 베스트 2종 세트', discount:27000,
-    desc:'스냅가이드 + 스판가이드 맥스',
-    why:'1~11차 공구에서 <b>목수분들이 가장 많이 함께 구매한 1위 조합</b>입니다. 현장에서 제일 자주 쓰는 트리머(스냅)와 테이블쏘(스판) 작업을 한 번에 해결해요.',
-    warn:'⚠️ 라운드 줄자(보쉬 KS 3000)는 별도 구매 · 자주 품절 시 보쉬 고객센터(080-955-0909) 대리점 예약주문',
-    links:[
-      {url:'https://search.naver.com/search.naver?where=shopping&query=%EB%B3%B4%EC%89%AC+KS3000', label:'🔗 보쉬 KS 3000 네이버 검색'}
-    ],
-    parts:[{id:'snapguide', brand:true},{id:'spanguide'}] }
+    parts:[{id:'snapguide', brand:true},{id:'doorfit'},{id:'levelholder'}] }
 ];
 const SHORT = { snapguide:'스냅가이드', spanguide:'스판가이드 맥스', levelholder:'레벨기 거치대', footswitch:'풋스위치 고정대', doorfit:'도어핏가이드', distkit:'거리측정기 키트', flatguide:'플랫가이드' };
 const thumbOf = p => 'assets/thumbs/' + p.id + '.jpg';
