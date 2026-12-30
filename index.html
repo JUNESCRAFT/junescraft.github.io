@@ -18,6 +18,24 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
+<!-- Google tag (gtag.js) — GA4 유입경로 분석 (측정 ID G-PSEBFP48FK) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSEBFP48FK"></script>
+<script>
+/* GA4 유입경로 분석 — 일반 방문자만 집계합니다.
+   사장님 통계 화면(?stats=…), localStorage jc_stats_v2, 로컬 테스트(file:// · localhost)는 집계에서 뺍니다. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+(function(){
+  var off = false;
+  try{ if(location.protocol === 'file:') off = true; }catch(e){}
+  try{ var h = location.hostname; if(h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || /^192\.168\./.test(h) || /^10\./.test(h)) off = true; }catch(e){}
+  try{ if(new URLSearchParams(location.search).has('stats')) off = true; }catch(e){}
+  try{ if(localStorage.getItem('jc_stats_v2')) off = true; }catch(e){}
+  if(off) window['ga-disable-G-PSEBFP48FK'] = true;
+  else gtag('config', 'G-PSEBFP48FK');
+})();
+</script>
 <style>
 :root{
   --bg:#f8f7f4; --card:#ffffff; --bg2:#fbf9f5; --bg3:#f4f1ec;
@@ -4301,6 +4319,7 @@ async function confirmOrder(){
     saveCartSession();
     try{ renderCart(); }catch(e){}
     if(couponPhoneValid()) couponScheduleCheck(120);   /* 이제 쓴 쿠폰은 '사용 완료'로 다시 표시 */
+    gaOrderComplete(o);   /* GA4 주문 완료 이벤트 (개인정보 제외) */
   }
   o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
@@ -4312,6 +4331,25 @@ async function confirmOrder(){
     const sv = document.getElementById('save_state');
     if(sv){ sv.style.background='#fef2f2'; sv.style.borderColor='#fca5a5'; sv.style.color='#7f1d1d'; }
   }
+}
+/* GA4 주문 완료 이벤트 — 주문 접수(accepted) 성공 시 1곳에서만 보냅니다.
+   금액·통화·상품 ID/이름/수량/단가만 보내고 이름·연락처·이메일·주소 등 개인정보는 보내지 않습니다. */
+function gaOrderComplete(o){
+  try{
+    if(typeof gtag !== 'function' || window['ga-disable-G-PSEBFP48FK']) return;
+    var v = Number(o && o.total);
+    if(!isFinite(v) || v < 0) return;
+    var ship = Number(o && o.shipping) || 0;
+    gtag('event', 'purchase', {
+      transaction_id: String((o && o.orderNo) || ''),
+      value: v,
+      currency: 'KRW',
+      shipping: ship,
+      items: ((o && o.items) || []).map(function(i){
+        return { item_id: String(i.id || ''), item_name: String(i.name || ''), quantity: Number(i.qty) || 1, price: Number(i.unitPrice) || 0 };
+      })
+    });
+  }catch(e){}
 }
 /* v24: 접수 미확인('sent') 화면의 [📨 주문서 다시 보내기] — 장바구니·입력값 그대로, 같은 접수번호로 다시 제출한다 */
 async function retryUnconfirmedOrder(){
@@ -4520,13 +4558,15 @@ const POLICY_HTML = {
 <h4>제3자 제공 · 처리 위탁 및 배송 제공</h4>
 <p>원칙적으로 제3자에게 제공하지 않습니다. 주문 접수·배송을 위해 아래 업무를 처리 위탁하거나 제공합니다.</p>
 <p>· 처리 위탁: <b>Google</b> (Google Sheets · Apps Script — 주문 접수·저장, Gmail — 주문 확인 메일 발송, Google Drive — 후기 사진 저장)<br>· 배송 제공: <b>택배사</b> (CJ대한통운 · GS25 편의점택배 — 받는 분 성명·주소·연락처)</p>
+<h4>접속 통계(Google 애널리틱스)</h4>
+<p>홈페이지 개선과 유입경로 확인을 위해 <b>Google 애널리틱스(GA4)</b>로 익명 접속 통계(방문 페이지, 유입경로, 기기·브라우저 종류)를 수집합니다. 쿠키를 사용하며, 이름·연락처·이메일·주소 같은 개인정보는 전송하지 않습니다. 브라우저 설정에서 쿠키를 차단하거나 거부하면 이 통계 수집을 거부할 수 있습니다.</p>
 <h4>이용자의 권리</h4>
 <p>개인정보의 열람·정정·삭제·처리정지를 언제든지 요청할 수 있으며, 연락처로 요청하시면 지체 없이 처리합니다.</p>
 <h4>동의 거부 권리</h4>
 <p>개인정보 수집·이용 동의를 거부할 수 있습니다. 다만 주문 처리에 필요한 필수 항목에 동의하지 않으시면 주문 접수가 제한됩니다.</p>
 <h4>개인정보 보호책임자</h4>
 <p>허준 · 010-3368-5507 · tricheo@gmail.com</p>
-<div class="meta">시행일 2026년 12월 19일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`
+<div class="meta">시행일 2026년 12월 31일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`
 };
 function openPolicy(kind){
   const isPrivacy = kind === 'privacy';
