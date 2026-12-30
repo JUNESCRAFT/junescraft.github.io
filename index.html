@@ -831,6 +831,75 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   footer .escrow-mark img{width:56px}
   footer .escrow-link{font-size:11px}
 }
+
+/* ═══════ 💬 문의 · AS (2026-12-31 v31) — 통합 문의·AS 게시판, 모두 .inq 로 스코프 ═══════ */
+#inquiry .inqfaq{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+#inquiry .inqq{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+#inquiry .inqq>summary{list-style:none;cursor:pointer;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px;min-height:44px}
+#inquiry .inqq>summary::-webkit-details-marker{display:none}
+#inquiry .inqq>summary::after{content:'＋';margin-left:auto;color:var(--amber);font-weight:800}
+#inquiry .inqq[open]>summary::after{content:'－'}
+#inquiry .inqq .inqa{padding:9px 13px 12px;font-size:13px;line-height:1.65;color:var(--text2);border-top:1px dashed var(--line2)}
+#inquiry .inqtabs{display:flex;gap:6px;margin:2px 0 10px}
+#inquiry .inqtab{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-size:14px;font-weight:800;color:var(--text2);font-family:inherit;cursor:pointer;padding:9px 6px}
+#inquiry .inqtab.on{background:var(--amber);border-color:var(--amber);color:#fff}
+#inquiry .inqcard{background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:13px 13px 15px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+#inquiry .inqcard h4{font-size:14.5px;font-weight:800;margin:2px 0 3px}
+#inquiry .inqnote{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+#inquiry .inqf{margin-bottom:11px}
+#inquiry .inqf>label{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:5px}
+#inquiry input[type=text],#inquiry input[type=tel],#inquiry input[type=email],#inquiry input[type=password],#inquiry select,#inquiry textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none}
+#inquiry input:focus,#inquiry select:focus,#inquiry textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(180,83,9,.12)}
+#inquiry textarea{resize:vertical;min-height:96px;line-height:1.6}
+#inquiry .inqhint{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+#inquiry .inqrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#inquiry .inqchk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--text2);font-weight:600}
+#inquiry .inqchk input{width:22px;height:22px;min-width:22px;margin-top:1px;accent-color:var(--amber)}
+#inquiry .inqchk.off{opacity:.5}
+#inquiry .inqvis{background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:9px 11px}
+#inquiry .inqvis .vnote{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+#inquiry .inqbtn{width:100%;min-height:50px;background:var(--amber);color:#fff;border:none;border-radius:13px;padding:13px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:4px}
+#inquiry .inqbtn:active{background:var(--amber-dark)}
+#inquiry .inqbtn:disabled{opacity:.5}
+#inquiry .inqbtn.ghost{background:#fff;color:var(--text2);border:1.5px solid var(--line)}
+#inquiry .inqerr{color:#b91c1c;font-size:12.5px;font-weight:700;line-height:1.55;margin:6px 0 8px;display:none}
+#inquiry .inqerr.on{display:block}
+#inquiry .inqphotos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#inquiry .inqthumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+#inquiry .inqthumb img{width:100%;height:100%;object-fit:cover}
+#inquiry .inqthumb .rm{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(24,24,27,.72);color:#fff;font-size:12px;cursor:pointer}
+#inquiry .inqadd{width:76px;height:76px;border:1.5px dashed var(--line);border-radius:10px;background:var(--bg2);color:var(--muted);font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1.3;padding:2px}
+#inquiry .inqadd:disabled{opacity:.5}
+#inquiry .inqdone{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:11px 12px;margin-top:10px;font-size:13px;line-height:1.65;color:#166534}
+#inquiry .inqdone .no{display:inline-block;font-size:19px;font-weight:800;letter-spacing:.02em;color:#14532d}
+#inquiry .inqres{margin-top:10px}
+#inquiry .inqitem{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px}
+#inquiry .inqitem .iqtop{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:4px}
+#inquiry .inqitem .iqno{font-size:12.5px;font-weight:800;color:var(--text2);letter-spacing:.02em}
+#inquiry .inqitem .iqmeta{font-size:11.5px;color:var(--muted);font-weight:600}
+#inquiry .inqbadge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line);background:#fff;color:var(--text2);white-space:nowrap}
+#inquiry .inqbadge.wait{color:var(--amber-dark);background:var(--amber-soft);border-color:var(--amber-line)}
+#inquiry .inqbadge.done{color:#166534;background:#f0fdf4;border-color:#86efac}
+#inquiry .inqbadge.pub{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+#inquiry .inqitem .iqtext{font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:5px}
+#inquiry .iqphotos{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#inquiry .iqphotos button{padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;width:72px;height:72px;cursor:pointer}
+#inquiry .iqphotos img{width:100%;height:100%;object-fit:cover}
+#inquiry .inqans{margin-top:8px;background:#fff;border:1px solid var(--amber-line);border-left:4px solid var(--amber);border-radius:9px;padding:9px 10px}
+#inquiry .inqans .lab{font-size:11.5px;font-weight:800;color:var(--amber-dark);margin-bottom:2px}
+#inquiry .inqans .body{font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+#inquiry .inqacts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+#inquiry .inqacts button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--text2);font-family:inherit;cursor:pointer}
+#inquiry .inqacts button.danger{color:#b91c1c;border-color:#fca5a5}
+#inquiry .inqacts button.save{background:var(--amber);border-color:var(--amber);color:#fff}
+#inquiry .inqempty{font-size:12.5px;color:var(--muted);text-align:center;padding:14px 8px;line-height:1.6}
+#inquiry .inqdel{background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:9px 10px;margin-top:8px;font-size:12.5px;line-height:1.6;color:#991b1b;font-weight:600}
+#inquiry .inqpubwrap{margin-top:14px}
+#inquiry .inqpubwrap h3{font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+#inquiry .inqpubcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:7px}
+#inquiry .inqpubcard .iqtop{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#inquiry .inqpubcard .iqtext{font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:5px}
+@media(max-width:380px){#inquiry .inqrow2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -852,6 +921,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <nav class="sns" aria-label="소셜 미디어">
       <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener" aria-label="인스타그램 @junescraft (새 창)"><span class="lbl">📸 인스타그램 @junescraft</span><span class="lbl-s">📸 인스타</span></a>
       <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener" aria-label="유튜브 @junescraft (새 창)"><span class="lbl">▶ 유튜브 @junescraft</span><span class="lbl-s">▶ 유튜브</span></a>
+      <a href="#inquiry" aria-label="문의 · AS 게시판으로 이동"><span class="lbl">💬 문의 · AS</span><span class="lbl-s">💬 문의</span></a>
     </nav>
   </div>
 </header>
@@ -860,7 +930,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   <div class="wrap" style="padding-top:14px">
     <div class="notice" style="display:block;margin:0">
       <b>준크래프트 목공지그 LAB</b> · 12차 신년특별판매 — 2027.01.08(금) 19:00 오픈<br>
-      JavaScript를 켜면 장바구니와 주문서를 이용할 수 있습니다. 주문 문의: 010-3368-5507
+      JavaScript를 켜면 장바구니와 주문서를 이용할 수 있습니다. 주문 문의: 홈페이지 💬 문의 · AS 게시판
     </div>
     <h2 style="margin-top:16px">단품 7종</h2>
     <ul style="margin:8px 0 0 18px;font-size:14px;line-height:1.8">
@@ -934,6 +1004,83 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div id="reviewlist" class="revlist"><div class="revempty">고객 후기를 불러오는 중…</div></div>
   </section>
 
+  <!-- ═══════ 💬 문의 · AS (2026-12-31 v31) — 통합 문의·AS 게시판. 모든 글 비밀번호 보호(기본 비공개, 제품/호환·기타만 공개 선택) ═══════ -->
+  <section id="inquiry" aria-labelledby="inquiry_h">
+    <div class="sechead">
+      <h2 id="inquiry_h">💬 문의 · AS</h2>
+      <span class="secsub">제품·배송·입금·AS 한곳에서 접수 · <b>비밀번호로 보호</b></span>
+    </div>
+    <div class="inqfaq" id="inqfaq">
+      <details class="inqq"><summary>📦 배송은 얼마나 걸려요?</summary><div class="inqa">입금 확인 후 주문 순서대로 순차 제작·발송되며, 출고(발송)까지 <b>약 2~3주</b> 걸려요. 발송되면 문자가 가요. 배송 조회는 <b>📋 주문 → 내 주문 조회</b>에서 운송장 번호로 할 수 있어요.</div></details>
+      <details class="inqq"><summary>📏 보쉬 KS 3000 줄자는 언제 다시 들어와요?</summary><div class="inqa">보쉬 KS 3000 + FSN SA 줄자는 현재 국내 품절이에요. 본사 안내 기준 <b>2027년 1월 중순~2월 초</b> 추가 입고 예정(변동 가능)이에요. 줄자 품절은 지그 본체 반품·환불 사유가 되지 않아요.</div></details>
+      <details class="inqq"><summary>🔄 교환 · 환불 · A/S는 어떻게 하나요?</summary><div class="inqa">제조 결함은 출고 후 <b>6개월 무상 A/S</b>예요. 단순 변심은 선불 택배, 불량·파손·오배송은 착불 택배로 보내 주세요. 배송완료 <b>7일 이내</b>면 <b>📋 내 주문 조회 → 반품·교환 요청</b>에서 접수할 수 있어요. 파손·불량 사진은 아래 <b>AS/부품</b> 문의에 첨부해 주세요.</div></details>
+      <details class="inqq"><summary>🧾 현금영수증 · 🎟️ 쿠폰은 어떻게 받아요?</summary><div class="inqa">현금영수증은 주문서에서 신청(소득공제용 휴대폰 / 지출증빙용 사업자번호)하면 입금 후 발급돼요. <b>5,000원 쿠폰</b>은 상품 합계 3만 원 이상·세트 할인과 중복(전화번호당 1회), <b>후기 3,000원 쿠폰</b>은 후기를 쓰면 다음 회차 주문에 자동 적용돼요.</div></details>
+    </div>
+
+    <div class="inqtabs" role="tablist" aria-label="문의 · AS">
+      <button type="button" class="inqtab on" id="inqTabNew" role="tab" aria-selected="true" aria-controls="inqNew" onclick="switchInqTab('new')">✏️ 문의 · AS 접수</button>
+      <button type="button" class="inqtab" id="inqTabLookup" role="tab" aria-selected="false" aria-controls="inqLookup" onclick="switchInqTab('lookup')">🔍 내 문의 조회</button>
+    </div>
+
+    <div class="inqcard" id="inqNew">
+      <h4>문의 · AS 접수</h4>
+      <div class="inqnote">접수하면 <b>접수번호</b>가 나와요. 답변은 <b>접수번호(또는 이름) + 비밀번호</b>로 이 화면에서 확인할 수 있어요. 비밀번호는 본인 확인용이며 <b>암호화(해시)해서만</b> 저장돼요.</div>
+      <div class="inqf">
+        <label for="inq_kind">유형</label>
+        <select id="inq_kind" onchange="inqKindChanged()">
+          <option value="제품/호환">제품/호환 — 사용법·호환 문의</option>
+          <option value="배송/입금">배송/입금 — 주문·배송·입금 문의</option>
+          <option value="AS/부품">AS/부품 — 불량·파손·부품 요청</option>
+          <option value="기타">기타 — 그 밖의 문의</option>
+        </select>
+      </div>
+      <div class="inqrow2">
+        <div class="inqf"><label for="inq_name">이름</label><input id="inq_name" type="text" maxlength="30" placeholder="홍길동" autocomplete="name"></div>
+        <div class="inqf"><label for="inq_phone">연락처</label><input id="inq_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="tel"></div>
+      </div>
+      <div class="inqf"><label for="inq_email">이메일 (선택)</label><input id="inq_email" type="email" inputmode="email" maxlength="254" placeholder="예: name@example.com" autocomplete="email"><div class="inqhint">적어 주시면 답변을 메일로도 받아볼 수 있어요.</div></div>
+      <div class="inqf"><label for="inq_text">내용</label><textarea id="inq_text" rows="4" maxlength="1000" placeholder="궁금한 점이나 증상을 자세히 적어 주세요. (주문번호·기종을 함께 적으면 빠르게 확인돼요)"></textarea></div>
+      <div class="inqf">
+        <label>사진 (선택 · 최대 3장 · 자동 압축)</label>
+        <input type="file" id="inq_photos" accept="image/*" multiple onchange="onInqPhotos(this)" style="display:none">
+        <div class="inqphotos" id="inq_photos_view"><button type="button" class="inqadd" id="inq_add_photo" onclick="document.getElementById('inq_photos').click()">📷 사진 추가 (0/3)</button></div>
+        <div class="inqhint">긴 변 800px · 품질 0.78로 자동 압축돼요 (원본 1장 최대 10MB) · 파손·불량 부위를 찍어 주세요.</div>
+      </div>
+      <div class="inqrow2">
+        <div class="inqf"><label for="inq_pw">비밀번호 (4~20자)</label><input id="inq_pw" type="password" maxlength="20" placeholder="본인 확인용 비밀번호" autocomplete="new-password"></div>
+        <div class="inqf"><label for="inq_pw2">비밀번호 확인</label><input id="inq_pw2" type="password" maxlength="20" placeholder="한 번 더 입력" autocomplete="new-password"></div>
+      </div>
+      <div class="inqf inqvis" id="inq_vis_box">
+        <label class="inqchk" id="inq_pub_label"><input type="checkbox" id="inq_public"> <span>🌐 이 문의를 <b>공개</b>로 올리기 (질문·답변을 다른 분들도 볼 수 있어요)</span></label>
+        <div class="vnote" id="inq_vis_note">기본은 <b>비공개(비밀글)</b>예요. <b>제품/호환 · 기타</b> 유형만 공개로 올릴 수 있어요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.</div>
+      </div>
+      <div class="inqf">
+        <label class="inqchk" for="inq_agree"><input type="checkbox" id="inq_agree"> <span>[필수] 문의·AS 처리를 위한 개인정보 수집·이용에 동의해요 (이름·연락처·이메일(선택)·내용·사진)</span></label>
+      </div>
+      <div class="inqerr" id="inq_err" role="alert"></div>
+      <button type="button" class="inqbtn" id="inq_submit" onclick="submitInquiry()">💌 문의 · AS 접수하기</button>
+      <div id="inq_new_done"></div>
+    </div>
+
+    <div class="inqcard" id="inqLookup" style="display:none">
+      <h4>🔍 내 문의 조회</h4>
+      <div class="inqnote">접수할 때 받은 <b>접수번호</b>(또는 <b>이름</b>)와 <b>비밀번호</b>를 넣으면 본인 문의와 <b>답변</b>을 볼 수 있어요. 비밀번호가 맞아야만 열려요.</div>
+      <div class="inqf"><label for="inq_l_id">접수번호 또는 이름</label><input id="inq_l_id" type="text" maxlength="60" placeholder="예: Q-3F7A9C2B 또는 홍길동" autocomplete="off"></div>
+      <div class="inqf"><label for="inq_l_pw">비밀번호</label><input id="inq_l_pw" type="password" maxlength="20" placeholder="문의 접수 때 정한 비밀번호" autocomplete="off"></div>
+      <div class="inqerr" id="inq_l_err" role="alert"></div>
+      <button type="button" class="inqbtn" id="inq_l_btn" onclick="lookupInquiry()">🔍 내 문의 찾기</button>
+      <div class="inqres" id="inq_l_results"></div>
+    </div>
+
+    <div class="inqpubwrap">
+      <div class="sechead">
+        <h3>🌐 공개 문의 · 답변</h3>
+        <span class="secsub">작성자가 공개로 올린 질문과 답변 · 이름은 마스킹</span>
+      </div>
+      <div id="inq_public_list"><div class="inqempty">공개 문의를 불러오는 중…</div></div>
+    </div>
+  </section>
+
   <section>
     <h2>🚚 배송 · A/S 안내</h2>
     <div class="sub">알아두면 좋은 것들</div>
@@ -942,7 +1089,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       <div style="margin-bottom:9px">🔄 <b>반품 · 교환</b> — 단순 변심은 <b>선불 택배</b>(배송비 고객 부담), 제품 불량·파손·오배송은 <b>착불 택배</b>(왕복 배송비 준크래프트 부담)로 보내 주세요. 반송지: 경기도 안양시 동안구 경수대로544번길. 상세 반송지(번지·호수)는 <b>내 주문 조회 → 반품·교환 요청</b>에서 안내해 드립니다.</div>
       <div style="margin-bottom:9px">🎟️ <b>할인 쿠폰</b> — 세트 할인 후 상품 합계 <span class="nw">30,000원</span> 이상이면 <span class="nw">5,000원</span> 할인(세트 할인과 중복 가능 · 전화번호당 1회 · 주문서에서 연락처 입력 후 <b>🎟️ 할인 쿠폰 선택</b>). 주문서 <b>🎟️ 할인 쿠폰 선택</b>을 누르면 쿠폰 3종이 뜨고, 쓸 수 있는 쿠폰만 고를 수 있어요 — <b>첫 구매 감사 쿠폰</b> <span class="nw">5,000원</span>(첫 구매 1회) · <b>재구매 감사 쿠폰</b> <span class="nw">5,000원</span>(기존 고객 1회) · <b>후기 감사 쿠폰</b> <span class="nw">3,000원</span>(후기 작성 지급). 5,000원 쿠폰은 첫 구매·재구매 합쳐 전화번호당 한 번, 후기 3,000원 쿠폰은 별개이며 주문자명과 연락처가 모두 일치할 때 적용돼요.</div>
       <div style="margin-bottom:9px">⭐ <b>고객 후기</b> — <b>배송완료</b> 주문을 내 주문 조회에서 확인하고 <b>⭐ 후기 쓰기</b>(후기·사진 최대 3장·인스타 링크)로 남기면 홈페이지에 <b>작성 즉시 바로 공개</b>되고, 다음 회차(13차~) 주문 시 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상 · 주문자명과 연락처가 모두 일치할 때). 공개된 후기는 <b>내 주문 조회</b>에서 주문자 본인만 <b>수정·삭제</b>할 수 있고, 삭제하면 아직 쓰지 않은 <b>3,000원 후기 쿠폰</b>은 함께 회수돼요(이미 사용한 쿠폰은 내용 수정만 가능).</div>
-      <div style="margin-bottom:9px">🛠 <b>A/S 6개월 무상</b> — 문의 <a href="tel:010-3368-5507">010-3368-5507</a></div>
+      <div style="margin-bottom:9px">🛠 <b>A/S 6개월 무상</b> — <a href="#inquiry" onclick="switchInqTab('new')">💬 홈페이지 문의 · AS</a>로 접수해 주세요 (사진 첨부 가능)</div>
       <div style="background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;color:#6b4a22"><b>⚖️ 주문제작 청약철회 안내</b> — 입금 확인 후 제작 착수 시 단순 변심 취소 제한 · 불량·파손·오배송은 착불 교환/환불</div>
     </div>
   </section>
@@ -1127,7 +1274,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <div class="ordertxt" id="ordertxt"></div>
         <button class="btn-main" id="done_retry_btn" style="display:none" onclick="retryUnconfirmedOrder()">📨 주문서 다시 보내기</button>
         <button class="btn-main" id="done_copy_btn" onclick="copyOrder()">📋 주문내역 복사</button>
-        <button class="btn-ghost" id="done_sms_btn" onclick="smsOrder()">💬 문자로 주문서 보내기 (010-3368-5507)</button>
+        <button class="btn-ghost" id="done_sms_btn" onclick="inquiryFromOrder()">💬 문의 · AS로 주문서 보내기</button>
         <button class="btn-ghost" onclick="closeModal()">닫기</button>
       </div>
     </div>
@@ -2855,7 +3002,7 @@ function digitsOnly(v){ return String(v == null ? '' : v).replace(/[^0-9]/g, '')
    - 011/016/017/018/019: 10자리 011-123-4567, 11자리 011-1234-5678
    - 02: 9자리 02-123-4567, 10자리 02-1234-5678
    - 031 등 지역번호·070: 10자리 031-123-4567, 11자리 031-1234-5678
-   - 시트에서 숫자로 저장돼 0이 잘린 휴대폰(1033685507)은 010-3368-5507로 복원 */
+   - 시트에서 숫자로 저장돼 0이 잘린 휴대폰은 앞에 0을 붙여 010 형식으로 복원 */
 function formatPhoneInput(val){
   let d = digitsOnly(val);
   if(!d) return '';
@@ -3191,7 +3338,7 @@ function oldCardHtml(o, i){
     <div class="litems">${escHtml(o.items || '주문내역 없음')}</div>
     <div class="ltotal"><span>결제금액${o.qty ? ' · ' + o.qty + '개' : ''}</span><b>${won(Number(o.amount)||0)}</b></div>
     ${trackingBoxHtml(o)}
-    <div class="lnote">지난 회차(1~11차) 주문은 조회만 됩니다. 문의는 문자(010-3368-5507)로 주세요.</div>
+    <div class="lnote">지난 회차(1~11차) 주문은 조회만 됩니다. 문의는 <a href="#inquiry" onclick="closeModal();switchInqTab('new')">💬 홈페이지 문의 · AS</a>로 해 주세요.</div>
   </div>`;
 }
 /* 반품·교환 반송 주소 — 공개 페이지에는 번지·아파트명·호수를 싣지 않는다. 상세 주소는 이름+전화가 주문과 일치한
@@ -3202,7 +3349,6 @@ function returnAddrText(){
   return full || RETURN_ADDR;
 }
 const RETURN_TO = '준크래프트(허준)';
-const RETURN_PHONE = '010-3368-5507';
 function reqBankFieldsHtml(i, v){
   v = v || {};
   return `<label>환불받을 은행</label>
@@ -3214,7 +3360,7 @@ function reqBankFieldsHtml(i, v){
 }
 function returnAddrBoxHtml(){
   return `<div class="rqaddr">
-    <div class="to">받는 분 <b>${RETURN_TO}</b> · <a href="tel:${RETURN_PHONE}">${RETURN_PHONE}</a></div>
+    <div class="to">받는 분 <b>${RETURN_TO}</b> · <a href="#inquiry" onclick="closeModal();switchInqTab('new')">문의는 💬 문의 · AS</a></div>
     <div class="adr">${escHtml(returnAddrText())}</div>
     <button type="button" class="rqcopy" onclick="copyReturnAddr(this)">📋 반송 주소 복사</button>
   </div>`;
@@ -3308,7 +3454,7 @@ function reqFormHtml(i, kind){
     } else {
       html += `<label>증상 메모 (선택)</label>
       <textarea id="rq_reason_${i}" rows="2" placeholder="예: 거치대 나사 구멍이 막혀 있어요">${escHtml(d.reason || '')}</textarea>
-      <div class="rqphoto">📷 <b>사진 안내</b> — 파손·불량 부분을 사진으로 찍어 문자(<a href="sms:010-3368-5507">010-3368-5507</a>)로 보내 주시면 확인이 빨라요.</div>`;
+      <div class="rqphoto">📷 <b>사진 안내</b> — 파손·불량 부분을 사진으로 찍어 <a href="#inquiry" onclick="closeModal();inqPrefillFromRequest()">💬 문의 · AS (AS/부품)</a>에 사진으로 첨부해 주시면 확인이 빨라요.</div>`;
     }
   } else {
     html += `<div class="rqpicks-note">사유를 선택하시면 보내실 방법(선불/착불)과 반송 주소가 나옵니다.</div>`;
@@ -3978,7 +4124,7 @@ function parseSummaryToCart(summary){
 function startEdit(o){
   const parsed = parseSummaryToCart(o.summary);
   if(parsed.unmatched.length || !Object.keys(parsed.cart).length){
-    toast('주문 품목을 모두 불러오지 못해 수정할 수 없어요. 문자(010-3368-5507)로 문의해 주세요.'); return;
+    toast('주문 품목을 모두 불러오지 못해 수정할 수 없어요. 💬 홈페이지 문의 · AS로 문의해 주세요.'); return;
   }
   cart = parsed.cart;
   for(const k in pickQty) delete pickQty[k];
@@ -4184,7 +4330,7 @@ const DONE_TITLE = { ok:'✅ 주문 접수 완료', sent:'⏳ 주문 확인 중 
 const DONE_SUB = {
   ok:'아래 계좌로 입금해 주시면 제작에 들어갑니다.<span class="depname">주문자명과 같은 이름으로 입금해 주시면 확인이 빨라요.</span><span class="seqnote">입금 확인 후 주문 순서대로 순차 발송되며 약 2~3주 걸립니다.</span>',
   sent:'아직 접수 확인이 끝나지 않았어요. 장바구니는 그대로 두었으니 [📨 주문서 다시 보내기]를 눌러 주세요. 같은 접수번호로 안전하게 이어서 접수돼요.',
-  fail:'자동 접수가 되지 않았습니다. 아래 💬 문자로 주문서 보내기를 눌러 주세요.'
+  fail:'자동 접수가 되지 않았습니다. 아래 💬 문의 · AS로 주문서 보내기를 눌러 주세요.'
 };
 function showDone(o, stateHtml, stateClass, status){
   status = status || 'ok';
@@ -4422,10 +4568,31 @@ function flashCopied(){
   const b=document.querySelector('.btn-main');
   if(b && b.textContent.includes('복사')){ b.textContent='복사했어요 ✓'; setTimeout(()=>b.textContent='📋 주문내역 복사',1200); }
 }
-function smsOrder(){
+/* 주문 접수 실패 시 — 개인 번호로 문자 대신 💬 문의 · AS 게시판에 주문서 내용을 미리 채워 넣는다 */
+function inquiryFromOrder(){
   if(!lastOrder) return;
-  const body = orderText(lastOrder).replace(/\n/g,'\r\n');
-  location.href = 'sms:01033685507' + (navigator.userAgent.includes('iPhone')||navigator.userAgent.includes('Mac') ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  const body = orderText(lastOrder);
+  try{ closeModal(); }catch(e){}
+  switchInqTab('new');
+  const kindEl = document.getElementById('inq_kind');
+  if(kindEl){ kindEl.value = '배송/입금'; inqKindChanged(); }
+  const nm = document.getElementById('inq_name'); if(nm && !nm.value) nm.value = lastOrder.name || '';
+  const ph = document.getElementById('inq_phone'); if(ph && !ph.value) ph.value = formatPhoneInput(lastOrder.phone || '');
+  const tx = document.getElementById('inq_text'); if(tx) tx.value = ('주문서 자동 접수에 실패해 문의드립니다.\n\n' + body).slice(0, 1000);
+  const sec = document.getElementById('inquiry'); if(sec && sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth', block:'start'});
+  toast('💬 문의 · AS에 주문서 내용을 채워 두었어요. 비밀번호를 정하고 접수해 주세요.');
+}
+/* 반품·교환 요청 화면의 사진 안내 → 💬 문의 · AS (AS/부품)에 내용 미리 채우기 */
+function inqPrefillFromRequest(){
+  try{ closeModal(); }catch(e){}
+  switchInqTab('new');
+  const kindEl = document.getElementById('inq_kind');
+  if(kindEl){ kindEl.value = 'AS/부품'; inqKindChanged(); }
+  const nm = document.getElementById('inq_name'); if(nm && !nm.value && lookupAuth) nm.value = lookupAuth.name || '';
+  const ph = document.getElementById('inq_phone'); if(ph && !ph.value && lookupAuth) ph.value = formatPhoneInput(lookupAuth.phone || '');
+  const tx = document.getElementById('inq_text');
+  if(tx && !tx.value.trim()) tx.value = '파손·불량 부품 AS 문의입니다. (주문자명·연락처·주문번호를 함께 적어 주세요)\n';
+  const sec = document.getElementById('inquiry'); if(sec && sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* ============ 주소 검색 (다음/카카오 우편번호 서비스) ============ */
@@ -4544,7 +4711,7 @@ const POLICY_HTML = {
 <h4>제4조 (주문제작 · 청약철회)</h4>
 <p>모든 제품은 주문 후 제작되는 주문제작 상품입니다. 입금 확인 후 제작에 착수하면 단순 변심에 따른 취소·환불이 제한됩니다. 다만 제품 불량·파손·오배송은 착불 교환·환불이 가능하며, 배송완료일부터 7일 이내에 주문 조회에서 요청할 수 있습니다.</p>
 <h4>제5조 (A/S)</h4>
-<p>제조 결함에 대해 출고 후 6개월간 무상 A/S를 제공합니다. 문의 010-3368-5507</p>
+<p>제조 결함에 대해 출고 후 6개월간 무상 A/S를 제공합니다. 문의는 홈페이지 💬 문의 · AS 게시판으로 접수해 주세요.</p>
 <h4>제6조 (환불)</h4>
 <p>입금 확인 후 발송 전에는 취소·환불을 요청할 수 있으며, 확인 후 안내드린 계좌로 환불합니다.</p>
 <div class="meta">시행일 2026년 12월 19일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`,
@@ -4565,7 +4732,7 @@ const POLICY_HTML = {
 <h4>동의 거부 권리</h4>
 <p>개인정보 수집·이용 동의를 거부할 수 있습니다. 다만 주문 처리에 필요한 필수 항목에 동의하지 않으시면 주문 접수가 제한됩니다.</p>
 <h4>개인정보 보호책임자</h4>
-<p>허준 · 010-3368-5507 · tricheo@gmail.com</p>
+<p>허준 · tricheo@gmail.com (홈페이지 💬 문의 · AS 접수)</p>
 <div class="meta">시행일 2026년 12월 31일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`
 };
 function openPolicy(kind){
@@ -4845,6 +5012,367 @@ window.addEventListener('resize', syncStatsHeight);
       countVisit();
     }
   }catch(e){}
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   💬 문의 · AS 게시판 — 사이트 v31 (2026-12-31)
+   · POST inquiry_create   → 접수(비밀번호 4~20자, 서버는 salt:SHA-256 해시로만 저장) · 사진 최대 3장 자동 압축
+   · POST inquiry_lookup   → 접수번호(또는 이름) + 비밀번호 일치 시에만 본인 글·사진·답변 반환
+   · POST inquiry_update / inquiry_delete → 본인 비밀번호 일치 시에만
+   · POST inquiry_public_list → 공개여부=public 인 글만 (이름 마스킹 · 연락처·이메일 없음)
+   · 기본 비공개 · 공개는 제품/호환 · 기타 유형에서만 고를 수 있음(배송/입금·AS/부품은 서버에서도 강제 비공개)
+   ═══════════════════════════════════════════════════════════ */
+const INQ_TEXT_MAX = 1000;
+const INQ_PW_MIN = 4, INQ_PW_MAX = 20;
+const INQ_PHOTO_MAX = 3;
+const INQ_PUBLIC_KINDS = ['제품/호환', '기타'];
+const INQ_KINDS = ['제품/호환', '배송/입금', 'AS/부품', '기타'];
+let inqPhotos = [];
+let inqBusyPhotos = 0;
+let inqLookupAuth = null;
+let inqLookupList = [];
+let inqEdit = null;
+let inqDelArm = '';
+function inqEsc(s){ return escHtml(s); }
+function inqPublicKind(kind){ return INQ_PUBLIC_KINDS.indexOf(kind) >= 0; }
+function switchInqTab(which){
+  const isNew = which !== 'lookup';
+  const n = document.getElementById('inqNew'), l = document.getElementById('inqLookup');
+  if(!n || !l) return;
+  n.style.display = isNew ? '' : 'none';
+  l.style.display = isNew ? 'none' : '';
+  const tn = document.getElementById('inqTabNew'), tl = document.getElementById('inqTabLookup');
+  if(tn){ tn.classList.toggle('on', isNew); tn.setAttribute('aria-selected', isNew ? 'true' : 'false'); }
+  if(tl){ tl.classList.toggle('on', !isNew); tl.setAttribute('aria-selected', isNew ? 'false' : 'true'); }
+}
+function inqKindChanged(){
+  const kEl = document.getElementById('inq_kind'); if(!kEl) return;
+  const allowed = inqPublicKind(kEl.value);
+  const pub = document.getElementById('inq_public');
+  if(pub){ if(!allowed) pub.checked = false; pub.disabled = !allowed; }
+  const lab = document.getElementById('inq_pub_label'); if(lab) lab.classList.toggle('off', !allowed);
+  const note = document.getElementById('inq_vis_note');
+  if(note) note.innerHTML = allowed
+    ? '기본은 <b>비공개(비밀글)</b>이에요. <b>제품/호환 · 기타</b> 유형만 공개로 올릴 수 있어요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.'
+    : '<b>배송/입금 · AS/부품</b> 문의는 주문 정보·파손 사진 보호를 위해 <b>비공개로만</b> 접수돼요.';
+}
+function inqErr(msg, id){
+  const e = document.getElementById(id || 'inq_err'); if(!e) return;
+  e.textContent = msg || ''; e.classList.toggle('on', !!msg);
+  if(msg && e.scrollIntoView){ try{ e.scrollIntoView({block:'center', behavior:'smooth'}); }catch(x){} }
+}
+function renderInqPhotos(){
+  const box = document.getElementById('inq_photos_view'); if(!box) return;
+  box.innerHTML = inqPhotos.map((p, idx)=>`<div class="inqthumb"><img src="${p.data}" alt="첨부 사진 ${idx+1}"><button type="button" class="rm" aria-label="사진 ${idx+1} 삭제" onclick="removeInqPhoto(${idx})">✕</button></div>`).join('')
+    + `<button type="button" class="inqadd" id="inq_add_photo" onclick="document.getElementById('inq_photos').click()"${inqPhotos.length >= INQ_PHOTO_MAX ? ' disabled' : ''}>📷 사진 추가 (${inqPhotos.length}/${INQ_PHOTO_MAX})</button>`;
+}
+function removeInqPhoto(idx){ inqPhotos.splice(idx, 1); renderInqPhotos(); }
+async function onInqPhotos(input){
+  const files = Array.from(input.files || []); if(input) input.value = '';
+  if(!files.length) return;
+  const room = INQ_PHOTO_MAX - inqPhotos.length;
+  if(room <= 0){ toast('사진은 최대 ' + INQ_PHOTO_MAX + '장까지 첨부할 수 있어요.'); return; }
+  const take = files.slice(0, room);
+  if(files.length > room) toast('사진은 최대 3장까지 첨부할 수 있어요. ' + room + '장만 추가했어요.');
+  const addBtn = document.getElementById('inq_add_photo'); if(addBtn){ addBtn.disabled = true; addBtn.textContent = '📷 사진 압축 중…'; }
+  inqErr('');
+  inqBusyPhotos++;
+  try{
+    for(const f of take){
+      const r = await compressReviewPhoto(f);
+      if(!r.ok){ toast('⚠️ ' + (r.error || '사진을 첨부하지 못했어요.')); continue; }
+      inqPhotos.push({ data:r.data, mime:r.mime, b64:r.b64, kb:r.kb });
+    }
+  } finally { inqBusyPhotos = Math.max(0, inqBusyPhotos - 1); }
+  renderInqPhotos();
+}
+async function submitInquiry(){
+  const btn = document.getElementById('inq_submit'); if(!btn || btn.disabled) return;
+  const kind = document.getElementById('inq_kind').value;
+  const name = document.getElementById('inq_name').value.trim();
+  const phone = document.getElementById('inq_phone').value.trim();
+  const email = document.getElementById('inq_email').value.trim();
+  const text = document.getElementById('inq_text').value.trim();
+  const pw = document.getElementById('inq_pw').value;
+  const pw2 = document.getElementById('inq_pw2').value;
+  const agreeEl = document.getElementById('inq_agree');
+  const pubEl = document.getElementById('inq_public');
+  if(!name){ inqErr('이름을 적어 주세요.'); return; }
+  if(name.length > 30){ inqErr('이름은 30자 이하로 적어 주세요.'); return; }
+  if(!phone){ inqErr('연락처를 적어 주세요.'); return; }
+  if(!isValidPhone(phone)){ inqErr('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요.'); return; }
+  if(email && !isValidEmail(email)){ inqErr('이메일 주소 형식이 맞지 않아요. 예: name@example.com'); return; }
+  if(!text){ inqErr('문의 내용을 적어 주세요.'); return; }
+  if(text.length > INQ_TEXT_MAX){ inqErr('문의 내용은 ' + INQ_TEXT_MAX + '자 이하로 적어 주세요.'); return; }
+  if(pw.length < INQ_PW_MIN || pw.length > INQ_PW_MAX){ inqErr('비밀번호는 ' + INQ_PW_MIN + '~' + INQ_PW_MAX + '자로 정해 주세요.'); return; }
+  if(pw !== pw2){ inqErr('비밀번호와 비밀번호 확인이 달라요. 같은 비밀번호를 두 번 입력해 주세요.'); return; }
+  if(inqBusyPhotos > 0){ inqErr('사진을 압축하는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
+  if(agreeEl && !agreeEl.checked){ inqErr('개인정보 수집·이용 동의에 체크해 주세요.'); return; }
+  inqErr('');
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = '💌 접수 중…';
+  const wantPublic = !!(pubEl && pubEl.checked) && inqPublicKind(kind);
+  const payload = { type:'inquiry_create', kind, name, phone, email, text, password: pw,
+    visibility: wantPublic ? 'public' : 'private', photos: inqPhotos.map(p=>p.data) };
+  const j = await postJson(payload);
+  btn.disabled = false; btn.textContent = label;
+  if(!j || !j.ok){
+    const map = { bad_password:'비밀번호는 4~20자로 정해 주세요.', bad_kind:'문의 유형을 골라 주세요.', bad_name:'이름을 적어 주세요.',
+      bad_phone:'연락처를 010-1234-5678 형식으로 적어 주세요.', bad_email:'이메일 주소 형식이 맞지 않아요. 예: name@example.com',
+      bad_text:'문의 내용을 적어 주세요.', too_long:'입력한 내용이 너무 깁니다. (내용 1000자 이하)',
+      bad_photo:'JPG · PNG · WebP 사진만 첨부할 수 있어요.', photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.',
+      too_many_photos:'사진은 최대 3장까지 첨부할 수 있어요.', rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',
+      upload_failed:'사진 저장에 실패했어요. 잠시 후 다시 시도해 주세요.' };
+    inqErr((j && (map[j.error] || j.message)) || '문의를 접수하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  inqPhotos = []; renderInqPhotos();
+  const pwEl = document.getElementById('inq_pw'); if(pwEl) pwEl.value = '';
+  const pw2El = document.getElementById('inq_pw2'); if(pw2El) pw2El.value = '';
+  const txEl = document.getElementById('inq_text'); if(txEl) txEl.value = '';
+  if(pubEl) pubEl.checked = false;
+  const done = document.getElementById('inq_new_done');
+  if(done){
+    done.innerHTML = `<div class="inqdone">✅ <b>문의가 접수되었어요!</b><br>접수번호 <span class="no">${inqEsc(j.no)}</span> ${j.visibility === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : '<span class="inqbadge">🔒 비공개</span>'}<br>접수번호와 비밀번호를 꼭 적어 두세요. <b>🔍 내 문의 조회</b>에서 접수번호(또는 이름) + 비밀번호로 답변을 확인할 수 있어요.<div class="inqacts"><button type="button" onclick="inqGoLookup('${inqEsc(j.no)}')">🔍 내 문의 조회하기</button><button type="button" onclick="document.getElementById('inq_new_done').innerHTML=''">확인</button></div></div>`;
+    try{ done.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+  }
+  toast('💌 ' + (j.message || '문의가 접수되었어요.'));
+  loadInqPublic();
+}
+function inqGoLookup(no){
+  switchInqTab('lookup');
+  const idEl = document.getElementById('inq_l_id'); if(idEl) idEl.value = no || '';
+  const pwEl = document.getElementById('inq_l_pw'); if(pwEl){ pwEl.value = ''; setTimeout(()=>{ try{ pwEl.focus(); }catch(e){} }, 80); }
+  inqErr('', 'inq_l_err');
+  const sec = document.getElementById('inquiry'); if(sec && sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+/* ============ 🔍 내 문의 조회 ============ */
+async function lookupInquiry(){
+  const id = document.getElementById('inq_l_id').value.trim();
+  const pw = document.getElementById('inq_l_pw').value;
+  const box = document.getElementById('inq_l_results');
+  inqErr('', 'inq_l_err');
+  if(!id){ inqErr('접수번호 또는 이름을 적어 주세요.', 'inq_l_err'); return; }
+  if(!pw){ inqErr('비밀번호를 적어 주세요.', 'inq_l_err'); return; }
+  const btn = document.getElementById('inq_l_btn');
+  if(btn){ btn.disabled = true; btn.textContent = '🔍 찾는 중…'; }
+  if(box) box.innerHTML = '<div class="inqempty">조회 중…</div>';
+  const j = await postJson({ type:'inquiry_lookup', id, password: pw });
+  if(btn){ btn.disabled = false; btn.textContent = '🔍 내 문의 찾기'; }
+  inqDelArm = ''; inqEdit = null;
+  if(!j || !j.ok){
+    inqLookupList = [];
+    if(box) box.innerHTML = '';
+    const msg = (j && (j.error === 'rate_limited' || j.error === 'not_found' || j.error === 'need_input' || j.error === 'bad_input') ? j.message : '') || '조회에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    inqErr(msg, 'inq_l_err');
+    return;
+  }
+  inqLookupAuth = { id, pw };
+  inqLookupList = Array.isArray(j.inquiries) ? j.inquiries : [];
+  renderInqLookup();
+}
+function inqVisBadge(v){ return v === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : '<span class="inqbadge">🔒 비공개</span>'; }
+function inqStatusBadge(st, del){
+  if(del) return '<span class="inqbadge">삭제됨</span>';
+  return st === '답변완료' ? '<span class="inqbadge done">✅ 답변완료</span>' : '<span class="inqbadge wait">⏳ 답변 대기</span>';
+}
+function renderInqLookup(){
+  const box = document.getElementById('inq_l_results'); if(!box) return;
+  if(!inqLookupList.length){ box.innerHTML = '<div class="inqempty">표시할 문의가 없어요.</div>'; return; }
+  box.innerHTML = inqLookupList.map(renderInqItem).join('');
+}
+function renderInqItem(q){
+  const editing = inqEdit && inqEdit.no === q.no;
+  let html = `<div class="inqitem" data-inq-no="${inqEsc(q.no)}">`;
+  html += `<div class="iqtop"><span class="iqno">${inqEsc(q.no)}</span><span class="inqbadge">${inqEsc(q.kind || '')}</span>${inqVisBadge(q.visibility)}${inqStatusBadge(q.status, q.deleted)}<span class="iqmeta">${inqEsc(String(q.at || '').slice(0, 16))}</span></div>`;
+  if(editing){ html += inqEditFormHtml(q); return html + '</div>'; }
+  if(q.deleted){ html += '<div class="iqtext">삭제한 문의예요.</div></div>'; return html; }
+  html += `<div class="iqtext">${inqEsc(q.text || '')}</div>`;
+  const photos = (Array.isArray(q.photos) ? q.photos : []).filter(u => String(u).indexOf('data:image/') === 0);
+  if(photos.length){
+    html += '<div class="iqphotos">' + photos.map((u, i)=>`<button type="button" onclick="openLightbox(this.querySelector('img').src, '문의 사진 ${i+1}')" aria-label="문의 사진 ${i+1} 크게 보기"><img src="${inqEsc(u)}" alt="문의 사진 ${i+1}"></button>`).join('') + '</div>';
+  }
+  if(q.answer){
+    html += `<div class="inqans"><div class="lab">💬 준크래프트 답변${q.answeredAt ? ' · ' + inqEsc(String(q.answeredAt).slice(0, 16)) : ''}</div><div class="body">${inqEsc(q.answer)}</div></div>`;
+  } else {
+    html += '<div class="lnote">아직 답변 전이에요. 답변이 달리면 이 화면에서 바로 볼 수 있어요.</div>';
+  }
+  if(inqDelArm === q.no){
+    html += `<div class="inqdel">이 문의를 정말 삭제할까요?<br>삭제하면 내용과 사진이 지워지고 되돌릴 수 없어요.<div class="inqacts"><button type="button" class="danger" id="inq_del_ok" onclick="confirmInqDelete()">🗑️ 삭제하기</button><button type="button" onclick="cancelInqDelete()">취소</button></div></div>`;
+  } else {
+    html += `<div class="inqacts"><button type="button" onclick="openInqEdit('${inqEsc(q.no)}')">✏️ 수정</button><button type="button" class="danger" onclick="armInqDelete('${inqEsc(q.no)}')">🗑️ 삭제</button></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+/* ── ✏️ 수정 ── */
+function openInqEdit(no){
+  const q = inqLookupList.find(x => x.no === no); if(!q) return;
+  const refs = Array.isArray(q.photoRefs) ? q.photoRefs : [];
+  const datas = Array.isArray(q.photos) ? q.photos : [];
+  const keep = [];
+  for(let i = 0; i < refs.length; i++) if(datas[i]) keep.push({ ref: refs[i], data: datas[i] });
+  inqDelArm = '';
+  inqEdit = { no, kind: q.kind || '기타', email: q.email || '', text: q.text || '', visibility: q.visibility === 'public' ? 'public' : 'private', keep, photos: [], busy: false, busyPhotos: 0, err: '' };
+  renderInqLookup();
+  const it = document.querySelector('.inqitem[data-inq-no="' + no + '"]'); if(it && it.scrollIntoView){ try{ it.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+}
+function captureInqEdit(){
+  if(!inqEdit) return;
+  const k = document.getElementById('inqe_kind'); if(k) inqEdit.kind = k.value;
+  const t = document.getElementById('inqe_text'); if(t) inqEdit.text = t.value;
+  const em = document.getElementById('inqe_email'); if(em) inqEdit.email = em.value.trim();
+  const p = document.getElementById('inqe_public'); if(p && !p.disabled) inqEdit.visibility = p.checked ? 'public' : 'private';
+}
+function closeInqEdit(){ inqEdit = null; renderInqLookup(); }
+function onInqEditKindChanged(){
+  if(!inqEdit) return;
+  captureInqEdit();
+  if(!inqPublicKind(inqEdit.kind)) inqEdit.visibility = 'private';
+  renderInqLookup();
+}
+function removeInqEditKeep(idx){
+  if(!inqEdit) return;
+  captureInqEdit();
+  inqEdit.keep.splice(idx, 1);
+  renderInqLookup();
+}
+function removeInqEditPhoto(idx){
+  if(!inqEdit) return;
+  captureInqEdit();
+  inqEdit.photos.splice(idx, 1);
+  renderInqLookup();
+}
+async function onInqEditPhotos(input){
+  const files = Array.from(input.files || []); if(input) input.value = '';
+  if(!files.length || !inqEdit) return;
+  captureInqEdit();
+  const room = INQ_PHOTO_MAX - (inqEdit.keep.length + inqEdit.photos.length);
+  if(room <= 0){ toast('사진은 최대 ' + INQ_PHOTO_MAX + '장까지 첨부할 수 있어요.'); return; }
+  const take = files.slice(0, room);
+  if(files.length > room) toast('사진은 최대 3장까지 첨부할 수 있어요. ' + room + '장만 추가했어요.');
+  inqEdit.busyPhotos++;
+  try{
+    for(const f of take){
+      const r = await compressReviewPhoto(f);
+      if(!r.ok){ toast('⚠️ ' + (r.error || '사진을 첨부하지 못했어요.')); continue; }
+      if(inqEdit) inqEdit.photos.push({ data:r.data, mime:r.mime, b64:r.b64, kb:r.kb });
+    }
+  } finally { if(inqEdit) inqEdit.busyPhotos = Math.max(0, inqEdit.busyPhotos - 1); }
+  renderInqLookup();
+}
+function inqEditFormHtml(q){
+  const e = inqEdit;
+  const pubOk = inqPublicKind(e.kind);
+  const kinds = INQ_KINDS.map(k=>`<option value="${k}"${k === e.kind ? ' selected' : ''}>${k}</option>`).join('');
+  const keep = e.keep.map((p, idx)=>`<div class="inqthumb"><img src="${inqEsc(p.data)}" alt="기존 사진 ${idx+1}"><button type="button" class="rm" aria-label="기존 사진 ${idx+1} 삭제" onclick="removeInqEditKeep(${idx})">✕</button></div>`).join('');
+  const news = e.photos.map((p, idx)=>`<div class="inqthumb"><img src="${p.data}" alt="새 사진 ${idx+1}"><button type="button" class="rm" aria-label="새 사진 ${idx+1} 삭제" onclick="removeInqEditPhoto(${idx})">✕</button></div>`).join('');
+  const total = e.keep.length + e.photos.length;
+  return `<div class="inqf"><label for="inqe_kind">유형</label><select id="inqe_kind" onchange="onInqEditKindChanged()">${kinds}</select></div>
+    <div class="inqf"><label for="inqe_text">내용</label><textarea id="inqe_text" rows="4" maxlength="${INQ_TEXT_MAX}">${inqEsc(e.text || '')}</textarea></div>
+    <div class="inqf"><label for="inqe_email">이메일 (선택)</label><input id="inqe_email" type="email" maxlength="254" value="${inqEsc(e.email || '')}"></div>
+    <div class="inqf"><label>사진 (최대 ${INQ_PHOTO_MAX}장)</label><input type="file" id="inqe_photos" accept="image/*" multiple onchange="onInqEditPhotos(this)" style="display:none">
+      <div class="inqphotos" id="inqe_photos_view">${keep}${news}<button type="button" class="inqadd" id="inqe_add_photo" onclick="document.getElementById('inqe_photos').click()"${total >= INQ_PHOTO_MAX ? ' disabled' : ''}>📷 사진 추가 (${total}/${INQ_PHOTO_MAX})</button></div></div>
+    <div class="inqf inqvis"><label class="inqchk${pubOk ? '' : ' off'}" id="inqe_pub_label"><input type="checkbox" id="inqe_public"${e.visibility === 'public' && pubOk ? ' checked' : ''}${pubOk ? '' : ' disabled'}> <span>🌐 이 문의를 <b>공개</b>로 올리기 (이름 마스킹 · 연락처·이메일 비공개)</span></label>
+      <div class="vnote">${pubOk ? '기본은 비공개(비밀글)예요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 보이지 않아요</b>.' : '<b>배송/입금 · AS/부품</b> 문의는 <b>비공개로만</b> 저장돼요.'}</div></div>
+    <div class="inqerr${e.err ? ' on' : ''}" id="inqe_err" role="alert">${inqEsc(e.err || '')}</div>
+    <div class="inqacts"><button type="button" class="save" id="inqe_save" onclick="saveInqEdit()"${e.busy ? ' disabled' : ''}>${e.busy ? '저장 중…' : '💾 수정 저장'}</button><button type="button" onclick="closeInqEdit()">닫기</button></div>`;
+}
+async function saveInqEdit(){
+  if(!inqEdit || inqEdit.busy || !inqLookupAuth) return;
+  captureInqEdit();
+  const e = inqEdit;
+  const text = String(e.text || '').trim();
+  if(!text){ e.err = '문의 내용을 적어 주세요.'; renderInqLookup(); return; }
+  if(text.length > INQ_TEXT_MAX){ e.err = '문의 내용은 ' + INQ_TEXT_MAX + '자 이하로 적어 주세요.'; renderInqLookup(); return; }
+  if(e.email && !isValidEmail(e.email)){ e.err = '이메일 주소 형식이 맞지 않아요. 예: name@example.com'; renderInqLookup(); return; }
+  if(e.busyPhotos > 0){ e.err = '사진을 압축하는 중이에요. 잠시 후 다시 눌러 주세요.'; renderInqLookup(); return; }
+  e.err = ''; e.busy = true; renderInqLookup();
+  const vis = inqPublicKind(e.kind) && e.visibility === 'public' ? 'public' : 'private';
+  const j = await postJson({ type:'inquiry_update', no:e.no, password: inqLookupAuth.pw, kind:e.kind, email:e.email, text, visibility:vis,
+    keepPhotos: e.keep.map(p=>p.ref), photos: e.photos.map(p=>p.data) });
+  if(!j || !j.ok){
+    if(inqEdit){
+      inqEdit.busy = false;
+      const map = { not_found:'접수번호(또는 이름)와 비밀번호가 일치하는 문의를 찾지 못했어요.', inquiry_locked:'삭제된 문의는 수정할 수 없어요.',
+        bad_text:'문의 내용을 적어 주세요.', too_long:'문의 내용은 1000자 이하로 적어 주세요.', bad_email:'이메일 주소 형식이 맞지 않아요.',
+        bad_photo:'사진 형식이 올바르지 않아요. 다시 첨부해 주세요.', too_many_photos:'사진은 최대 3장까지 첨부할 수 있어요.',
+        photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.', rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',
+        upload_failed:'사진 저장에 실패했어요. 잠시 후 다시 시도해 주세요.' };
+      inqEdit.err = (j && (map[j.error] || j.message)) || '문의를 수정하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      renderInqLookup();
+    }
+    return;
+  }
+  const idx = inqLookupList.findIndex(x => x.no === e.no);
+  if(idx >= 0 && j.inquiry) inqLookupList[idx] = j.inquiry;
+  inqEdit = null;
+  renderInqLookup();
+  loadInqPublic();
+  toast('✏️ ' + (j.message || '문의가 수정되었어요.'));
+}
+/* ── 🗑️ 삭제 (인앱 확인) ── */
+function armInqDelete(no){ inqDelArm = no; inqEdit = null; renderInqLookup(); }
+function cancelInqDelete(){ inqDelArm = ''; renderInqLookup(); }
+async function confirmInqDelete(){
+  const no = inqDelArm; if(!no || !inqLookupAuth) return;
+  const btn = document.getElementById('inq_del_ok');
+  if(btn){ btn.disabled = true; btn.textContent = '삭제 중…'; }
+  const j = await postJson({ type:'inquiry_delete', no, password: inqLookupAuth.pw });
+  if(!j || !j.ok){
+    if(btn){ btn.disabled = false; btn.textContent = '🗑️ 삭제하기'; }
+    const map = { not_found:'접수번호(또는 이름)와 비밀번호가 일치하는 문의를 찾지 못했어요.', inquiry_locked:'이미 삭제된 문의예요.',
+      rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.' };
+    toast('⚠️ ' + ((j && (map[j.error] || j.message)) || '문의를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.'));
+    return;
+  }
+  const idx = inqLookupList.findIndex(x => x.no === no);
+  if(idx >= 0){
+    const q = inqLookupList[idx];
+    q.deleted = true; q.status = j.status || '삭제(본인)'; q.text = ''; q.photos = []; q.photoRefs = []; q.visibility = 'private';
+  }
+  inqDelArm = '';
+  renderInqLookup();
+  loadInqPublic();
+  toast('🗑️ ' + (j.message || '문의가 삭제되었어요.'));
+}
+/* ============ 🌐 공개 문의 · 답변 목록 ============ */
+async function loadInqPublic(){
+  const box = document.getElementById('inq_public_list'); if(!box || !ORDER_ENDPOINT) return;
+  const j = await postJson({ type:'inquiry_public_list' });
+  if(!j || !j.ok){ box.innerHTML = '<div class="inqempty">공개 문의를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</div>'; return; }
+  const list = Array.isArray(j.inquiries) ? j.inquiries : [];
+  if(!list.length){ box.innerHTML = '<div class="inqempty">아직 공개로 올라온 문의가 없어요.<br><b>제품/호환 · 기타</b> 문의는 작성할 때 <b>🌐 공개</b>를 고를 수 있어요.</div>'; return; }
+  box.innerHTML = list.map(pubCardHtml).join('');
+}
+function pubCardHtml(q){
+  const photos = (Array.isArray(q.photos) ? q.photos : []).filter(u => String(u).indexOf('data:image/') === 0);
+  let html = '<div class="inqpubcard">';
+  html += `<div class="iqtop"><span class="inqbadge">${inqEsc(q.kind || '')}</span><span class="inqbadge pub">🌐 공개</span>${q.status === '답변완료' ? '<span class="inqbadge done">✅ 답변완료</span>' : '<span class="inqbadge wait">⏳ 답변 대기</span>'}<span class="iqmeta">${inqEsc(q.name || '*')}</span><span class="iqmeta">· ${inqEsc(String(q.at || '').slice(0, 16))}</span></div>`;
+  html += `<div class="iqtext">${inqEsc(q.text || '')}</div>`;
+  if(photos.length){
+    html += '<div class="iqphotos">' + photos.map((u, i)=>`<button type="button" onclick="openLightbox(this.querySelector('img').src, '공개 문의 사진 ${i+1}')" aria-label="공개 문의 사진 ${i+1} 크게 보기"><img src="${inqEsc(u)}" alt="공개 문의 사진 ${i+1}" loading="lazy"></button>`).join('') + '</div>';
+  }
+  if(q.answer){
+    html += `<div class="inqans"><div class="lab">💬 준크래프트 답변${q.answeredAt ? ' · ' + inqEsc(String(q.answeredAt).slice(0, 16)) : ''}</div><div class="body">${inqEsc(q.answer)}</div></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+/* ============ 초기화 ============ */
+(function initInquiry(){
+  try{ inqKindChanged(); }catch(e){}
+  try{
+    const ph = document.getElementById('inq_phone');
+    if(ph) ph.addEventListener('input', function(){ const f = formatPhoneInput(ph.value); if(f !== ph.value) ph.value = f; });
+    const pw2 = document.getElementById('inq_l_pw');
+    if(pw2) pw2.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); lookupInquiry(); } });
+    const idEl = document.getElementById('inq_l_id');
+    if(idEl) idEl.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); lookupInquiry(); } });
+  }catch(e){}
+  try{ loadInqPublic(); }catch(e){}
 })();
 </script>
 </body>
