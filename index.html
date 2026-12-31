@@ -904,6 +904,15 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 #inquiry .inqpubcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:7px}
 #inquiry .inqpubcard .iqtop{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 #inquiry .inqpubcard .iqtext{font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:5px}
+#inquiry .pwwrap{position:relative}
+#inquiry .pwwrap input{padding-right:76px}
+#inquiry .pwtog{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:38px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text2);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.3;white-space:nowrap}
+#inquiry .pwtog:active{background:var(--bg2)}
+.acctmini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--text2);line-height:1.5}
+.acctmini b{color:var(--amber-dark)}
+.acctmini .acct-copy{font-family:inherit;font-size:12px;font-weight:800;color:var(--amber-dark);background:#fff;border:1px solid var(--amber-line);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap;line-height:1.5}
+.acct .acctwarn{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;color:#92400e;line-height:1.55}
+footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:7px 10px;margin-bottom:9px;font-size:11.5px;font-weight:700;color:#6b4a22;line-height:1.55}
 @media(max-width:380px){#inquiry .inqrow2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -1058,13 +1067,13 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
         <div class="inqphotos" id="inq_photos_view"><button type="button" class="inqadd" id="inq_add_photo" onclick="document.getElementById('inq_photos').click()">📷 사진 추가 (0/3)</button></div>
         <div class="inqhint">긴 변 800px · 품질 0.78로 자동 압축돼요 (원본 1장 최대 10MB) · 파손·불량 부위를 찍어 주세요.</div>
       </div>
-      <div class="inqrow2">
-        <div class="inqf"><label for="inq_pw">비밀번호 (4~20자)</label><input id="inq_pw" type="password" maxlength="20" placeholder="본인 확인용 비밀번호" autocomplete="new-password"></div>
-        <div class="inqf"><label for="inq_pw2">비밀번호 확인</label><input id="inq_pw2" type="password" maxlength="20" placeholder="한 번 더 입력" autocomplete="new-password"></div>
+      <div class="inqf">
+        <label for="inq_pw">비밀번호 (6~20자)</label>
+        <div class="pwwrap"><input id="inq_pw" type="password" maxlength="20" placeholder="본인 확인용 비밀번호 (6자 이상)" autocomplete="new-password"><button type="button" class="pwtog" id="inq_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('inq_pw', this)">👁 보기</button></div>
       </div>
       <div class="inqf inqvis" id="inq_vis_box">
-        <label class="inqchk" id="inq_pub_label"><input type="checkbox" id="inq_public"> <span>🌐 이 문의를 <b>공개</b>로 올리기 (질문·답변을 다른 분들도 볼 수 있어요)</span></label>
-        <div class="vnote" id="inq_vis_note">기본은 <b>비공개(비밀글)</b>예요. <b>제품/호환 · 기타</b> 유형만 공개로 올릴 수 있어요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.</div>
+        <label class="inqchk" id="inq_pub_label"><input type="checkbox" id="inq_public"> <span>🌐 이 문의를 <b>공개</b>로 신청하기 (사장님 승인 후 공개 · 질문·답변을 다른 분들도 볼 수 있어요)</span></label>
+        <div class="vnote" id="inq_vis_note">기본은 <b>비공개(비밀글)</b>예요. <b>제품/호환 · 기타</b> 유형만 공개로 신청할 수 있어요. 공개는 <b>사장님 승인 후</b> 공개 목록에 보이고, 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.</div>
       </div>
       <div class="inqf">
         <label class="inqchk" for="inq_agree"><input type="checkbox" id="inq_agree"> <span>[필수] 문의·AS 처리를 위한 개인정보 수집·이용에 동의해요 (이름·연락처·이메일(선택)·내용·사진)</span></label>
@@ -1078,7 +1087,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
       <h4>🔍 내 문의 조회</h4>
       <div class="inqnote">접수할 때 받은 <b>접수번호</b>(또는 <b>이름</b>)와 <b>비밀번호</b>를 넣으면 본인 문의와 <b>답변</b>을 볼 수 있어요. 비밀번호가 맞아야만 열려요.</div>
       <div class="inqf"><label for="inq_l_id">접수번호 또는 이름</label><input id="inq_l_id" type="text" maxlength="60" placeholder="예: Q-3F7A9C2B 또는 홍길동" autocomplete="off"></div>
-      <div class="inqf"><label for="inq_l_pw">비밀번호</label><input id="inq_l_pw" type="password" maxlength="20" placeholder="문의 접수 때 정한 비밀번호" autocomplete="off"></div>
+      <div class="inqf"><label for="inq_l_pw">비밀번호</label><div class="pwwrap"><input id="inq_l_pw" type="password" maxlength="20" placeholder="문의 접수 때 정한 비밀번호" autocomplete="off"><button type="button" class="pwtog" id="inq_l_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('inq_l_pw', this)">👁 보기</button></div></div>
       <div class="inqerr" id="inq_l_err" role="alert"></div>
       <button type="button" class="inqbtn" id="inq_l_btn" onclick="lookupInquiry()">🔍 내 문의 찾기</button>
       <div class="inqres" id="inq_l_results"></div>
@@ -1087,7 +1096,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
     <div class="inqpubwrap">
       <div class="sechead">
         <h3>🌐 공개 문의 · 답변</h3>
-        <span class="secsub">작성자가 공개로 올린 질문과 답변 · 이름은 마스킹</span>
+        <span class="secsub">사장님 승인 후 공개된 질문과 답변 · 이름은 마스킹</span>
       </div>
       <div id="inq_public_list"><div class="inqempty">공개 문의를 불러오는 중…</div></div>
     </div>
@@ -1107,6 +1116,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   </section>
 
   <footer>
+    <div class="footwarn">🔒 입금 계좌는 카카오뱅크 허준(3333-37-0702785) 하나뿐입니다. 다른 계좌·문자는 사칭입니다.</div>
     <div><b>준크래프트</b> · 주문 제작 목공지그</div>
     <div class="foot-grid">
       <div class="biz">
@@ -1203,7 +1213,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <button type="button" class="btn-ghost" onclick="cancelEdit()">수정 그만두기</button>
         </div>
         <div class="order">
-          <div class="f"><label>주문자명</label><input id="f_name" placeholder="홍길동"></div>
+          <div class="f"><label>주문자명</label><input id="f_name" maxlength="20" placeholder="홍길동"></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
@@ -1282,6 +1292,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
           <div id="d_ship_tag"></div>
           <div id="d_saved"></div>
           <div class="row total"><span>총 결제금액</span><b id="d_total"></b></div>
+          <div class="acctwarn">🔒 입금 계좌는 카카오뱅크 허준 하나뿐입니다. 다른 계좌·문자는 사칭입니다.</div>
         </div>
         <div class="ordertxt" id="ordertxt"></div>
         <button class="btn-main" id="done_retry_btn" style="display:none" onclick="retryUnconfirmedOrder()">📨 주문서 다시 보내기</button>
@@ -2283,12 +2294,23 @@ function readPendingOrder(){
 }
 function writePendingOrder(p){ try{ sessionStorage.setItem(PENDING_ORDER_SS_KEY, JSON.stringify(p)); }catch(e){} }
 function clearPendingOrder(){ try{ sessionStorage.removeItem(PENDING_ORDER_SS_KEY); }catch(e){} }
-/* 장바구니(상품·옵션·수량·쿠폰 선택)로 만든 짧은 해시 — 이 값이 같을 때만 이전 접수번호를 재사용한다 */
+/* 장바구니(상품·옵션·수량·쿠폰 선택) + 주문 정보(이름·전화·주소·현금영수증·요청사항·이메일)로 만든 짧은 해시 —
+   이 값이 같을 때만 이전 접수번호를 재사용한다. v36: 정보까지 포함해, 정보를 고쳐 다시 보낼 때 예전 접수번호가
+   '이미 접수됨(duplicate)'으로 둔갑해 수정 내용이 버려지던 문제를 막는다. */
 function cartOrderHash(o){
   try{
     const items = (o && Array.isArray(o.items) ? o.items : []).map(i => [i.id, i.option || '', i.qty].join('|')).sort().join(';');
     const cpn = (o && o.useCoupon) ? ((o.couponKind || '') + ':' + (Number(o.couponDiscount) || 0)) : '';
-    const base = items + '#' + cpn;
+    const info = [
+      String((o && o.name) || '').trim(),
+      digitsOnly((o && o.phone) || ''),
+      String((o && (o.addrBase || o.address)) || '').replace(/\s+/g, ' ').trim(),
+      String((o && o.addrDetail) || '').trim(),
+      String((o && o.receipt) || 'none') + ':' + digitsOnly((o && o.receiptValue) || ''),
+      String((o && o.memo) || '').trim(),
+      String((o && o.email) || '').trim().toLowerCase()
+    ].join('~');
+    const base = items + '#' + cpn + '#' + info;
     let h = 2166136261 >>> 0;
     for(let i = 0; i < base.length; i++){ h ^= base.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return h.toString(36) + '_' + base.length;
@@ -2935,6 +2957,8 @@ function showSec(v, fromClick){
     try{ history.replaceState(null, '', isInq ? '#inquiry' : (curView === 'sets' ? '#sets' : location.pathname + location.search)); }catch(e){}
   }
   curSec = v;
+  /* v36: 공개 문의 목록은 💬 문의 · AS 탭을 열 때만 지연 로딩한다(페이지 초기 로드 호출 제거) */
+  if(isInq && typeof window.ensureInqPublic === 'function'){ try{ window.ensureInqPublic(); }catch(e){} }
 }
 function secScrollY(){
   const nav = document.getElementById('sectabs'), top = document.getElementById('viewtabs'), bar = document.getElementById('statsbar');
@@ -3617,6 +3641,10 @@ function homeCardHtml(o, i){
     ${lookupReceiptHtml(o)}
     <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>
     ${trackingBoxHtml(o)}`;
+  /* v36: 미입금 주문 카드 — 입금 계좌 + 계좌 복사 버튼 */
+  if(o.unpaid && !o.cancelled && o.status !== '취소'){
+    html += `<div class="acctmini"><span>입금 계좌 <b>카카오뱅크 ${ACCOUNT_NUMBER} (허준)</b></span><button type="button" class="acct-copy" onclick="copyAccount()">계좌 복사</button></div><div class="lnote" style="margin-top:4px">🔒 입금 계좌는 카카오뱅크 허준 하나뿐입니다. 다른 계좌·문자는 사칭입니다.</div>`;
+  }
   if(o.requestStatus){
     html += `<div class="lnote" style="margin-top:8px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:8px 10px">📩 <b>${escHtml(o.requestStatus)}</b> 접수됨${o.requestAt ? ' · ' + escHtml(o.requestAt) : ''}<br>${escHtml(o.requestDetail || '')}</div>`;
   }
@@ -3625,6 +3653,10 @@ function homeCardHtml(o, i){
       <button class="btn primary" onclick="startEdit(lookupOrders[${i}])">✏️ 주문 수정</button>
       <button class="btn danger" onclick="cancelOrderAsk(${i})">${cancelArm === i ? '⚠️ 정말 취소할까요?' : '주문 취소'}</button>
     </div>`;
+    /* v36: 취소 확인 단계 — 이미 입금했으면 취소하지 말고 문의·AS로 안내 */
+    if(cancelArm === i){
+      html += `<div class="lnote" style="margin-top:6px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:9px;padding:8px 10px">💰 <b>이미 입금하셨다면 취소하지 말고</b> <a href="#inquiry" onclick="closeModal();return openInq('new')">💬 문의 · AS</a>로 알려 주세요.</div>`;
+    }
   } else if(o.canRefund){
     html += `<div class="lnote">✅ 주문 확정 — 입금이 확인돼 품목은 직접 수정할 수 없어요. 취소·환불이 필요하면 요청해 주세요.</div>
       <div class="lact"><button class="btn danger" onclick="toggleReqForm(${i},'refund')">취소·환불 요청</button></div>`;
@@ -3640,7 +3672,10 @@ function homeCardHtml(o, i){
   /* ⭐ 고객 후기 — 배송완료 12차 주문만 작성 가능(주문번호당 1회). v16: 작성 즉시 자동 공개 + 후기 쿠폰 즉시 활성화
      v30: 공개 후기는 작성자 본인만(내 주문 조회 이름+전화 일치) ✏️ 수정 / 🗑️ 삭제. 숨김·삭제된 후기는 안내만 보여 준다 */
   if(!o.old && o.shipped && !o.cancelled){
-    if(o.reviewed){
+    if(o.requestStatus && !o.reviewed){
+      /* v36: 환불·반품 요청 중인 주문은 후기 작성·3,000원 쿠폰 발급 거부 */
+      html += `<div class="lnote">📩 ${escHtml(o.requestStatus)} 처리 중인 주문은 후기를 작성할 수 없어요. (요청이 끝난 뒤 다시 확인해 주세요)</div>`;
+    } else if(o.reviewed){
       const rst = String(o.reviewStatus || '공개');
       const cs = String(o.couponStatus || '');
       const couponUsed = (cs === '사용' || cs === '사용완료');
@@ -3725,6 +3760,7 @@ function reviewFormHtml(i){
 }
 function openReviewForm(i){
   const o = lookupOrders[i]; if(!o) return;
+  if(o.requestStatus){ toast('📩 ' + o.requestStatus + ' 처리 중인 주문은 후기를 작성할 수 없어요.'); return; }
   reqOpen = null;
   reviewOpen = { i, mode: 'new' };
   reviewDraft = { i, mode: 'new', text: '', insta: '', photos: [], keepPhotos: [] };
@@ -3904,6 +3940,7 @@ async function submitReview(i){
     const map = { not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', forbidden:'주문자 정보가 일치하지 않아요.',
       not_delivered:'배송완료된 주문만 후기를 작성할 수 있어요.', already_reviewed:'이미 이 주문에 후기를 작성했어요.',
       review_locked: '숨김·삭제된 후기는 수정할 수 없어요.',
+      request_in_progress:'환불·반품 요청 중인 주문은 후기를 작성할 수 없어요.',
       bad_text:'후기 내용을 적어 주세요.', too_long:'후기는 500자 이하로 적어 주세요.',
       bad_insta:'인스타그램 링크는 https://www.instagram.com/... 주소만 넣을 수 있어요.',
       bad_photo:'JPG · PNG · WebP 사진만 첨부할 수 있어요.', photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.',
@@ -4141,6 +4178,61 @@ function parseReceipt(v){
   if(t.indexOf('지출증빙용') === 0) return { kind:'expense', val:t.replace('지출증빙용','').trim() };
   return { kind:'none', val:'' };
 }
+/* v36: 주문자명 검증 — 20자 이하, URL·8자리 이상 숫자열 금지(주문 확인 메일 스팸 악용 방지, 서버 validateOrder_ 와 같은 규칙) */
+function orderNameError(name){
+  const s = String(name == null ? '' : name).trim();
+  if(!s) return '주문자명을 적어 주세요.';
+  if(s.length > 20) return '주문자명은 20자 이하로 적어 주세요.';
+  const low = s.toLowerCase();
+  if(low.indexOf('http') >= 0 || low.indexOf('www.') >= 0 || low.indexOf('://') >= 0 || low.indexOf('.com') >= 0 || low.indexOf('.kr') >= 0) return '주문자명에 주소(URL)는 넣을 수 없어요. 이름만 적어 주세요.';
+  if(digitsOnly(s).length >= 8) return '주문자명에 전화번호 같은 숫자 나열은 넣을 수 없어요. 이름만 적어 주세요.';
+  return '';
+}
+/* v36: 수정 재전송 확인용 — 조회 응답(hit)이 방금 보낸 주문서(o)와 주소·품목·연락처·현금영수증·요청사항까지 똑같은지 대조 */
+function orderItemsKeyFromPayload(o){
+  const m = {};
+  (o.items || []).forEach(i=>{
+    const opt = i.option ? String(i.option).replace(/\s*\(\+[\d,]+원\)\s*$/,'').trim() : '';
+    const k = i.id + '::' + opt;
+    m[k] = (m[k] || 0) + (Number(i.qty) || 0);
+  });
+  return m;
+}
+function orderItemsKeyFromSummary(o){
+  const parsed = parseSummaryToCart(o.summary || '');
+  if(parsed.unmatched.length) return null;
+  const m = {};
+  for(const k of Object.keys(parsed.cart)){
+    const info = itemInfo(k);
+    const id = info.set ? ('set-' + info.set.id) : info.p.id;
+    const opt = info.opt ? optLabel(info.opt) : '';
+    const kk = id + '::' + opt;
+    m[kk] = (m[kk] || 0) + parsed.cart[k];
+  }
+  return m;
+}
+function orderMatchesLookup(o, hit){
+  if(!o || !hit || hit.old) return false;
+  const nw = s => String(s == null ? '' : s).replace(/\s+/g,' ').trim();
+  if(Number(hit.total) !== Number(o.total)) return false;
+  if(Number(hit.goodsTotal) !== Number(o.goodsTotal)) return false;
+  if(Number(hit.shipping) !== Number(o.shipping)) return false;
+  if(Number(hit.couponDiscount || 0) !== Number(o.couponDiscount || 0)) return false;
+  if(nw(hit.name) !== nw(o.name)) return false;
+  if(digitsOnly(hit.phone) !== digitsOnly(o.phone)) return false;
+  if(nw(hit.addrBase) !== nw(o.addrBase)) return false;
+  if(nw(hit.addrDetail) !== nw(o.addrDetail)) return false;
+  if(nw(hit.memo) !== nw(o.memo)) return false;
+  const hr = parseReceipt(hit.receipt);
+  const pr = (o.receipt && o.receipt !== 'none') ? parseReceipt((o.receipt === 'income' ? '소득공제용 ' : '지출증빙용 ') + (o.receiptValue || '')) : { kind:'none', val:'' };
+  if(hr.kind !== pr.kind || digitsOnly(hr.val) !== digitsOnly(pr.val)) return false;
+  const a = orderItemsKeyFromPayload(o), b = orderItemsKeyFromSummary(hit);
+  if(!b) return false;
+  const ka = Object.keys(a).sort(), kb = Object.keys(b).sort();
+  if(ka.length !== kb.length) return false;
+  for(let i = 0; i < ka.length; i++){ if(ka[i] !== kb[i] || a[ka[i]] !== b[kb[i]]) return false; }
+  return true;
+}
 function parseSummaryToCart(summary){
   const out = { cart:{}, unmatched:[] };
   const s = String(summary || '');
@@ -4367,8 +4459,9 @@ async function saveOrder(o){
     break;
   }
   if(j && j.ok){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, emailStatus:j.emailStatus || ''}; }
-  /* v24: 같은 접수번호가 이미 저장돼 있다는 응답은 '이미 접수됨(성공)'으로 깨끗하게 처리 */
-  if(j && !j.ok && j.error === 'duplicate_orderNo'){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, duplicate:true, emailStatus:''}; }
+  /* v36: 같은 접수번호가 이미 저장돼 있다는 응답 — 예전에는 무조건 접수 성공으로 넘겼지만,
+     이제는 내용이 다를 수 있으니(중복 접수) 성공으로 넘기지 않고 안내를 보여 준다(정보를 바꿨으면 해시가 달라 새 번호로 접수). */
+  if(j && !j.ok && j.error === 'duplicate_orderNo'){ clearPendingOrder(); return {state:'rejected', orderNo:o.orderNo, error:'duplicate_orderNo', message:'이미 접수된 주문입니다 — 기존 접수 내용을 확인해 주세요.'}; }
   /* v24(#10): server_error 는 행 저장 뒤 예외일 수 있으니 ?check= 확인으로 넘긴다. 그 밖의 거절은 그대로 안내 */
   if(j && !j.ok && j.error !== 'server_error') return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
   /* 응답을 못 읽었거나 server_error — 접수번호로 시트 적재를 최대 30초까지 확인한다(#4) */
@@ -4400,7 +4493,8 @@ function showDone(o, stateHtml, stateClass, status){
   const acctEl = document.querySelector('#step2 .acct');
   if(acctEl) acctEl.style.display = (status === 'ok' || status === 'updated') ? '' : 'none';
   const smsBtn = document.getElementById('done_sms_btn');
-  if(smsBtn) smsBtn.classList.toggle('suggest', status === 'fail');
+  /* v36: '문의 · AS로 주문서 보내기'는 접수 실패(fail)일 때만 보여 준다 */
+  if(smsBtn){ smsBtn.style.display = (status === 'fail') ? '' : 'none'; smsBtn.classList.toggle('suggest', status === 'fail'); }
   const copyBtn = document.getElementById('done_copy_btn');
   if(copyBtn) copyBtn.classList.toggle('demote', status === 'fail');
   /* v24: 'sent'(접수 미확인)일 때만 같은 접수번호로 다시 보내는 버튼을 보여 준다 */
@@ -4478,7 +4572,8 @@ async function confirmOrder(){
   if(saleLocked()){ applyOrderLock(); return; }
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='장바구니가 비어 있어요. 상품을 먼저 담아 주세요.'; err.style.display='block'; return; }
-  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
+  const nErr = orderNameError(o.name);
+  if(nErr){ err.textContent = nErr; err.style.display = 'block'; return; }
   if(!validateOrderContact(o)) return;
   if(!validateOrderEmail()) return;
   /* 제출 직전 품절 재확인 — 장바구니에 남아 있는 품절 상품(세트 구성품 포함)은 접수하지 않는다 */
@@ -4530,7 +4625,7 @@ async function confirmOrder(){
   let html = '', cls = 'shipstat ok', status = 'ok';
   if(res.state === 'ok'){ status = 'ok'; html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
   else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '⏳ 접수 확인 중이에요 · 아직 확정되지 않았어요 — [📨 주문서 다시 보내기]를 눌러 주세요'; }
-  else { status = 'fail'; cls = 'shipstat'; html = '⚠️ 자동 접수가 되지 않았어요 — 아래 <b>💬 문자로 주문서 보내기</b>를 눌러 주세요'; }
+  else { status = 'fail'; cls = 'shipstat'; html = '⚠️ 자동 접수가 되지 않았어요 — 아래 <b>💬 문의 · AS로 주문서 보내기</b>를 눌러 주세요'; }
   showDone(o, html, cls, status);
   if(status === 'fail'){
     const sv = document.getElementById('save_state');
@@ -4565,7 +4660,8 @@ async function retryUnconfirmedOrder(){
 async function submitUpdate(){
   const o = orderPayload(), err = document.getElementById('f_err');
   if(!o.items.length){ err.textContent='수정할 상품이 없어요. 상품을 담아 주세요.'; err.style.display='block'; return; }
-  if(!o.name){ err.textContent='주문자명을 적어 주세요.'; err.style.display='block'; return; }
+  const nErr = orderNameError(o.name);
+  if(nErr){ err.textContent = nErr; err.style.display = 'block'; return; }
   if(!validateOrderContact(o)) return;
   if(!validateOrderEmail()) return;
   const soldKeys = cartSoldOutKeys();
@@ -4587,7 +4683,8 @@ async function submitUpdate(){
     await new Promise(r=>setTimeout(r, 1500));
     try{
       const d = await postJson({ type:'lookup', name:o.authName, phone:o.authPhone });
-      if(d){ const hit = (d.orders || []).find(x=>x.orderNo===o.orderNo); if(hit && Number(hit.total)===Number(o.total)) j = { ok:true, updated:true, orderNo:o.orderNo }; }
+      /* v36: 총액만이 아니라 주소·품목·연락처·현금영수증·요청사항까지 모두 일치할 때만 수정 성공으로 본다 */
+      if(d){ const hit = (d.orders || []).find(x=>x.orderNo===o.orderNo); if(hit && orderMatchesLookup(o, hit)) j = { ok:true, updated:true, orderNo:o.orderNo }; }
     }catch(e){}
   }
   if(btn){ btn.disabled = false; btn.textContent = '💾 수정 저장'; }
@@ -5076,15 +5173,16 @@ window.addEventListener('resize', syncStatsHeight);
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   💬 문의 · AS 게시판 — 사이트 v31 (2026-12-31)
-   · POST inquiry_create   → 접수(비밀번호 4~20자, 서버는 salt:SHA-256 해시로만 저장) · 사진 최대 3장 자동 압축
-   · POST inquiry_lookup   → 접수번호(또는 이름) + 비밀번호 일치 시에만 본인 글·사진·답변 반환
-   · POST inquiry_update / inquiry_delete → 본인 비밀번호 일치 시에만
-   · POST inquiry_public_list → 공개여부=public 인 글만 (이름 마스킹 · 연락처·이메일 없음)
-   · 기본 비공개 · 공개는 제품/호환 · 기타 유형에서만 고를 수 있음(배송/입금·AS/부품은 서버에서도 강제 비공개)
+   💬 문의 · AS 게시판 — 사이트 v31 (2026-12-31) · v33 (2026-12-31, 클로드 검토 12건 반영)
+   · POST inquiry_create   → 접수(신규 비밀번호 6~20자, 서버는 salt:SHA-256 해시로만 저장) · 사진 최대 3장 자동 압축
+   · POST inquiry_lookup   → 접수번호(또는 이름) + 비밀번호 일치 시에만 본인 글·사진·답변 반환 (기존 4~5자 글도 조회 유지)
+   · POST inquiry_update / inquiry_delete → 본인 비밀번호 일치 시에만 (답변완료 글은 수정 잠금)
+   · POST inquiry_public_list → 공개여부=public 인 글만 (이름 마스킹 · 연락처·이메일 없음 · 접수번호 없음). 💬 문의·AS 탭을 열 때만 지연 로딩
+   · 기본 비공개 · 공개 신청은 제품/호환 · 기타에서만 → 승인대기(pending)로 저장, 사장님 승인 후 공개(배송/입금·AS/부품은 서버에서도 강제 비공개)
    ═══════════════════════════════════════════════════════════ */
 const INQ_TEXT_MAX = 1000;
-const INQ_PW_MIN = 4, INQ_PW_MAX = 20;
+/* v36: 신규 접수 비밀번호 최소 6자(기존 4~5자 글의 조회·수정·삭제는 서버가 4자 그대로 허용) */
+const INQ_PW_MIN = 6, INQ_PW_MAX = 20;
 const INQ_PHOTO_MAX = 3;
 const INQ_PUBLIC_KINDS = ['제품/호환', '기타'];
 const INQ_KINDS = ['제품/호환', '배송/입금', 'AS/부품', '기타'];
@@ -5095,6 +5193,17 @@ let inqLookupList = [];
 let inqEdit = null;
 let inqDelArm = '';
 function inqEsc(s){ return escHtml(s); }
+/* v36: 비밀번호 확인 칸 대신 눈 토글 버튼 1개 */
+function togglePw(inputId, btn){
+  const el = document.getElementById(inputId); if(!el) return;
+  const show = el.type === 'password';
+  el.type = show ? 'text' : 'password';
+  if(btn){
+    btn.textContent = show ? '🙈 숨기기' : '👁 보기';
+    btn.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  }
+}
 function inqPublicKind(kind){ return INQ_PUBLIC_KINDS.indexOf(kind) >= 0; }
 function switchInqTab(which){
   if(typeof showSec === 'function') showSec('inquiry', true); /* v32: 문의·AS는 하단 탭 안에 있으므로 항상 탭을 켠다 */
@@ -5115,7 +5224,7 @@ function inqKindChanged(){
   const lab = document.getElementById('inq_pub_label'); if(lab) lab.classList.toggle('off', !allowed);
   const note = document.getElementById('inq_vis_note');
   if(note) note.innerHTML = allowed
-    ? '기본은 <b>비공개(비밀글)</b>이에요. <b>제품/호환 · 기타</b> 유형만 공개로 올릴 수 있어요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.'
+    ? '기본은 <b>비공개(비밀글)</b>이에요. <b>제품/호환 · 기타</b> 유형만 공개로 신청할 수 있어요. 공개 글은 <b>사장님 승인 후</b> 공개 목록에 보이고, 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 절대 보이지 않아요</b>. 수정·삭제는 비밀번호가 있어야만 할 수 있어요.'
     : '<b>배송/입금 · AS/부품</b> 문의는 주문 정보·파손 사진 보호를 위해 <b>비공개로만</b> 접수돼요.';
 }
 function inqErr(msg, id){
@@ -5156,7 +5265,6 @@ async function submitInquiry(){
   const email = document.getElementById('inq_email').value.trim();
   const text = document.getElementById('inq_text').value.trim();
   const pw = document.getElementById('inq_pw').value;
-  const pw2 = document.getElementById('inq_pw2').value;
   const agreeEl = document.getElementById('inq_agree');
   const pubEl = document.getElementById('inq_public');
   if(!name){ inqErr('이름을 적어 주세요.'); return; }
@@ -5167,7 +5275,6 @@ async function submitInquiry(){
   if(!text){ inqErr('문의 내용을 적어 주세요.'); return; }
   if(text.length > INQ_TEXT_MAX){ inqErr('문의 내용은 ' + INQ_TEXT_MAX + '자 이하로 적어 주세요.'); return; }
   if(pw.length < INQ_PW_MIN || pw.length > INQ_PW_MAX){ inqErr('비밀번호는 ' + INQ_PW_MIN + '~' + INQ_PW_MAX + '자로 정해 주세요.'); return; }
-  if(pw !== pw2){ inqErr('비밀번호와 비밀번호 확인이 달라요. 같은 비밀번호를 두 번 입력해 주세요.'); return; }
   if(inqBusyPhotos > 0){ inqErr('사진을 압축하는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
   if(agreeEl && !agreeEl.checked){ inqErr('개인정보 수집·이용 동의에 체크해 주세요.'); return; }
   inqErr('');
@@ -5179,7 +5286,7 @@ async function submitInquiry(){
   const j = await postJson(payload);
   btn.disabled = false; btn.textContent = label;
   if(!j || !j.ok){
-    const map = { bad_password:'비밀번호는 4~20자로 정해 주세요.', bad_kind:'문의 유형을 골라 주세요.', bad_name:'이름을 적어 주세요.',
+    const map = { bad_password:'비밀번호는 6~20자로 정해 주세요.', bad_kind:'문의 유형을 골라 주세요.', bad_name:'이름을 적어 주세요.',
       bad_phone:'연락처를 010-1234-5678 형식으로 적어 주세요.', bad_email:'이메일 주소 형식이 맞지 않아요. 예: name@example.com',
       bad_text:'문의 내용을 적어 주세요.', too_long:'입력한 내용이 너무 깁니다. (내용 1000자 이하)',
       bad_photo:'JPG · PNG · WebP 사진만 첨부할 수 있어요.', photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.',
@@ -5189,17 +5296,19 @@ async function submitInquiry(){
     return;
   }
   inqPhotos = []; renderInqPhotos();
-  const pwEl = document.getElementById('inq_pw'); if(pwEl) pwEl.value = '';
-  const pw2El = document.getElementById('inq_pw2'); if(pw2El) pw2El.value = '';
+  const pwEl = document.getElementById('inq_pw'); if(pwEl){ pwEl.value = ''; pwEl.type = 'password'; }
+  const pwTog = document.getElementById('inq_pw_tog'); if(pwTog){ pwTog.textContent = '👁 보기'; pwTog.setAttribute('aria-pressed','false'); }
   const txEl = document.getElementById('inq_text'); if(txEl) txEl.value = '';
   if(pubEl) pubEl.checked = false;
   const done = document.getElementById('inq_new_done');
   if(done){
-    done.innerHTML = `<div class="inqdone">✅ <b>문의가 접수되었어요!</b><br>접수번호 <span class="no">${inqEsc(j.no)}</span> ${j.visibility === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : '<span class="inqbadge">🔒 비공개</span>'}<br>접수번호와 비밀번호를 꼭 적어 두세요. <b>🔍 내 문의 조회</b>에서 접수번호(또는 이름) + 비밀번호로 답변을 확인할 수 있어요.<div class="inqacts"><button type="button" onclick="inqGoLookup('${inqEsc(j.no)}')">🔍 내 문의 조회하기</button><button type="button" onclick="document.getElementById('inq_new_done').innerHTML=''">확인</button></div></div>`;
+    const visBadge = j.visibility === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : (j.visibility === 'pending' ? '<span class="inqbadge pub">⏳ 공개 승인대기</span>' : '<span class="inqbadge">🔒 비공개</span>');
+    const visGuide = j.visibility === 'pending' ? '<br>공개로 신청했어요. <b>사장님 승인 후</b> 공개 목록에 보여요.' : '';
+    done.innerHTML = `<div class="inqdone">✅ <b>문의가 접수되었어요!</b><br>접수번호 <span class="no">${inqEsc(j.no)}</span> ${visBadge}${visGuide}<br>접수번호와 비밀번호를 꼭 적어 두세요. <b>🔍 내 문의 조회</b>에서 접수번호(또는 이름) + 비밀번호로 답변을 확인할 수 있어요.<div class="inqacts"><button type="button" onclick="inqGoLookup('${inqEsc(j.no)}')">🔍 내 문의 조회하기</button><button type="button" onclick="document.getElementById('inq_new_done').innerHTML=''">확인</button></div></div>`;
     try{ done.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
   }
   toast('💌 ' + (j.message || '문의가 접수되었어요.'));
-  loadInqPublic();
+  loadInqPublic(true);
 }
 function inqGoLookup(no){
   switchInqTab('lookup');
@@ -5233,7 +5342,7 @@ async function lookupInquiry(){
   inqLookupList = Array.isArray(j.inquiries) ? j.inquiries : [];
   renderInqLookup();
 }
-function inqVisBadge(v){ return v === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : '<span class="inqbadge">🔒 비공개</span>'; }
+function inqVisBadge(v){ return v === 'public' ? '<span class="inqbadge pub">🌐 공개</span>' : (v === 'pending' ? '<span class="inqbadge pub">⏳ 공개 승인대기</span>' : '<span class="inqbadge">🔒 비공개</span>'); }
 function inqStatusBadge(st, del){
   if(del) return '<span class="inqbadge">삭제됨</span>';
   return st === '답변완료' ? '<span class="inqbadge done">✅ 답변완료</span>' : '<span class="inqbadge wait">⏳ 답변 대기</span>';
@@ -5261,6 +5370,10 @@ function renderInqItem(q){
   }
   if(inqDelArm === q.no){
     html += `<div class="inqdel">이 문의를 정말 삭제할까요?<br>삭제하면 내용과 사진이 지워지고 되돌릴 수 없어요.<div class="inqacts"><button type="button" class="danger" id="inq_del_ok" onclick="confirmInqDelete()">🗑️ 삭제하기</button><button type="button" onclick="cancelInqDelete()">취소</button></div></div>`;
+  } else if(q.status === '답변완료'){
+    /* v36: 답변완료된 문의는 본인 수정 잠금(삭제만 가능) */
+    html += `<div class="lnote">✅ 답변이 완료된 문의는 수정할 수 없어요. 내용 변경이 필요하면 새 문의를 남겨 주세요.</div>`;
+    html += `<div class="inqacts"><button type="button" class="danger" onclick="armInqDelete('${inqEsc(q.no)}')">🗑️ 삭제</button></div>`;
   } else {
     html += `<div class="inqacts"><button type="button" onclick="openInqEdit('${inqEsc(q.no)}')">✏️ 수정</button><button type="button" class="danger" onclick="armInqDelete('${inqEsc(q.no)}')">🗑️ 삭제</button></div>`;
   }
@@ -5275,7 +5388,7 @@ function openInqEdit(no){
   const keep = [];
   for(let i = 0; i < refs.length; i++) if(datas[i]) keep.push({ ref: refs[i], data: datas[i] });
   inqDelArm = '';
-  inqEdit = { no, kind: q.kind || '기타', email: q.email || '', text: q.text || '', visibility: q.visibility === 'public' ? 'public' : 'private', keep, photos: [], busy: false, busyPhotos: 0, err: '' };
+  inqEdit = { no, kind: q.kind || '기타', email: q.email || '', text: q.text || '', visibility: (q.visibility === 'public' || q.visibility === 'pending') ? 'public' : 'private', keep, photos: [], busy: false, busyPhotos: 0, err: '' };
   renderInqLookup();
   const it = document.querySelector('.inqitem[data-inq-no="' + no + '"]'); if(it && it.scrollIntoView){ try{ it.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
 }
@@ -5335,8 +5448,8 @@ function inqEditFormHtml(q){
     <div class="inqf"><label for="inqe_email">이메일 (선택)</label><input id="inqe_email" type="email" maxlength="254" value="${inqEsc(e.email || '')}"></div>
     <div class="inqf"><label>사진 (최대 ${INQ_PHOTO_MAX}장)</label><input type="file" id="inqe_photos" accept="image/*" multiple onchange="onInqEditPhotos(this)" style="display:none">
       <div class="inqphotos" id="inqe_photos_view">${keep}${news}<button type="button" class="inqadd" id="inqe_add_photo" onclick="document.getElementById('inqe_photos').click()"${total >= INQ_PHOTO_MAX ? ' disabled' : ''}>📷 사진 추가 (${total}/${INQ_PHOTO_MAX})</button></div></div>
-    <div class="inqf inqvis"><label class="inqchk${pubOk ? '' : ' off'}" id="inqe_pub_label"><input type="checkbox" id="inqe_public"${e.visibility === 'public' && pubOk ? ' checked' : ''}${pubOk ? '' : ' disabled'}> <span>🌐 이 문의를 <b>공개</b>로 올리기 (이름 마스킹 · 연락처·이메일 비공개)</span></label>
-      <div class="vnote">${pubOk ? '기본은 비공개(비밀글)예요. 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 보이지 않아요</b>.' : '<b>배송/입금 · AS/부품</b> 문의는 <b>비공개로만</b> 저장돼요.'}</div></div>
+    <div class="inqf inqvis"><label class="inqchk${pubOk ? '' : ' off'}" id="inqe_pub_label"><input type="checkbox" id="inqe_public"${(e.visibility === 'public' || e.visibility === 'pending') && pubOk ? ' checked' : ''}${pubOk ? '' : ' disabled'}> <span>🌐 이 문의를 <b>공개</b>로 신청하기 (이름 마스킹 · 연락처·이메일 비공개)</span></label>
+      <div class="vnote">${pubOk ? '기본은 비공개(비밀글)예요. 공개 글은 <b>사장님 승인 후</b> 공개 목록에 보이고, 공개해도 <b>이름은 마스킹(홍*동)</b>되고 <b>연락처·이메일은 보이지 않아요</b>.' : '<b>배송/입금 · AS/부품</b> 문의는 <b>비공개로만</b> 저장돼요.'}</div></div>
     <div class="inqerr${e.err ? ' on' : ''}" id="inqe_err" role="alert">${inqEsc(e.err || '')}</div>
     <div class="inqacts"><button type="button" class="save" id="inqe_save" onclick="saveInqEdit()"${e.busy ? ' disabled' : ''}>${e.busy ? '저장 중…' : '💾 수정 저장'}</button><button type="button" onclick="closeInqEdit()">닫기</button></div>`;
 }
@@ -5357,6 +5470,7 @@ async function saveInqEdit(){
     if(inqEdit){
       inqEdit.busy = false;
       const map = { not_found:'접수번호(또는 이름)와 비밀번호가 일치하는 문의를 찾지 못했어요.', inquiry_locked:'삭제된 문의는 수정할 수 없어요.',
+        inquiry_answered:'답변이 완료된 문의는 수정할 수 없어요. 내용 변경이 필요하면 새 문의를 남겨 주세요.',
         bad_text:'문의 내용을 적어 주세요.', too_long:'문의 내용은 1000자 이하로 적어 주세요.', bad_email:'이메일 주소 형식이 맞지 않아요.',
         bad_photo:'사진 형식이 올바르지 않아요. 다시 첨부해 주세요.', too_many_photos:'사진은 최대 3장까지 첨부할 수 있어요.',
         photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.', rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',
@@ -5370,7 +5484,7 @@ async function saveInqEdit(){
   if(idx >= 0 && j.inquiry) inqLookupList[idx] = j.inquiry;
   inqEdit = null;
   renderInqLookup();
-  loadInqPublic();
+  loadInqPublic(true);
   toast('✏️ ' + (j.message || '문의가 수정되었어요.'));
 }
 /* ── 🗑️ 삭제 (인앱 확인) ── */
@@ -5395,16 +5509,23 @@ async function confirmInqDelete(){
   }
   inqDelArm = '';
   renderInqLookup();
-  loadInqPublic();
+  loadInqPublic(true);
   toast('🗑️ ' + (j.message || '문의가 삭제되었어요.'));
 }
-/* ============ 🌐 공개 문의 · 답변 목록 ============ */
-async function loadInqPublic(){
+/* ============ 🌐 공개 문의 · 답변 목록 (v36: 💬 문의·AS 탭을 열 때만 지연 로딩) ============ */
+let inqPublicLoaded = false, inqPublicBusy = false;
+function ensureInqPublic(){ if(inqPublicLoaded || inqPublicBusy) return; loadInqPublic(); }
+async function loadInqPublic(force){
   const box = document.getElementById('inq_public_list'); if(!box || !ORDER_ENDPOINT) return;
+  if(inqPublicBusy) return;
+  inqPublicBusy = true;
+  if(!inqPublicLoaded) box.innerHTML = '<div class="inqempty">공개 문의를 불러오는 중…</div>';
   const j = await postJson({ type:'inquiry_public_list' });
-  if(!j || !j.ok){ box.innerHTML = '<div class="inqempty">공개 문의를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</div>'; return; }
+  inqPublicBusy = false;
+  if(!j || !j.ok){ if(!inqPublicLoaded) box.innerHTML = '<div class="inqempty">공개 문의를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</div>'; return; }
+  inqPublicLoaded = true;
   const list = Array.isArray(j.inquiries) ? j.inquiries : [];
-  if(!list.length){ box.innerHTML = '<div class="inqempty">아직 공개로 올라온 문의가 없어요.<br><b>제품/호환 · 기타</b> 문의는 작성할 때 <b>🌐 공개</b>를 고를 수 있어요.</div>'; return; }
+  if(!list.length){ box.innerHTML = '<div class="inqempty">아직 공개로 승인된 문의가 없어요.<br><b>제품/호환 · 기타</b> 문의는 작성할 때 <b>🌐 공개</b>를 신청할 수 있어요.</div>'; return; }
   box.innerHTML = list.map(pubCardHtml).join('');
 }
 function pubCardHtml(q){
@@ -5422,6 +5543,7 @@ function pubCardHtml(q){
   return html;
 }
 /* ============ 초기화 ============ */
+window.ensureInqPublic = ensureInqPublic;
 (function initInquiry(){
   try{ inqKindChanged(); }catch(e){}
   try{
@@ -5432,7 +5554,8 @@ function pubCardHtml(q){
     const idEl = document.getElementById('inq_l_id');
     if(idEl) idEl.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); lookupInquiry(); } });
   }catch(e){}
-  try{ loadInqPublic(); }catch(e){}
+  /* v36: 공개 문의 목록은 페이지 초기 로드에서 부르지 않는다 — 💬 문의 · AS 탭을 열 때(또는 #inquiry 로 시작할 때/탭 열린 뒤)만 지연 로딩 */
+  try{ if(typeof curSec !== 'undefined' && curSec === 'inquiry') ensureInqPublic(); }catch(e){}
 })();
 </script>
 </body>
