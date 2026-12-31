@@ -977,6 +977,68 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
 .teasertot b{display:block;font-size:15px;font-weight:800;color:var(--amber-dark);letter-spacing:-.02em}
 .teasertot small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#6b4a22;line-height:1.5}
 .pr-teaser{color:var(--amber-dark)!important;letter-spacing:-.02em}
+
+/* ═══════════════════════════════════════════════════════════════
+   v42 (2027-01-01) — 시안 B-2: 리얼 블랙 월넛 헤더 · @junescraft 인스타 로고 배지 ·
+   황동 헤어라인 · 내추럴 리넨 웜 배경 · 글라스 알약 버튼 (디자인 전용, 로직 무변경)
+   ═══════════════════════════════════════════════════════════════ */
+html{background:#f3efe7}
+body{background-repeat:no-repeat;background-attachment:fixed}
+body{
+  background-color:#f4f0e8;
+  background-image:
+    radial-gradient(120% 220px at 50% 0%, rgba(120,84,48,.07) 0%, rgba(120,84,48,0) 70%),
+    linear-gradient(180deg,#f7f4ee 0%,#f2ede4 48%,#efe8dc 100%);
+  background-attachment:fixed, fixed;
+  background-size:auto, auto;
+}
+.viewtabs{background:rgba(250,247,241,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #e9e1d3}
+.card{box-shadow:0 4px 16px rgba(59,40,28,.07)}
+.setcard{box-shadow:0 4px 16px rgba(59,40,28,.07)}
+header{
+  position:relative;text-align:center;border-bottom:none;overflow:hidden;
+  padding:22px 0 21px;
+  background-color:#2b1a10;
+  background-image:
+    linear-gradient(180deg, rgba(18,10,5,.70) 0%, rgba(22,12,6,.44) 38%, rgba(20,11,6,.52) 68%, rgba(14,8,4,.86) 100%),
+    linear-gradient(90deg, rgba(14,8,4,.30) 0%, rgba(14,8,4,0) 30%, rgba(14,8,4,0) 70%, rgba(14,8,4,.30) 100%),
+    url("assets/header-walnut.webp");
+  background-size:auto, auto, cover;
+  background-position:center, center, center 45%;
+  background-repeat:no-repeat;
+  box-shadow:0 6px 20px rgba(38,22,11,.26);
+}
+header .wrap{display:block}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;
+  background:linear-gradient(90deg,#b45309 0%,#d97706 16%,#fbbf24 50%,#d97706 84%,#b45309 100%);
+  box-shadow:0 1px 8px rgba(251,191,36,.35)}
+.hero-emblem{display:flex;justify-content:center;margin-bottom:11px}
+.hero-badge-wrap{display:flex;justify-content:center;margin-bottom:10px}
+.ig-badge{display:inline-block;width:64px;height:64px;border-radius:50%;background:#fff;
+  border:2px solid #fbbf24;padding:3px;box-sizing:border-box;overflow:hidden;
+  box-shadow:0 3px 14px rgba(0,0,0,.50),0 0 0 3px rgba(251,191,36,.16)}
+.ig-badge img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+header .logo{font-size:26px;font-weight:800;letter-spacing:-.6px;color:#fff;line-height:1.15;
+  text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.55);white-space:nowrap}
+header .logo .lab{color:#fbbf24}
+.tagline{display:block}
+header .tagline{display:block;font-size:12.5px;color:rgba(255,240,222,.84);margin-top:6px;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);letter-spacing:-.01em}
+.sns{margin-top:16px;gap:7px;flex-wrap:nowrap}
+.sns a{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.30);color:#fff;font-weight:700;
+  padding:8px 12px;font-size:12.5px;line-height:1.35;white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:0 2px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.sns a:hover{border-color:#fbbf24;color:#fde68a}
+.sns a:active{background:rgba(255,255,255,.20)}
+.sns .lbl{display:none}
+.sns .lbl-s{display:inline}
+.sns .sns-lookup{background:#fff;border-color:#fff;color:#2a1b12;font-weight:800;
+  padding:8px 13px;font-size:12.5px;line-height:1.35;
+  box-shadow:0 3px 12px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.9)}
+.sns .sns-lookup:hover{background:#fff7e6;border-color:#fbbf24;color:#2a1b12}
+header .sns{margin-top:14px}
+header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30)}
 </style>
 </head>
 <body>
@@ -993,6 +1055,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
 
 <header aria-label="사이트 머리글">
   <div class="wrap">
+    <div class="hero-emblem"><span class="ig-badge"><img src="assets/ig-logo.webp" alt="@junescraft 인스타그램 로고" width="64" height="64"></span></div>
     <div class="logo">준크래프트 <span class="lab">목공지그 LAB</span></div>
     <div class="tagline">현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다.</div>
     <nav class="sns" aria-label="인스타그램 · 유튜브 · 문의 · 내 주문 바로 가기">
