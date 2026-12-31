@@ -275,6 +275,10 @@ body:has(.modal-root.on) #toast.on{transform:translate(-50%,0)}
 .phone-hint.bad{color:#b91c1c;font-weight:700}
 .email-hint{color:var(--muted);font-size:12px;font-weight:600;line-height:1.45;margin-top:5px;letter-spacing:-.01em}
 .email-hint.bad{color:#b91c1c;font-weight:700}
+.name-hint{color:var(--muted);font-size:12px;font-weight:600;line-height:1.45;margin-top:5px;letter-spacing:-.01em}
+.name-hint:empty{display:none}
+.order input.locked{background:var(--bg2);color:var(--muted);border-style:dashed;cursor:default}
+.order input.locked:focus{border-color:var(--line);box-shadow:none}
 .emaildone{margin:10px 0 0;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left}
 .emaildone.wait{background:#fffbeb;border-color:#fde68a;color:#92400e}
 .order input.bad,.order input.bad:focus{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important;background:#fffafa!important}
@@ -1213,7 +1217,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
           <button type="button" class="btn-ghost" onclick="cancelEdit()">수정 그만두기</button>
         </div>
         <div class="order">
-          <div class="f"><label>주문자명</label><input id="f_name" maxlength="20" placeholder="홍길동"></div>
+          <div class="f"><label>주문자명</label><input id="f_name" maxlength="20" placeholder="홍길동"><div class="name-hint" id="f_name_hint" style="display:none"></div></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
@@ -3028,7 +3032,7 @@ function scrollModalTop(){
   const body = document.querySelector('#modal .mbody'); if(body) body.scrollTop = 0;
 }
 function openModal(step){
-  if(!editingOrder) setEditEmailMode(false);
+  if(!editingOrder){ setEditEmailMode(false); setEditNameMode(false); }
   renderCart(); const mm = document.getElementById('modal'); mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   showStep(step === 'lookup' ? 'lookup' : 'step1');
   applyOrderLock();
@@ -3247,6 +3251,22 @@ function setEditEmailMode(on){
   if(wrap) wrap.classList.toggle('edit-off', !!on);
   if(label) label.textContent = on ? '이메일' : '이메일 (선택)';
   if(hint){ hint.textContent = on ? EMAIL_HINT_EDIT : EMAIL_HINT_DEFAULT; hint.classList.remove('bad'); }
+}
+/* v37: 주문 수정 모드에서는 주문자명 칸을 잠근다 — 서버 update_ 는 원래 주문자명을 유지하므로,
+   새 이름으로 입금하면 자동 입금 확인(이름 대조)이 안 된다. 수정 종료·새 주문 때 다시 해제한다. */
+const NAME_HINT_EDIT = '주문 수정 시 이름은 변경할 수 없어요.';
+function setEditNameMode(on){
+  const el = document.getElementById('f_name');
+  const hint = document.getElementById('f_name_hint');
+  if(el){
+    el.readOnly = !!on;
+    el.classList.toggle('locked', !!on);
+    if(on) el.classList.remove('bad');
+  }
+  if(hint){
+    hint.textContent = on ? NAME_HINT_EDIT : '';
+    hint.style.display = on ? '' : 'none';
+  }
 }
 /* v17: 이메일(선택) — 비워 두면 그대로 주문, 적었는데 형식이 틀리면 토스트 안내 후 제출 차단
    v22: 엄격한 검사 — 연속 점(..), 로컬부 앞뒤 점, 빈 도메인 라벨, 로컬부 64자 초과 거부 */
@@ -4282,6 +4302,7 @@ function startEdit(o){
   editingOrder = o;
   editingAuth = lookupAuth || { name:o.name, phone:o.phone };
   document.getElementById('f_name').value = o.name || '';
+  setEditNameMode(true);   /* v37: 수정 모드에서는 주문자명 칸 잠금 */
   const fp = document.getElementById('f_phone');
   fp.value = formatPhoneInput(o.phone || '');
   fp.classList.remove('bad');
@@ -4311,6 +4332,7 @@ function cancelEdit(){
   editingOrder = null; editingAuth = null;
   couponReset();
   setEditEmailMode(false);
+  setEditNameMode(false);
   document.getElementById('editbar').style.display = 'none';
   applyOrderLock();
   cart = {};
@@ -4459,9 +4481,10 @@ async function saveOrder(o){
     break;
   }
   if(j && j.ok){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, emailStatus:j.emailStatus || ''}; }
-  /* v36: 같은 접수번호가 이미 저장돼 있다는 응답 — 예전에는 무조건 접수 성공으로 넘겼지만,
-     이제는 내용이 다를 수 있으니(중복 접수) 성공으로 넘기지 않고 안내를 보여 준다(정보를 바꿨으면 해시가 달라 새 번호로 접수). */
-  if(j && !j.ok && j.error === 'duplicate_orderNo'){ clearPendingOrder(); return {state:'rejected', orderNo:o.orderNo, error:'duplicate_orderNo', message:'이미 접수된 주문입니다 — 기존 접수 내용을 확인해 주세요.'}; }
+  /* v37: 접수번호 중복 응답은 '이미 접수된 주문'으로 성공 처리한다 — 첫 전송은 저장됐는데 응답만 유실된 뒤
+     같은 장바구니·같은 정보 해시로 재전송하면(같은 접수번호 재사용) 서버가 duplicate_orderNo 를 돌려준다.
+     v33 은 이를 오류로 처리해 접수번호를 지웠고, 그러면 다시 '주문 완료'를 누를 때 새 번호로 중복 저장됐다. */
+  if(j && !j.ok && j.error === 'duplicate_orderNo'){ clearPendingOrder(); return {state:'ok', orderNo:o.orderNo, duplicate:true, emailStatus:''}; }
   /* v24(#10): server_error 는 행 저장 뒤 예외일 수 있으니 ?check= 확인으로 넘긴다. 그 밖의 거절은 그대로 안내 */
   if(j && !j.ok && j.error !== 'server_error') return {state:'rejected', orderNo:o.orderNo, error:j.error || '', message:j.message || ''};
   /* 응답을 못 읽었거나 server_error — 접수번호로 시트 적재를 최대 30초까지 확인한다(#4) */
@@ -4623,7 +4646,7 @@ async function confirmOrder(){
   }
   o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
-  if(res.state === 'ok'){ status = 'ok'; html = '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'; }
+  if(res.state === 'ok'){ status = 'ok'; html = (res.duplicate ? '✅ 이미 접수된 주문입니다 · 접수번호 확인 <b>' : '✅ 주문서가 접수되었습니다 · 접수번호 <b>') + res.orderNo + '</b>'; }
   else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '⏳ 접수 확인 중이에요 · 아직 확정되지 않았어요 — [📨 주문서 다시 보내기]를 눌러 주세요'; }
   else { status = 'fail'; cls = 'shipstat'; html = '⚠️ 자동 접수가 되지 않았어요 — 아래 <b>💬 문의 · AS로 주문서 보내기</b>를 눌러 주세요'; }
   showDone(o, html, cls, status);
@@ -4698,6 +4721,7 @@ async function submitUpdate(){
   lastOrder = o;
   editingOrder = null; editingAuth = null;
   setEditEmailMode(false);
+  setEditNameMode(false);   /* v37: 수정 종료 — 주문자명 칸 잠금 해제 */
   couponReset();
   if(o.couponDiscount > 0 && couponPhoneValid()){ couponState.status = 'loading'; couponScheduleCheck(120); }
   document.getElementById('editbar').style.display = 'none';
