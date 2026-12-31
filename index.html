@@ -1830,6 +1830,34 @@ function saleLocked(){
   const t = Date.parse(OPEN_AT);
   return !isNaN(t) && Date.now() < t;
 }
+/* ============ v38: 재고 0개 자동 품절 — 주문 서버 품절목록 ============
+   판매내역 미니앱 📦 재고 탭이 재고 0개(완성 0 + 부품으로 조립할 수 있는 세트 0)인 품목을 계산해
+   주문 서버 설정 탭에 저장하면, 이 페이지는 열 때 한 번 GET ?action=soldout 으로 받아 SOLD_OUT_IDS 에 넣고 다시 그린다.
+   실패해도 빈 Set 그대로라 품절 표시 없이 사이트가 정상 동작한다(사이트 먹통 0). */
+let soldOutLoadState = 'idle';
+async function loadSoldOut(){
+  if(!ORDER_ENDPOINT) return;
+  if(soldOutLoadState === 'loading' || soldOutLoadState === 'done') return;
+  soldOutLoadState = 'loading';
+  try{
+    const r = await fetch(ORDER_ENDPOINT + '?action=soldout&_=' + Date.now(), { cache:'no-store' });
+    if(!r || !r.ok) throw new Error('soldout http ' + (r && r.status));
+    const j = await r.json();
+    if(!j || j.ok !== true || !Array.isArray(j.soldOutIds)) throw new Error('soldout bad response');
+    let changed = false;
+    j.soldOutIds.forEach(function(v){
+      const id = String(v == null ? '' : v).trim();
+      if(id && !SOLD_OUT_IDS.has(id)){ SOLD_OUT_IDS.add(id); changed = true; }
+    });
+    soldOutLoadState = 'done';
+    if(changed){
+      try{ renderSetRows(); renderProductRows(); }catch(e){}
+      try{ renderCart(); }catch(e){}
+    }
+  }catch(e){
+    soldOutLoadState = 'idle';   /* 실패 시 기존 SOLD_OUT_IDS 그대로 — 다음 기회에 다시 시도 */
+  }
+}
 /* 품절 여부 — 세트는 구성 상품 중 하나라도 품절이면 세트도 품절로 본다. */
 function isSoldOut(id){
   if(!id) return false;
@@ -5493,12 +5521,13 @@ cart = loadCartSession();
 try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계를 막지 않게 */ }
 try{ applyOrderLock(); scheduleOpenUnlock(); }catch(e){}
 try{ loadPublicReviews(); }catch(e){}
+try{ loadSoldOut(); }catch(e){}
 /* v36: 주소에서 걷어낸 비밀번호 재설정 토큰으로 재설정 창을 연다(주소창에는 토큰이 이미 없다) */
 try{
   if(pwResetBoot && pwResetBoot.reset){ const _t = pwResetBoot.reset; pwResetBoot = { reset:'', cancel:'' }; setTimeout(()=>openPwResetModal(_t), 0); }
   else if(pwResetBoot && pwResetBoot.cancel){ const _c = pwResetBoot.cancel; pwResetBoot = { reset:'', cancel:'' }; setTimeout(()=>doCancelPwReset(_c), 0); }
 }catch(e){}
-document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} } });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} try{ loadSoldOut(); }catch(e){} } });
 
 function syncStatsHeight(){
   const bar = document.getElementById('statsbar');
