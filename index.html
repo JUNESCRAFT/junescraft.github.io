@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1039,6 +1041,8 @@ header .tagline{display:block;font-size:12.5px;color:rgba(255,240,222,.84);margi
 .sns .sns-lookup:hover{background:#fff7e6;border-color:#fbbf24;color:#2a1b12}
 header .sns{margin-top:14px}
 header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30)}
+/* v42b (2027-01-01) — 아이폰·브라우저 다크모드 강제 반전 방지: 이 페이지는 항상 라이트 모드로만 렌더 */
+:root, html, body { color-scheme: light only !important; }
 </style>
 </head>
 <body>
@@ -5429,7 +5433,7 @@ document.addEventListener('keydown', function(e){
    - 사장님 본인 방문은 집계에서 빼기 위해, 통계 화면일 때는 카운트하지 않습니다.
    - 배너를 끄려면 ?stats=off 로 한 번 들어오면 됩니다. */
 const VISIT_API   = 'https://abacus.jasoncameron.dev';
-const VISIT_NS    = 'junescraft-lab-20270101';
+const VISIT_NS    = 'junescraft-lab-20270101b';
 const OWNER_PARAM = 'stats';
 /* 통계 배너 열쇠의 SHA-256 해시 (배너 표시 전용 — 주문 잠금과 무관) */
 const OWNER_STATS_HASH = 'e3d5cfd2748279ec05746967f5e1532d939e1db0af18cad82d0bae12b331ea43';
