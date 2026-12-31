@@ -930,6 +930,24 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .pwchg-open{display:flex;justify-content:flex-end;margin-top:8px}
 .pwchg-open .btn{flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;font-family:inherit;background:#fff;color:var(--text2);cursor:pointer;line-height:1.35}
 .pwchg-open .btn:active{background:var(--bg2)}
+/* v36: '비밀번호를 잊으셨나요?' 인라인 재설정 요청 + 이메일 재설정 링크 모달 */
+.pwforgot{display:flex;justify-content:flex-end;margin:-6px 0 8px}
+.pwforgot .linkbtn{background:none;border:none;padding:6px 2px;font-size:12.5px;font-weight:800;color:var(--amber-dark);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-family:inherit;line-height:1.4}
+.pwreset{margin:0 0 8px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2)}
+.pwreset .prnote{font-size:12.5px;color:var(--text2);font-weight:600;line-height:1.55}
+.pwreset .prnote a{color:var(--amber-dark);font-weight:800;text-decoration:underline}
+.pwreset .prerr{font-size:12.5px;color:#b91c1c;font-weight:700;line-height:1.45;margin-top:6px;display:none}
+.pwreset .prdone{font-size:12.5px;color:#166534;font-weight:700;line-height:1.55;margin-top:8px;display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:8px 10px}
+.pwreset .btn{display:block;width:100%;margin-top:8px;border-radius:11px;padding:11px 12px;font-size:13.5px;font-weight:800;font-family:inherit;background:var(--amber);border:1.5px solid var(--amber);color:#fff;cursor:pointer;line-height:1.35}
+.pwreset .btn:disabled{opacity:.55}
+.rstlead{font-size:13.5px;color:var(--text2);font-weight:600;line-height:1.55;margin:0 0 12px}
+.rsthint{font-size:12px;color:var(--muted);font-weight:600;line-height:1.5;margin:8px 0 2px}
+.rstmsg{font-size:13.5px;font-weight:700;line-height:1.55;margin-top:10px;border-radius:10px;padding:10px 12px}
+.rstmsg.rerr{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca}
+.rstmsg.rok{color:#166534;background:#f0fdf4;border:1px solid #bbf7d0}
+.rstbig{font-size:34px;text-align:center;line-height:1;margin-bottom:8px}
+.rstbox .btn-main{margin-top:14px}
+.rstbox .btn-ghost{margin-top:9px}
 .acctmini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--text2);line-height:1.5}
 .acctmini b{color:var(--amber-dark)}
 .acctmini .acct-copy{font-family:inherit;font-size:12px;font-weight:800;color:var(--amber-dark);background:#fff;border:1px solid var(--amber-line);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap;line-height:1.5}
@@ -1209,7 +1227,14 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
       <div class="order">
         <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
         <div class="f"><label>연락처 (하이픈 없이 숫자만 쳐도 돼요)</label><input id="l_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="off"><div class="phone-hint" id="l_phone_hint"></div></div>
-        <div class="f"><label for="l_pw">주문 비밀번호</label><div class="pwwrap"><input id="l_pw" type="password" maxlength="20" placeholder="주문할 때 정한 비밀번호 (4~20자)" autocomplete="off"><button type="button" class="pwtog" id="l_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('l_pw', this)">👁 보기</button></div></div>
+        <div class="f"><label for="l_pw">주문 비밀번호</label><div class="pwwrap"><input id="l_pw" type="password" maxlength="20" placeholder="주문할 때 정한 비밀번호 (6~20자)" autocomplete="off"><button type="button" class="pwtog" id="l_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('l_pw', this)">👁 보기</button></div></div>
+        <div class="pwforgot"><button type="button" class="linkbtn" id="pw_forgot_btn" aria-expanded="false" aria-controls="pw_reset_box" onclick="togglePwReset()">비밀번호를 잊으셨나요?</button></div>
+        <div class="pwreset" id="pw_reset_box" style="display:none">
+          <div class="prnote">주문할 때 이메일을 적으셨다면 이름·연락처를 입력해 재설정 메일을 받을 수 있어요. 이메일이 없다면 <a href="#inquiry" onclick="closeModal();return openInq('new')">💬 문의·AS</a>로 알려 주세요.</div>
+          <div class="prerr" id="pw_reset_err" role="alert"></div>
+          <button type="button" class="btn" id="pw_reset_btn" onclick="requestPwResetMail()">재설정 메일 받기</button>
+          <div class="prdone" id="pw_reset_done" role="status"></div>
+        </div>
         <div class="err" id="l_err"></div>
         <button class="btn-main" id="l_btn" onclick="doLookup()">🔍 주문 찾기</button>
         <button class="btn-ghost" onclick="closeLookup()">← 돌아가기</button>
@@ -1238,7 +1263,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" maxlength="20" placeholder="홍길동"><div class="name-hint" id="f_name_hint" style="display:none"></div></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
-          <div class="f" id="f_pw_wrap"><label for="f_pw">주문 비밀번호 (4~20자)</label><div class="pwwrap"><input id="f_pw" type="password" maxlength="20" placeholder="조회·수정에 쓸 비밀번호 (4~20자)" autocomplete="new-password"><button type="button" class="pwtog" id="f_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('f_pw', this)">👁 보기</button></div><div class="email-hint" id="f_pw_hint">주문 조회·수정·취소·후기 작성에 필요해요. 잊으시면 문의·AS로 알려 주세요.</div></div>
+          <div class="f" id="f_pw_wrap"><label for="f_pw">주문 비밀번호 (6~20자)</label><div class="pwwrap"><input id="f_pw" type="password" maxlength="20" placeholder="조회·수정에 쓸 비밀번호 (6~20자)" autocomplete="new-password"><button type="button" class="pwtog" id="f_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('f_pw', this)">👁 보기</button></div><div class="email-hint" id="f_pw_hint">주문 조회·수정·취소·후기 작성에 필요해요. 잊으시면 조회 화면의 '비밀번호를 잊으셨나요?'로 재설정할 수 있어요.</div></div>
           <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
             <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
@@ -1424,6 +1449,19 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
         <button type="button" class="btn" onclick="closeReviewDelete()">취소</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 🔑 이메일 주문 비밀번호 재설정 링크 (v36 · ?reset= / ?cancel_reset=) -->
+<div id="rstmodal" class="modal-root" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rst_title" style="z-index:62">
+  <div class="dim" onclick="closePwReset()"></div>
+  <div class="sheet">
+    <div class="mhead">
+      <h3><span id="rst_title">🔑 새 비밀번호 설정</span>
+        <button type="button" class="modal-close" onclick="closePwReset()" aria-label="닫기">✕</button>
+      </h3>
+    </div>
+    <div class="mbody" id="rst_body"></div>
   </div>
 </div>
 
@@ -1757,6 +1795,17 @@ let pickCtx = null, detailCtx = null;          // 기종별 수량 시트 · 상
 /* [2단계 연동] 구글 시트(`준크래프트_판매내역` › `12차_홈페이지`) 실시간 적재:
    Apps Script 웹앱 URL을 넣으면 [주문 완료] 시 JSON으로 전송되고, 접수번호로 시트 적재를 한 번 더 확인합니다. */
 const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDyFS1qoVXrIR2IIMvzZWnG7sxlnzCDV8pA8W65mrs8UJpSjgoVHcOXlpJXr3Uck2G/exec';
+
+/* v36: 이메일 주문 비밀번호 재설정 링크(?reset= / ?cancel_reset=) — 주소창의 토큰을 즉시 제거하고
+   page 준비 뒤 재설정 창을 연다. 토큰은 변수에만 잠깐 두고 localStorage/sessionStorage·DOM에 남기지 않는다. */
+var pwResetBoot = { reset: '', cancel: '' };
+(function initPwResetLink(){
+  let rt = null, ct = null;
+  try{ const sp = new URLSearchParams(location.search); rt = sp.get('reset'); ct = sp.get('cancel_reset'); }catch(e){}
+  if(!rt && !ct) return;
+  try{ history.replaceState(null, '', location.pathname + (location.hash || '')); }catch(e){}
+  pwResetBoot = { reset: rt ? String(rt).trim() : '', cancel: ct ? String(ct).trim() : '' };
+})();
 
 /* ============ 12차 판매 오픈·마감·품절 스위치 ============ */
 /* 오픈 전에는 장바구니 담기·금액 계산·미리보기·내 주문 조회는 그대로 되고,
@@ -3112,6 +3161,146 @@ function clearLookupSession(){
   const tog = document.getElementById('l_pw_tog');
   if(tog){ tog.textContent = '👁 보기'; tog.setAttribute('aria-pressed','false'); tog.setAttribute('aria-label','비밀번호 보기'); }
   const le = document.getElementById('l_err'); if(le){ le.style.display = 'none'; le.textContent = ''; }
+  collapsePwResetBox();   /* v36: 인라인 재설정 상자도 초기화 */
+}
+/* v36: 내 주문 조회 '비밀번호를 잊으셨나요?' 인라인 상자 · 이메일 재설정 링크 모달 */
+function collapsePwResetBox(){
+  const box = document.getElementById('pw_reset_box'); if(box) box.style.display = 'none';
+  const btn = document.getElementById('pw_forgot_btn'); if(btn) btn.setAttribute('aria-expanded','false');
+  const err = document.getElementById('pw_reset_err'); if(err){ err.style.display = 'none'; err.textContent = ''; }
+  const done = document.getElementById('pw_reset_done'); if(done){ done.style.display = 'none'; done.textContent = ''; }
+  const rb = document.getElementById('pw_reset_btn'); if(rb){ rb.disabled = false; rb.textContent = '재설정 메일 받기'; }
+}
+function togglePwReset(force){
+  const box = document.getElementById('pw_reset_box'); if(!box) return;
+  const show = (typeof force === 'boolean') ? force : box.style.display === 'none';
+  box.style.display = show ? '' : 'none';
+  const btn = document.getElementById('pw_forgot_btn'); if(btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  const err = document.getElementById('pw_reset_err'); if(err){ err.style.display = 'none'; err.textContent = ''; }
+  const done = document.getElementById('pw_reset_done'); if(done){ done.style.display = 'none'; done.textContent = ''; }
+  if(show){ setTimeout(()=>{ const b = document.getElementById('pw_reset_btn'); if(b) b.focus(); }, 40); }
+}
+async function requestPwResetMail(){
+  const nameEl = document.getElementById('l_name'), phoneEl = document.getElementById('l_phone');
+  const name = nameEl ? nameEl.value.trim() : '';
+  const phone = phoneEl ? phoneEl.value.trim() : '';
+  const err = document.getElementById('pw_reset_err'), done = document.getElementById('pw_reset_done'), btn = document.getElementById('pw_reset_btn');
+  const fail = m => { if(done){ done.style.display = 'none'; done.textContent = ''; } if(err){ err.textContent = m; err.style.display = 'block'; } };
+  if(!name){ fail('주문자명을 적어 주세요.'); if(nameEl){ try{ nameEl.focus(); nameEl.scrollIntoView({ block:'center' }); }catch(e){} } return; }
+  if(!phone){ fail('연락처를 적어 주세요.'); if(phoneEl){ phoneEl.classList.add('bad'); try{ phoneEl.focus(); }catch(e){} } return; }
+  if(!isValidPhone(phone)){ fail('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요'); markPhoneBad('l_phone'); return; }
+  if(err){ err.style.display = 'none'; err.textContent = ''; }
+  if(btn){ btn.disabled = true; btn.textContent = '보내는 중…'; }
+  const j = await postJson({ type:'request_order_pw_reset', name, phone });
+  if(btn){ btn.disabled = false; btn.textContent = '재설정 메일 받기'; }
+  if(!j || !j.ok){
+    const map = { bad_input:'입력값이 너무 깁니다.', need_name_phone:'주문자명과 연락처를 확인해 주세요.' };
+    fail((j && (map[j.error] || j.message)) || '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  if(done){
+    done.textContent = String(j.message || '이메일이 등록된 주문이라면 재설정 안내 메일을 보내 드렸어요. 메일함을 확인해 주세요.');
+    done.style.display = 'block';
+  }
+}
+let pwResetToken = '', pwResetCancelToken = '', pwResetBusy = false;
+function openPwResetModal(token){
+  pwResetToken = String(token || '').trim();
+  const m = document.getElementById('rstmodal'), t = document.getElementById('rst_title'), b = document.getElementById('rst_body');
+  if(!m || !b) return;
+  if(t) t.textContent = '🔑 새 비밀번호 설정';
+  b.innerHTML = `<div class="order rstbox">
+    <div class="rstlead">주문 비밀번호를 새로 정해 주세요. 새 비밀번호는 6~20자예요.</div>
+    <div class="f"><label for="rst_pw">새 비밀번호 (6~20자)</label>
+      <div class="pwwrap"><input id="rst_pw" type="password" maxlength="20" placeholder="새 비밀번호 (6~20자)" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPwReset();}"><button type="button" class="pwtog" id="rst_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('rst_pw', this)">👁 보기</button></div>
+    </div>
+    <div class="rsthint">변경을 누르면 이 링크는 바로 만료돼요. 이 이름·연락처로 된 12차 주문의 비밀번호가 모두 새 비밀번호로 바뀌어요.</div>
+    <div class="rstmsg rerr" id="rst_err" role="alert" style="display:none"></div>
+    <button type="button" class="btn-main" id="rst_submit" onclick="submitPwReset()">변경</button>
+    <button type="button" class="btn-ghost" onclick="closePwReset()">닫기</button>
+  </div>`;
+  m.classList.add('on'); m.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  const body = m.querySelector('.mbody'); if(body) body.scrollTop = 0;
+  setTimeout(()=>{ const el = document.getElementById('rst_pw'); if(el) el.focus(); }, 80);
+}
+async function submitPwReset(){
+  if(pwResetBusy) return;
+  const el = document.getElementById('rst_pw'), errEl = document.getElementById('rst_err'), btn = document.getElementById('rst_submit');
+  const pw = el ? el.value.trim() : '';
+  const fail = m => { if(errEl){ errEl.textContent = m; errEl.className = 'rstmsg rerr'; errEl.style.display = 'block'; } if(el){ el.classList.add('bad'); try{ el.focus(); }catch(e){} } };
+  if(pw.length < 6 || pw.length > 20){ fail('새 비밀번호는 6~20자로 정해 주세요.'); return; }
+  if(!pwResetToken){ fail('재설정 링크가 만료되었거나 이미 사용되었어요. 다시 요청해 주세요.'); return; }
+  pwResetBusy = true;
+  if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+  const j = await postJson({ type:'confirm_order_pw_reset', token: pwResetToken, newPassword: pw });
+  pwResetBusy = false;
+  if(btn){ btn.disabled = false; btn.textContent = '변경'; }
+  if(!j || !j.ok){
+    const map = { invalid_token:'재설정 링크가 만료되었거나 이미 사용되었어요. 다시 요청해 주세요.', bad_password:'새 비밀번호는 6~20자로 정해 주세요.' };
+    fail((j && (map[j.error] || j.message)) || '비밀번호를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    if(j && j.error === 'invalid_token') pwResetToken = '';
+    return;
+  }
+  pwResetToken = '';
+  const b = document.getElementById('rst_body'), t = document.getElementById('rst_title');
+  if(t) t.textContent = '✅ 새 비밀번호 설정 완료';
+  if(b){
+    b.innerHTML = `<div class="order rstbox">
+      <div class="rstbig">🔑</div>
+      <div class="rstmsg rok" role="status">주문 비밀번호가 새 비밀번호로 변경되었어요.<br>이제 새 비밀번호로 내 주문을 조회·수정할 수 있어요.</div>
+      <div class="rsthint">이 링크는 사용되었으니 다시 쓸 수 없어요.</div>
+      <button type="button" class="btn-main" id="rst_go_lookup" onclick="closePwReset();openLookup();">📋 내 주문 조회</button>
+      <button type="button" class="btn-ghost" onclick="closePwReset()">닫기</button>
+    </div>`;
+    const body = document.querySelector('#rstmodal .mbody'); if(body) body.scrollTop = 0;
+  }
+}
+async function doCancelPwReset(token){
+  pwResetToken = '';
+  pwResetCancelToken = String(token || '').trim();
+  const m = document.getElementById('rstmodal'), t = document.getElementById('rst_title'), b = document.getElementById('rst_body');
+  if(!m || !b) return;
+  if(t) t.textContent = '❌ 재설정 요청 취소';
+  b.innerHTML = `<div class="order rstbox"><div class="rstmsg" id="rst_cancel_msg" role="status">요청을 취소하는 중…</div></div>`;
+  m.classList.add('on'); m.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  let j = null;
+  try{ j = await postJson({ type:'cancel_order_pw_reset', token: pwResetCancelToken }); }catch(e){ j = null; }
+  if(!document.getElementById('rstmodal').classList.contains('on')) return;
+  if(j && j.ok){
+    const msg = String(j.message || '요청을 취소했어요. 기존 비밀번호는 그대로 유지되고, 1시간 동안 재설정 메일이 발송되지 않아요.');
+    b.innerHTML = `<div class="order rstbox">
+      <div class="rstbig">✓</div>
+      <div class="rstmsg rok" role="status" id="rst_cancel_msg"></div>
+      <div class="rsthint">실수로 취소하셨다면 1시간 뒤에 다시 요청해 주세요.</div>
+      <button type="button" class="btn-main" onclick="closePwReset()">확인</button>
+    </div>`;
+    document.getElementById('rst_cancel_msg').textContent = msg;
+    pwResetCancelToken = '';
+  } else if(j && j.error === 'invalid_token'){
+    const msg = String(j.message || '재설정 링크가 만료되었거나 이미 사용되었어요. 다시 요청해 주세요.');
+    b.innerHTML = `<div class="order rstbox">
+      <div class="rstbig">⌛</div>
+      <div class="rstmsg rerr" role="alert" id="rst_cancel_msg"></div>
+      <div class="rsthint">이미 사용했거나 30분이 지난 링크예요. 기존 비밀번호는 바뀌지 않았어요.</div>
+      <button type="button" class="btn-main" onclick="closePwReset()">확인</button>
+    </div>`;
+    document.getElementById('rst_cancel_msg').textContent = msg;
+    pwResetCancelToken = '';
+  } else {
+    b.innerHTML = `<div class="order rstbox">
+      <div class="rstmsg rerr" role="alert">요청을 취소하지 못했어요. 잠시 후 다시 시도해 주세요. 기존 비밀번호는 그대로예요.</div>
+      <button type="button" class="btn-main" onclick="doCancelPwReset(pwResetCancelToken)">다시 시도</button>
+      <button type="button" class="btn-ghost" onclick="closePwReset()">닫기</button>
+    </div>`;
+  }
+}
+function closePwReset(){
+  const m = document.getElementById('rstmodal'); if(!m) return;
+  m.classList.remove('on'); m.setAttribute('aria-hidden','true');
+  const anyOpen = ['modal','dmodal','pick','pmodal','cmodal','rdmodal'].some(id=>{ const el = document.getElementById(id); return !!el && el.classList.contains('on'); });
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+  pwResetToken = ''; pwResetCancelToken = '';
+  const b = document.getElementById('rst_body'); if(b) b.innerHTML = '';
 }
 /* v35: 주문 수정 모드에서는 주문 비밀번호 입력 칸을 숨긴다 — 비밀번호는 조회 세션 메모리의 값을 그대로 보낸다(변경 안 함) */
 function setEditPwMode(on){
@@ -3366,6 +3555,7 @@ function openLookup(){
   if(!document.getElementById('modal').classList.contains('on')) openModal('lookup');
   else showStep('lookup');
   const err = document.getElementById('l_err'); if(err){ err.style.display='none'; err.textContent=''; }
+  collapsePwResetBox();   /* v36: 열 때마다 '비밀번호를 잊으셨나요?' 인라인 상자는 접어 둔다 */
   /* v35: 비밀번호 칸은 열 때마다 비운다(이전 입력이 남은 채 열리지 않게) */
   const lp = document.getElementById('l_pw');
   if(lp){ lp.value = ''; lp.type = 'password'; }
@@ -3395,7 +3585,7 @@ async function doLookup(){
   if(!phone){ lErr('연락처를 적어 주세요.'); lPhoneEl.classList.remove('bad'); try{ lPhoneEl.focus(); }catch(e){} return; }
   if(!isValidPhone(phone)){ lErr('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요'); markPhoneBad('l_phone'); return; }
   if(!pw){ lErr('주문 비밀번호를 적어 주세요.'); if(pwEl){ pwEl.classList.add('bad'); try{ pwEl.focus(); }catch(e){} } return; }
-  if(pw.length < 4 || pw.length > 20){ lErr('주문 비밀번호는 4~20자예요.'); if(pwEl){ pwEl.classList.add('bad'); try{ pwEl.focus(); }catch(e){} } return; }
+  if(pw.length < 6 || pw.length > 20){ lErr('주문 비밀번호는 6~20자예요.'); if(pwEl){ pwEl.classList.add('bad'); try{ pwEl.focus(); }catch(e){} } return; }
   if(pwEl) pwEl.classList.remove('bad');
   lPhoneEl.classList.remove('bad'); updatePhoneHint('l_phone', false);
   document.getElementById('l_err').style.display = 'none';
@@ -3799,8 +3989,8 @@ function pwChangeBoxHtml(){
   }
   return `<div class="pwchg" id="pwchg_box">
     <div class="pwtit">🔑 주문 비밀번호 변경</div>
-    <div class="pwwrap"><input id="pwchg_new" type="password" maxlength="20" placeholder="새 비밀번호 (4~20자)" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPwChange();}"><button type="button" class="pwtog" id="pwchg_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('pwchg_new', this)">👁 보기</button></div>
-    <div class="pwhint">지금 쓰는 비밀번호를 새 비밀번호(4~20자)로 바꿔요. 바꾸면 이 조회 화면의 수정·취소·후기도 새 비밀번호로 이어져요.</div>
+    <div class="pwwrap"><input id="pwchg_new" type="password" maxlength="20" placeholder="새 비밀번호 (6~20자)" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPwChange();}"><button type="button" class="pwtog" id="pwchg_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('pwchg_new', this)">👁 보기</button></div>
+    <div class="pwhint">지금 쓰는 비밀번호를 새 비밀번호(6~20자)로 바꿔요. 바꾸면 이 조회 화면의 수정·취소·후기도 새 비밀번호로 이어져요.</div>
     <div class="pwerr" id="pwchg_err" role="alert"></div>
     <div class="pwchgacts"><button type="button" class="btn" id="pwchg_submit" onclick="submitPwChange()">변경</button><button type="button" class="btn close" onclick="togglePwChange()">닫기</button></div>
   </div>`;
@@ -3816,7 +4006,7 @@ async function submitPwChange(){
   const err = document.getElementById('pwchg_err');
   const newPw = el ? el.value.trim() : '';
   const fail = m => { if(err){ err.textContent = m; err.style.display = 'block'; } };
-  if(newPw.length < 4 || newPw.length > 20){ fail('새 비밀번호는 4~20자로 정해 주세요.'); try{ if(el) el.focus(); }catch(e){} return; }
+  if(newPw.length < 6 || newPw.length > 20){ fail('새 비밀번호는 6~20자로 정해 주세요.'); try{ if(el) el.focus(); }catch(e){} return; }
   if(newPw === lookupAuth.password){ fail('지금 쓰는 비밀번호와 다른 새 비밀번호를 정해 주세요.'); return; }
   const btn = document.getElementById('pwchg_submit');
   if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
@@ -4705,12 +4895,12 @@ async function confirmOrder(){
   if(nErr){ err.textContent = nErr; err.style.display = 'block'; return; }
   if(!validateOrderContact(o)) return;
   if(!validateOrderEmail()) return;
-  /* v35: 주문 비밀번호(4~20자) 필수 — 확인 칸 없이 보기 토글만 */
+  /* v35: 주문 비밀번호(6~20자) 필수 — 확인 칸 없이 보기 토글만 */
   const pwVal = String(o.password || '');
   const fPwEl = document.getElementById('f_pw');
   if(fPwEl) fPwEl.classList.remove('bad');
-  if(pwVal.length < 4 || pwVal.length > 20){
-    err.textContent = '주문 비밀번호는 4~20자로 정해 주세요.';
+  if(pwVal.length < 6 || pwVal.length > 20){
+    err.textContent = '주문 비밀번호는 6~20자로 정해 주세요.';
     err.style.display = 'block';
     if(fPwEl){ fPwEl.classList.add('bad'); try{ fPwEl.scrollIntoView({ block:'center', behavior:'smooth' }); fPwEl.focus(); }catch(e){} }
     return;
@@ -4764,7 +4954,9 @@ async function confirmOrder(){
   }
   o.emailStatus = res.emailStatus || '';
   let html = '', cls = 'shipstat ok', status = 'ok';
-  if(res.state === 'ok'){ status = 'ok'; html = (res.duplicate ? '✅ 이미 접수된 주문입니다 · 접수번호 확인 <b>' : '✅ 주문서가 접수되었습니다 · 접수번호 <b>') + res.orderNo + '</b>'; }
+  if(res.state === 'ok'){ status = 'ok'; html = (res.duplicate
+    ? '✅ 이미 접수된 주문입니다 · 접수번호 확인 <b>' + res.orderNo + '</b><div style="margin-top:4px;font-weight:700">비밀번호는 처음 보낸 것이 적용돼요.</div>'
+    : '✅ 주문서가 접수되었습니다 · 접수번호 <b>' + res.orderNo + '</b>'); }
   else if(res.state === 'sent'){ status = 'sent'; cls = 'shipstat'; html = '⏳ 접수 확인 중이에요 · 아직 확정되지 않았어요 — [📨 주문서 다시 보내기]를 눌러 주세요'; }
   else { status = 'fail'; cls = 'shipstat'; html = '⚠️ 자동 접수가 되지 않았어요 — 아래 <b>💬 문의 · AS로 주문서 보내기</b>를 눌러 주세요'; }
   showDone(o, html, cls, status);
@@ -4837,6 +5029,7 @@ async function submitUpdate(){
     return;
   }
   const origNo = editingOrder.orderNo;
+  delete o.password;   /* v39(#6): 수정 저장 후 메모리(lastOrder)에 비밀번호를 남기지 않는다 */
   lastOrder = o;
   editingOrder = null; editingAuth = null;
   setEditEmailMode(false);
@@ -5059,6 +5252,7 @@ document.addEventListener('keydown', function(e){
   if(e.key !== 'Escape' && e.key !== 'Esc') return;
   if(e.defaultPrevented || e.isComposing) return;
   const isOn = id => { const el = document.getElementById(id); return !!el && el.classList.contains('on'); };
+  if(isOn('rstmodal')){ e.preventDefault(); closePwReset(); return; }
   if(isOn('rdmodal')){ e.preventDefault(); closeReviewDelete(); return; }
   if(isOn('pmodal')){ e.preventDefault(); closePolicy(); return; }
   if(isOn('cmodal')){ e.preventDefault(); closeCouponModal(); return; }
@@ -5293,6 +5487,11 @@ cart = loadCartSession();
 try{ renderCart(); }catch(e){ /* 장바구니 렌더 오류가 방문자 집계를 막지 않게 */ }
 try{ applyOrderLock(); scheduleOpenUnlock(); }catch(e){}
 try{ loadPublicReviews(); }catch(e){}
+/* v36: 주소에서 걷어낸 비밀번호 재설정 토큰으로 재설정 창을 연다(주소창에는 토큰이 이미 없다) */
+try{
+  if(pwResetBoot && pwResetBoot.reset){ const _t = pwResetBoot.reset; pwResetBoot = { reset:'', cancel:'' }; setTimeout(()=>openPwResetModal(_t), 0); }
+  else if(pwResetBoot && pwResetBoot.cancel){ const _c = pwResetBoot.cancel; pwResetBoot = { reset:'', cancel:'' }; setTimeout(()=>doCancelPwReset(_c), 0); }
+}catch(e){}
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ try{ applyOrderLock(); }catch(e){} } });
 
 function syncStatsHeight(){
