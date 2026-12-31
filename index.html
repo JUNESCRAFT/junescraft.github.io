@@ -19,10 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
 <!-- Google tag (gtag.js) — GA4 유입경로 분석 (측정 ID G-PSEBFP48FK) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSEBFP48FK"></script>
 <script>
 /* GA4 유입경로 분석 — 일반 방문자만 집계합니다.
-   사장님 통계 화면(?stats=…), localStorage jc_stats_v2, 로컬 테스트(file:// · localhost)는 집계에서 뺍니다. */
+   사장님 통계 화면(?stats=…), localStorage jc_stats_v2, 로컬 테스트(file:// · localhost),
+   비밀번호 재설정 링크(?reset= · ?cancel_reset= — 주소의 일회용 토큰이 GA로 새지 않게)는
+   집계에서 빼고 gtag.js 자체도 불러오지 않습니다. */
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -32,8 +33,13 @@ gtag('js', new Date());
   try{ var h = location.hostname; if(h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || /^192\.168\./.test(h) || /^10\./.test(h)) off = true; }catch(e){}
   try{ if(new URLSearchParams(location.search).has('stats')) off = true; }catch(e){}
   try{ if(localStorage.getItem('jc_stats_v2')) off = true; }catch(e){}
-  if(off) window['ga-disable-G-PSEBFP48FK'] = true;
-  else gtag('config', 'G-PSEBFP48FK');
+  try{ if(/[?&](reset|cancel_reset)=/.test(location.search)) off = true; }catch(e){}
+  if(off){ window['ga-disable-G-PSEBFP48FK'] = true; return; }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PSEBFP48FK';
+  document.head.appendChild(s);
+  gtag('config', 'G-PSEBFP48FK');
 })();
 </script>
 <style>
@@ -3214,7 +3220,7 @@ function openPwResetModal(token){
     <div class="f"><label for="rst_pw">새 비밀번호 (6~20자)</label>
       <div class="pwwrap"><input id="rst_pw" type="password" maxlength="20" placeholder="새 비밀번호 (6~20자)" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPwReset();}"><button type="button" class="pwtog" id="rst_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('rst_pw', this)">👁 보기</button></div>
     </div>
-    <div class="rsthint">변경을 누르면 이 링크는 바로 만료돼요. 이 이름·연락처로 된 12차 주문의 비밀번호가 모두 새 비밀번호로 바뀌어요.</div>
+    <div class="rsthint">변경을 누르면 이 링크는 바로 만료돼요. 이 이메일로 접수한 주문의 비밀번호가 새 비밀번호로 바뀌어요.</div>
     <div class="rstmsg rerr" id="rst_err" role="alert" style="display:none"></div>
     <button type="button" class="btn-main" id="rst_submit" onclick="submitPwReset()">변경</button>
     <button type="button" class="btn-ghost" onclick="closePwReset()">닫기</button>
