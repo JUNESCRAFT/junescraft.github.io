@@ -669,6 +669,14 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .qs-b:disabled{opacity:.35;cursor:not-allowed}
 .qs-n{display:inline-block;min-width:22px;text-align:center;font-size:14.5px;font-weight:800;color:var(--muted);line-height:1;padding:3px 0;border-radius:7px}
 .qs-n.on{background:#059669;color:#fff}
+/* v41: 오픈 전 장바구니 담기 잠금 — 카드 스테퍼 자리에 '🔒 오픈 대기' 알약, 상세 모달·기종 시트는 잠금 표시 */
+.qlock{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:2px;height:43px;padding:0 10px;border:1.5px solid var(--amber-line);border-radius:11px;background:var(--amber-soft);color:var(--amber-dark);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qlock:active{background:var(--amber-line)}
+.qtystepper.lock{opacity:.45}
+.qtystepper.lock button{cursor:not-allowed}
+.btn-cart.lock{background:#a8a29e;box-shadow:none}
+.btn-cart.lock:active{background:#a8a29e;transform:none}
+.pickstep.lock{opacity:.55}
 /* 세트 행 카드 */
 .srow-card{display:flex;flex-wrap:wrap;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--amber-line);border-radius:15px;padding:9px 10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(24,24,27,.05);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 .srow-card:active{background:var(--bg2)}
@@ -1845,6 +1853,14 @@ function isPriceHidden(){
   return !isNaN(t) && Date.now() < t;
 }
 function priceTeaserStrip(s){ return isPriceHidden() ? String(s == null ? '' : s).replace(/\s*\(\+[\d,]+원\)/g, '') : s; }
+/* v41: 오픈 전에는 장바구니 담기(− 0 + · 상세 모달 · 기종별 수량 시트)도 잠근다 — isPriceHidden() 과 같은 OPEN_AT 기준.
+   오픈 시각이 지나면 applyPriceMode() 가 행 카드·상세·시트를 다시 그려 잠금이 한 번에 풀린다. */
+const CART_LOCK_MSG = '🔒 1월 8일(금) 19:00에 오픈해요!';
+function isCartLocked(){
+  const t = Date.parse(OPEN_AT);
+  return !isNaN(t) && Date.now() < t;
+}
+function cartLockToast(){ toast(CART_LOCK_MSG); }
 /* ============ v38: 재고 0개 자동 품절 — 주문 서버 품절목록 ============
    판매내역 미니앱 📦 재고 탭이 재고 0개(완성 0 + 부품으로 조립할 수 있는 세트 0)인 품목을 계산해
    주문 서버 설정 탭에 저장하면, 이 페이지는 열 때 한 번 GET ?action=soldout 으로 받아 SOLD_OUT_IDS 에 넣고 다시 그린다.
@@ -2453,6 +2469,7 @@ function cartOrderHash(o){
 const pickQty = {};
 function pickOf(k){ return Math.max(1, Math.min(99, Number(pickQty[k]) || 1)); }
 function chPick(prefix, id, d){
+  if(isCartLocked()){ cartLockToast(); return; }
   const k = prefix + ':' + id;
   pickQty[k] = Math.min(99, Math.max(1, pickOf(k) + d));
   const el = document.getElementById('pq-' + prefix + '-' + id);
@@ -2466,6 +2483,7 @@ function takePick(k){
 }
 function addToCart(id, oi, n){
   if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
+  if(isCartLocked()){ cartLockToast(); return; }
   const key = id + '::' + oi;
   const q = Math.max(1, Number(n) || 1);
   cart[key] = (cart[key]||0) + q;
@@ -2502,6 +2520,7 @@ function changeCartOpt(key, val){
 }
 function addSet(sid){
   if(isSoldOut(sid)){ toast('품절된 상품이에요.'); return; }
+  if(isCartLocked()){ cartLockToast(); return; }
   const s = SETS.find(x=>x.id===sid);
   const sel = document.getElementById('setsel-' + sid);
   const oi = sel ? Number(sel.value) : 0;
@@ -2683,6 +2702,16 @@ function hasPriceRange(kind, id){
   return Math.max.apply(null, prices) > Math.min.apply(null, prices);
 }
 function wonRange(price, range){ return won(price) + (range ? '~' : ''); }
+/* v41: 행 카드 스테퍼 — 오픈 전에는 '🔒 오픈 대기' 알약(누르면 토스트), 품절은 오픈 후에도 그대로 '− 0 +' 비활성(품절 우선) */
+function rowStepHtml(kind, id, name){
+  const so = isSoldOut(id);
+  if(isCartLocked() && !so) return `<button type="button" class="qlock" onclick="event.stopPropagation(); cartLockToast()" aria-label="${name} 장바구니 담기 잠김">🔒 오픈 대기</button>`;
+  return `<div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${name} 수량 선택">
+      <button type="button" class="qs-b" onclick="rowStep('${kind}','${id}',-1)" aria-label="${name} 수량 줄이기"${so?' disabled':''}>−</button>
+      <span class="qs-n" id="rq-${kind}-${id}">0</span>
+      <button type="button" class="qs-b plus" onclick="rowStep('${kind}','${id}',1)" aria-label="${name} 수량 늘리기"${so?' disabled':''}>+</button>
+    </div>`;
+}
 function productRowHtml(p){
   const so = isSoldOut(p.id);
   const unit = p.options ? minOptionPrice(p) : p.price;
@@ -2697,11 +2726,7 @@ function productRowHtml(p){
       <div class="pp" id="pp-${p.id}">${isPriceHidden() ? PRICE_TEASER : wonRange(unit, range)}</div>
       <div class="ptag">${tag}</div>
     </div>
-    <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${p.name} 수량 선택">
-      <button type="button" class="qs-b" onclick="rowStep('p','${p.id}',-1)" aria-label="${p.name} 수량 줄이기"${so?' disabled':''}>−</button>
-      <span class="qs-n" id="rq-p-${p.id}">0</span>
-      <button type="button" class="qs-b plus" onclick="rowStep('p','${p.id}',1)" aria-label="${p.name} 수량 늘리기"${so?' disabled':''}>+</button>
-    </div>
+    ${rowStepHtml('p', p.id, p.name)}
     ${p.id === 'snapguide' ? snapRestockHtml() : ''}
   </div>`;
 }
@@ -2721,11 +2746,7 @@ function setRowHtml(s){
       <div class="sprices">${isPriceHidden() ? '' : `<span class="sreg" id="sreg-row-${s.id}">정가 <s>${won(regular)}${range ? '~' : ''}</s></span><span class="sarrow">→</span>`}<b class="sprice" id="sprice-row-${s.id}">${isPriceHidden() ? PRICE_TEASER : wonRange(price, range)}</b></div>
       <div class="smeta"><span class="sperk" id="sperk-row-${s.id}">${setPerkText(s)}</span>${chip}</div>
     </div>
-    <div class="qstep" onclick="event.stopPropagation()" role="group" aria-label="${s.name} 수량 선택">
-      <button type="button" class="qs-b" onclick="rowStep('s','${s.id}',-1)" aria-label="${s.name} 수량 줄이기"${so?' disabled':''}>−</button>
-      <span class="qs-n" id="rq-s-${s.id}">0</span>
-      <button type="button" class="qs-b plus" onclick="rowStep('s','${s.id}',1)" aria-label="${s.name} 수량 늘리기"${so?' disabled':''}>+</button>
-    </div>
+    ${rowStepHtml('s', s.id, s.name)}
     ${hasSnapguidePart(s.parts) ? snapRestockHtml() : ''}
   </div>`;
 }
@@ -2774,6 +2795,7 @@ function renderRowUI(){
    · 기종이 없는 행은 바로 장바구니 수량을 ±1 한다. */
 function rowStep(kind, id, d){
   if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
+  if(isCartLocked()){ cartLockToast(); return; }
   const prefix = rowPrefix(kind, id), opts = pickOptsOf(kind, id);
   if(opts){
     if(d > 0){ openPicker(kind, id); return; }
@@ -2846,13 +2868,13 @@ function openPicker(kind, id){
   const prefix = rowPrefix(kind, id);
   const pickRestock = ((kind === 'p' && id === 'snapguide') || (isSet && hasSnapguidePart(s.parts))) ? snapRestockHtml('pick-restock') : '';
   document.getElementById('pick_body').innerHTML =
-    `<div class="pick-hint">${hint}</div>${pickRestock}<div class="picklist">` + opts.map((o, i)=>{
+    `<div class="pick-hint">${hint}${isCartLocked() ? '<br><b>' + CART_LOCK_MSG + '</b>' : ''}</div>${pickRestock}<div class="picklist">` + opts.map((o, i)=>{
       const q = cart[prefix + i] || 0;
       const price = pickPriceOf(kind, id, i);
       const lab = optLabel(o);
       return `<div class="pickrow${q>0?' on':''}" id="pk-row-${i}">
         <div class="pl"><b>${lab}</b><span${isPriceHidden() ? ' class="pr-teaser"' : ''}>${isPriceHidden() ? PRICE_TEASER : won(price)}</span></div>
-        <div class="pickstep" role="group" aria-label="${lab} 수량 선택">
+        <div class="pickstep${isCartLocked() ? ' lock' : ''}" role="group" aria-label="${lab} 수량 선택">
           <button type="button" id="pk-minus-${i}" onclick="pickStep(${i},-1)" aria-label="${lab} 수량 줄이기"${q<=0?' disabled':''}>−</button>
           <span id="pk-n-${i}">${q}</span>
           <button type="button" id="pk-plus-${i}" onclick="pickStep(${i},1)" aria-label="${lab} 수량 늘리기"${q>=99?' disabled':''}>+</button>
@@ -2872,6 +2894,7 @@ function pickStep(i, d){
   if(!pickCtx) return;
   const { kind, id } = pickCtx;
   if(isSoldOut(id)){ toast('품절된 상품이에요.'); return; }
+  if(isCartLocked()){ cartLockToast(); return; }
   const k = rowPrefix(kind, id) + i;
   const cur = cart[k] || 0;
   const next = Math.max(0, Math.min(99, cur + d));
@@ -2884,7 +2907,7 @@ function confirmPicker(){
   if(pickCtx){
     const t = pickTotals(), { kind, id } = pickCtx;
     const nm = kind === 's' ? SETS.find(x=>x.id===id).name : PRODUCTS.find(x=>x.id===id).name;
-    if(t.qty > 0){
+    if(t.qty > 0 && !isCartLocked()){
       const what = t.lines.length === 1 ? nm + ' (' + t.lines[0].brand + ')' : nm + ' ' + t.lines.length + '기종';
       toast(what + ' ' + t.qty + '개' + (isPriceHidden() ? '' : ' · ' + won(t.amount)) + ' 담았어요');
     }
@@ -2900,6 +2923,7 @@ function closePicker(){
 /* ============ 상품·세트 상세 모달 (기존 상세 내용 전부 유지) ============ */
 function productDetailHtml(p){
   const so = isSoldOut(p.id);
+  const lk = isCartLocked() && !so;   /* v41: 오픈 전 담기·수량 잠금(품절은 품절 우선) */
   const oi = selOptOf('p', p.id);
   return `
   <div class="card dcard">
@@ -2928,12 +2952,12 @@ function productDetailHtml(p){
         <div class="help" id="h_${p.id}">${isPriceHidden() ? '쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 기종에 따라 가격이 달라요 — 가격은 1/8 19:00 공개됩니다.' : '쓰고 있는 트리머 브랜드를 골라 주세요. 디월트만 몸체 규격이 달라 5,000원이 더해집니다.'}</div>
       </div>` : ''}
       <div class="btns buyrow">
-        <div class="qtystepper" role="group" aria-label="수량 선택">
-          <button type="button" onclick="chPick('p','${p.id}',-1)" aria-label="수량 줄이기">−</button>
+        <div class="qtystepper${lk ? ' lock' : ''}" role="group" aria-label="수량 선택">
+          <button type="button" onclick="chPick('p','${p.id}',-1)" aria-label="수량 줄이기"${lk?' aria-disabled="true"':''}>−</button>
           <span id="pq-p-${p.id}">${pickOf('p:' + p.id)}</span>
-          <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기">+</button>
+          <button type="button" onclick="chPick('p','${p.id}',1)" aria-label="수량 늘리기"${lk?' aria-disabled="true"':''}>+</button>
         </div>
-        <button class="btn btn-cart" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 장바구니 담기'}</button>
+        <button class="btn btn-cart${lk ? ' lock' : ''}" id="bar-${p.id}" onclick="addProductFromCard('${p.id}')"${so?' disabled aria-disabled="true"':''}${lk?' aria-disabled="true"':''}>${so?'품절':(lk?'🔒 오픈 대기':'🧺 장바구니 담기')}</button>
       </div>
       ${igGalleryHtml([p.id], false)}
       <div class="dreviews" id="drevbox" hidden></div>
@@ -2942,6 +2966,7 @@ function productDetailHtml(p){
 }
 function setDetailHtml(s){
   const so = isSoldOut(s.id);
+  const lk = isCartLocked() && !so;   /* v41: 오픈 전 담기·수량 잠금(품절은 품절 우선) */
   const brandOpts = pickOptsOf('s', s.id);
   const oi = selOptOf('s', s.id);
   const regular = setRegular(s, oi), price = setPrice(s, oi);
@@ -2972,12 +2997,12 @@ function setDetailHtml(s){
       </div>
       <div class="incart" id="incart-set-${s.id}" style="display:none"></div>
       <div class="buyrow">
-        <div class="qtystepper" role="group" aria-label="수량 선택">
-          <button type="button" onclick="chPick('s','${s.id}',-1)" aria-label="수량 줄이기">−</button>
+        <div class="qtystepper${lk ? ' lock' : ''}" role="group" aria-label="수량 선택">
+          <button type="button" onclick="chPick('s','${s.id}',-1)" aria-label="수량 줄이기"${lk?' aria-disabled="true"':''}>−</button>
           <span id="pq-s-${s.id}">${pickOf('s:' + s.id)}</span>
-          <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기">+</button>
+          <button type="button" onclick="chPick('s','${s.id}',1)" aria-label="수량 늘리기"${lk?' aria-disabled="true"':''}>+</button>
         </div>
-        <button class="btn btn-cart" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}>${so?'품절':'🧺 세트 담기'}</button>
+        <button class="btn btn-cart${lk ? ' lock' : ''}" id="setbtn-${s.id}" onclick="addSet('${s.id}')"${so?' disabled aria-disabled="true"':''}${lk?' aria-disabled="true"':''}>${so?'품절':(lk?'🔒 오픈 대기':'🧺 세트 담기')}</button>
       </div>
     </div>
     ${igGalleryHtml(s.parts.map(pt=>pt.id), true)}
@@ -3040,7 +3065,7 @@ function updateSetPrice(sid){
   selOpt['s:' + sid] = oi;
   syncDetailOpt('s', sid, oi);
   const b = document.getElementById('setbtn-' + sid);
-  if(b && !isSoldOut(sid)) b.textContent = '🧺 세트 담기';
+  if(b && !isSoldOut(sid)) b.textContent = isCartLocked() ? '🔒 오픈 대기' : '🧺 세트 담기';
   renderRowUI();
 }
 renderSetRows();
