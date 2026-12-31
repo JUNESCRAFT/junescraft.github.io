@@ -65,10 +65,14 @@ header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 0
 .logo{font-size:27px;font-weight:800;letter-spacing:-.7px;color:var(--text)}
 .logo .lab{color:var(--amber)}
 .tagline{color:var(--muted);font-size:14px;margin-top:5px}
-.sns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.sns a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;color:var(--text2);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+.sns{display:flex;gap:7px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.sns a,.sns .sns-lookup{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;color:var(--text2);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.04);font-family:inherit;line-height:1.75;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sns a:hover{border-color:var(--amber);color:var(--amber-dark)}
 .sns .lbl-s{display:none}
+/* v40: 📋 내 주문 — 헤더 오른쪽(💬 문의 옆)으로 올린 주문 조회·수정·취소 버튼(진한 차콜) */
+.sns .sns-lookup{background:#18181b;border-color:#18181b;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(24,24,27,.18)}
+.sns .sns-lookup:hover{background:#27272a;border-color:#27272a;color:#fff}
+.sns .sns-lookup:active{background:#09090b;transform:scale(.98)}
 
 /* 공지 배너 */
 .notice{margin:18px 0 2px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:14px;padding:15px 17px;font-size:14.5px;line-height:1.7;color:#5b3a12}
@@ -717,21 +721,18 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 .pf-sum>b{font-size:19px;font-weight:800;color:var(--amber);letter-spacing:-.03em;white-space:nowrap}
 .pf-ok{flex:0 0 116px;width:auto;margin-top:0;padding:13px 20px;font-size:15.5px;border-radius:12px}
 .citem .n b{display:block;font-weight:800;letter-spacing:-.02em;line-height:1.4}
-.lookbtn-b{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#18181b;border:1.5px solid #18181b;color:#fff;border-radius:12px;padding:5px 9px;min-height:44px;font-family:inherit;cursor:pointer;line-height:1.3;box-shadow:0 2px 6px rgba(24,24,27,.18);-webkit-tap-highlight-color:transparent}
-.lookbtn-b:active{background:#09090b;transform:scale(.98)}
-.lb-main{font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:#fff}
-.lb-sub{font-size:11px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:#d4d4d8}
 
 /* 모바일 컴팩트 (390px 기준) — 세로 여백·글씨·사진 높이를 줄여 스크롤을 짧게 */
 @media(max-width:640px){
   body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   .wrap{padding:0 14px}
-  header{padding:7px 0}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  header{padding:8px 0 9px}
+  /* v40: 390px에서 로고 + 버튼 4개(📸 인스타·▶ 유튜브·💬 문의·📋 내 주문)가 깨지지 않도록 2줄 — 1줄 로고 중앙, 2줄 버튼 한 줄 */
+  header .wrap{display:flex;flex-direction:column;align-items:center;gap:7px}
   .logo{font-size:16.5px;letter-spacing:-.5px;white-space:nowrap}
   .tagline{display:none}
-  .sns{margin-top:0;gap:4px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
-  .sns a{padding:4px 7px;font-size:10.5px;white-space:nowrap}
+  .sns{margin-top:0;gap:6px;flex-wrap:nowrap;justify-content:center;min-width:0;max-width:100%}
+  .sns a,.sns .sns-lookup{padding:6px 10px;font-size:12px;white-space:nowrap}
   .sns .lbl{display:none}
   .sns .lbl-s{display:inline}
   .notice{margin:8px 0 0;padding:8px 11px;font-size:12px;line-height:1.5;border-radius:12px}
@@ -829,8 +830,7 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
   .btn{padding:10px 8px;font-size:14px;border-radius:11px}
   .btn-store{padding:10px 8px;font-size:11px}
   .btn-store small{font-size:11px}
-  #cartbar .in{padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:6px}
-  #cartbar .lookbtn-b{padding:5px 8px;min-height:42px}
+  #cartbar .in{padding:7px 12px calc(7px + env(safe-area-inset-bottom));gap:10px}
   #cartbar .sum{font-size:12px;line-height:1.35}
   #cartbar .sum b{font-size:14px}
   #cartbar .sum .sum-sub{font-size:11px;gap:3px}
@@ -987,10 +987,11 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
   <div class="wrap">
     <div class="logo">준크래프트 <span class="lab">목공지그 LAB</span></div>
     <div class="tagline">현장에서 시작된 목공 지그 · 목수가 직접 설계하고 제작합니다.</div>
-    <nav class="sns" aria-label="소셜 미디어">
+    <nav class="sns" aria-label="인스타그램 · 유튜브 · 문의 · 내 주문 바로 가기">
       <a href="https://www.instagram.com/junescraft/" target="_blank" rel="noopener" aria-label="인스타그램 @junescraft (새 창)"><span class="lbl">📸 인스타그램 @junescraft</span><span class="lbl-s">📸 인스타</span></a>
       <a href="https://www.youtube.com/@junescraft" target="_blank" rel="noopener" aria-label="유튜브 @junescraft (새 창)"><span class="lbl">▶ 유튜브 @junescraft</span><span class="lbl-s">▶ 유튜브</span></a>
       <a href="#inquiry" onclick="return openInq('new')" aria-label="문의 · AS 게시판으로 이동"><span class="lbl">💬 문의 · AS</span><span class="lbl-s">💬 문의</span></a>
+      <button type="button" class="sns-lookup" id="lookup_top" onclick="openLookup()" aria-label="내 주문 조회·수정·취소">📋 내 주문</button>
     </nav>
   </div>
 </header>
@@ -1084,7 +1085,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
   <section id="inquiry" class="sec-hidden" role="tabpanel" aria-labelledby="vtab-inquiry">
     <div class="secsub" style="display:block;margin:0 0 8px">제품·배송·입금·AS 한곳에서 접수 · <b>비밀번호로 보호</b></div>
     <div class="inqfaq" id="inqfaq">
-      <details class="inqq"><summary>📦 배송은 얼마나 걸려요?</summary><div class="inqa">입금 확인 후 주문 순서대로 순차 제작·발송되며, 출고(발송)까지 <b>약 2~3주</b> 걸려요. 발송되면 문자가 가요. 배송 조회는 <b>📋 주문 → 내 주문 조회</b>에서 운송장 번호로 할 수 있어요.</div></details>
+      <details class="inqq"><summary>📦 배송은 얼마나 걸려요?</summary><div class="inqa">입금 확인 후 주문 순서대로 순차 제작·발송되며, 출고(발송)까지 <b>약 2~3주</b> 걸려요. 발송되면 문자가 가요. 배송 조회는 화면 맨 위 오른쪽 <b>📋 내 주문</b> 버튼에서 운송장 번호로 할 수 있어요.</div></details>
       <details class="inqq"><summary>📏 보쉬 KS 3000 줄자는 언제 다시 들어와요?</summary><div class="inqa">보쉬 KS 3000 + FSN SA 줄자는 현재 국내 품절이에요. 본사 안내 기준 <b>2027년 1월 중순~2월 초</b> 추가 입고 예정(변동 가능)이에요. 줄자 품절은 지그 본체 반품·환불 사유가 되지 않아요.</div></details>
       <details class="inqq"><summary>🔄 교환 · 환불 · A/S는 어떻게 하나요?</summary><div class="inqa">제조 결함은 출고 후 <b>6개월 무상 A/S</b>예요. 단순 변심은 선불 택배, 불량·파손·오배송은 착불 택배로 보내 주세요. 배송완료 <b>7일 이내</b>면 <b>📋 내 주문 조회 → 반품·교환 요청</b>에서 접수할 수 있어요. 파손·불량 사진은 아래 <b>AS/부품</b> 문의에 첨부해 주세요.</div></details>
       <details class="inqq"><summary>🧾 현금영수증 · 🎟️ 쿠폰은 어떻게 받아요?</summary><div class="inqa" id="faq_coupon_a">현금영수증은 주문서에서 신청(소득공제용 휴대폰 / 지출증빙용 사업자번호)하면 입금 후 발급돼요. 할인 쿠폰·후기 쿠폰은 조건을 채우면 쓸 수 있고, 쿠폰 금액과 기준은 <b>1월 8일(금) 19:00 공개</b>됩니다.</div></details>
@@ -1208,13 +1209,9 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
   </script>
 </main>
 
-<!-- 하단 고정 장바구니 바: 왼쪽(주문 조회·수정·취소) → 주문 조회, 가운데(담은 상품) → 장바구니함, 오른쪽은 주문서 -->
+<!-- 하단 고정 장바구니 바 (v40): 왼쪽(담은 상품 요약) → 장바구니함, 오른쪽은 주문서. 주문 조회·수정·취소는 헤더 오른쪽 📋 내 주문 버튼(#lookup_top) -->
 <div id="cartbar">
   <div class="in">
-    <button type="button" class="lookbtn-b" id="lookbtn" onclick="openLookup()" aria-label="내 주문 조회·수정·취소">
-      <span class="lb-main">📋 주문</span>
-      <span class="lb-sub">조회·수정·취소</span>
-    </button>
     <button type="button" class="sum" id="cartsum" onclick="openCartBox()" aria-label="장바구니함 열기">🧺 장바구니가 비어 있어요</button>
     <button type="button" class="orderbtn" onclick="openModal()">🧺 주문하기</button>
   </div>
