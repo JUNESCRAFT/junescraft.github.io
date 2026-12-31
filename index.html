@@ -912,6 +912,24 @@ body:has(#statsbar.on) .viewtabs{top:var(--stats-h,38px)}
 #inquiry .pwwrap input{padding-right:76px}
 #inquiry .pwtog{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:38px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text2);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.3;white-space:nowrap}
 #inquiry .pwtog:active{background:var(--bg2)}
+/* v35: 주문 비밀번호(4~20자) — 문의·AS 비밀번호 칸과 같은 '👁 보기' 토글 디자인 (주문서·내 주문 조회·비번 변경 공용) */
+.order .pwwrap,.pwchg .pwwrap{position:relative}
+.order .pwwrap input{padding-right:88px}
+.order .pwtog,.pwchg .pwtog{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:5px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text2);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.3;white-space:nowrap}
+.order .pwtog:active,.pwchg .pwtog:active{background:var(--bg2)}
+.pwchg{margin-top:8px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2)}
+.pwchg .pwtit{font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:7px;letter-spacing:-.01em}
+.pwchg .pwwrap input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:11px;color:var(--text);padding:12px 88px 12px 13px;font-size:16px;font-family:inherit;line-height:1.5;-webkit-appearance:none;appearance:none}
+.pwchg .pwwrap input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(180,83,9,.12)}
+.pwchg .pwhint{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45;margin-top:5px}
+.pwchg .pwerr{font-size:12.5px;color:#b91c1c;font-weight:700;line-height:1.45;margin-top:6px;display:none}
+.pwchgacts{display:flex;gap:7px;margin-top:8px}
+.pwchgacts .btn{border-radius:11px;padding:11px 12px;font-size:13.5px;flex:1 1 auto;background:var(--amber);border:1.5px solid var(--amber);color:#fff}
+.pwchgacts .btn.close{background:#fff;border-color:var(--line);color:var(--text2);flex:0 0 auto}
+.pwchgacts .btn:disabled{opacity:.55}
+.pwchg-open{display:flex;justify-content:flex-end;margin-top:8px}
+.pwchg-open .btn{flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;font-family:inherit;background:#fff;color:var(--text2);cursor:pointer;line-height:1.35}
+.pwchg-open .btn:active{background:var(--bg2)}
 .acctmini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--text2);line-height:1.5}
 .acctmini b{color:var(--amber-dark)}
 .acctmini .acct-copy{font-family:inherit;font-size:12px;font-weight:800;color:var(--amber-dark);background:#fff;border:1px solid var(--amber-line);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap;line-height:1.5}
@@ -1187,10 +1205,11 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
       주문이 바로 접수되고 입금 계좌가 나옵니다 — <b>계좌이체</b>로 입금해 주세요.
     </div>
     <div id="stepLookup" style="display:none">
-      <div class="lookintro">주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>로 이전 주문을 찾아요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요. 지난 회차(1~11차) 주문은 조회만 됩니다.<br>📦 <b>배송완료</b> 주문은 <b>⭐ 후기 쓰기</b>로 후기·사진(최대 3장)·인스타 링크를 남길 수 있어요 — <b>작성 즉시 바로 공개</b>되고, 다음 회차(13차~) 주문 시 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상). 공개된 후기는 이 화면에서 <b>✏️ 후기 수정</b>·<b>🗑️ 후기 삭제</b>로 직접 고칠 수 있어요(본인 주문만 · 삭제하면 미사용 3,000원 후기 쿠폰은 회수).</div>
+      <div class="lookintro">주문할 때 적은 <b>주문자명</b> · <b>연락처</b>와 <b>주문 비밀번호</b>가 모두 맞아야 내 주문이 열려요. 12차 <b>미입금</b> 주문은 수정·취소할 수 있고, <b>입금완료</b> 주문은 취소·환불 요청, <b>배송완료 7일 이내</b> 주문은 반품·교환을 요청할 수 있어요.<br>🔑 <b>1~11차 이전 회차 주문은 비밀번호가 없어요. 확인이 필요하면 <a href="#inquiry" onclick="closeModal();return openInq('new')">💬 문의 · AS</a>로 남겨 주세요.</b><br>📦 <b>배송완료</b> 주문은 <b>⭐ 후기 쓰기</b>로 후기·사진(최대 3장)·인스타 링크를 남길 수 있어요 — <b>작성 즉시 바로 공개</b>되고, 다음 회차(13차~) 주문 시 <b>3,000원 후기 쿠폰</b>이 자동 적용돼요 (1인 1장 · 상품 합계 3만 원 이상). 공개된 후기는 이 화면에서 <b>✏️ 후기 수정</b>·<b>🗑️ 후기 삭제</b>로 직접 고칠 수 있어요(본인 주문만 · 삭제하면 미사용 3,000원 후기 쿠폰은 회수).</div>
       <div class="order">
         <div class="f"><label>주문자명</label><input id="l_name" placeholder="홍길동" autocomplete="off"></div>
         <div class="f"><label>연락처 (하이픈 없이 숫자만 쳐도 돼요)</label><input id="l_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678" autocomplete="off"><div class="phone-hint" id="l_phone_hint"></div></div>
+        <div class="f"><label for="l_pw">주문 비밀번호</label><div class="pwwrap"><input id="l_pw" type="password" maxlength="20" placeholder="주문할 때 정한 비밀번호 (4~20자)" autocomplete="off"><button type="button" class="pwtog" id="l_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('l_pw', this)">👁 보기</button></div></div>
         <div class="err" id="l_err"></div>
         <button class="btn-main" id="l_btn" onclick="doLookup()">🔍 주문 찾기</button>
         <button class="btn-ghost" onclick="closeLookup()">← 돌아가기</button>
@@ -1219,6 +1238,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
         <div class="order">
           <div class="f"><label>주문자명</label><input id="f_name" maxlength="20" placeholder="홍길동"><div class="name-hint" id="f_name_hint" style="display:none"></div></div>
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
+          <div class="f" id="f_pw_wrap"><label for="f_pw">주문 비밀번호 (4~20자)</label><div class="pwwrap"><input id="f_pw" type="password" maxlength="20" placeholder="조회·수정에 쓸 비밀번호 (4~20자)" autocomplete="new-password"><button type="button" class="pwtog" id="f_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('f_pw', this)">👁 보기</button></div><div class="email-hint" id="f_pw_hint">주문 조회·수정·취소·후기 작성에 필요해요. 잊으시면 문의·AS로 알려 주세요.</div></div>
           <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
           <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
             <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
@@ -1255,7 +1275,7 @@ footer .footwarn{background:var(--amber-soft);border:1px solid var(--amber-line)
               </div>
               <details>
                 <summary>수집 항목 · 목적 · 보유 기간 보기 ▾</summary>
-                <div>수집 항목: 주문자명, 연락처, 이메일(선택), 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역<br>이용 목적: 주문·입금 확인, 주문 확인·입금 계좌 안내 메일 발송(이메일을 적은 경우), 제작·배송, A/S·반품·교환·환불 처리, 문의 응대<br>보유 기간: 주문 처리 완료 후 1년 파기. 단, 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 계약·청약철회 기록 5년 / 대금결제·재화 공급 기록 5년 / 소비자 불만·분쟁 처리 기록 3년 보관<br>처리 위탁·배송 제공: Google(Google Sheets·Apps Script 주문 접수·저장, Gmail 주문 확인 메일 발송), 택배사(CJ대한통운·GS25 편의점택배 배송)</div>
+                <div>수집 항목: 주문자명, 연락처, 이메일(선택), 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역, 주문 비밀번호(복원 불가 암호화 저장)<br>이용 목적: 주문·입금 확인, 주문 확인·입금 계좌 안내 메일 발송(이메일을 적은 경우), 주문 조회·수정·취소 본인 확인, 제작·배송, A/S·반품·교환·환불 처리, 문의 응대<br>보유 기간: 주문 처리 완료 후 1년 파기. 단, 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 계약·청약철회 기록 5년 / 대금결제·재화 공급 기록 5년 / 소비자 불만·분쟁 처리 기록 3년 보관<br>처리 위탁·배송 제공: Google(Google Sheets·Apps Script 주문 접수·저장, Gmail 주문 확인 메일 발송), 택배사(CJ대한통운·GS25 편의점택배 배송)</div>
               </details>
               <div class="agree-err" id="f_agree_err"></div>
             </div>
@@ -1723,7 +1743,8 @@ function setCompareInner(s, oi){
 /* cart = { "productId::optionIndex": qty } */
 let cart = {};
 let editingOrder = null, editingAuth = null;   // 12차 미입금 주문 수정 중일 때
-let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과
+let lookupOrders = [], lookupAuth = null;      // 내 주문 조회 결과 (lookupAuth.password = 세션 메모리에만 유지, storage 저장 금지)
+let pwChangeOpen = false;                      // 내 주문 조회 상단 🔑 비번 변경 인라인 열림
 let reqOpen = null;                            // 열려 있는 취소·환불·반품·교환 요청 양식 {i, kind}
 let reviewOpen = null;                          // 열려 있는 ⭐ 후기 쓰기/수정 양식 {i, mode:'new'|'edit'}
 let reviewDraft = null;                         // 후기 작성/수정 중인 내용 {i, mode, text, insta, photos[], keepPhotos[]}
@@ -3032,7 +3053,7 @@ function scrollModalTop(){
   const body = document.querySelector('#modal .mbody'); if(body) body.scrollTop = 0;
 }
 function openModal(step){
-  if(!editingOrder){ setEditEmailMode(false); setEditNameMode(false); }
+  if(!editingOrder){ setEditEmailMode(false); setEditNameMode(false); setEditPwMode(false); }
   renderCart(); const mm = document.getElementById('modal'); mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   showStep(step === 'lookup' ? 'lookup' : 'step1');
   applyOrderLock();
@@ -3079,6 +3100,25 @@ function closeModal(){
   closePostcode();
   document.body.style.overflow='';
   showStep('step1');
+  clearLookupSession();   /* v35: 모달을 닫으면 조회 세션(메모리의 주문 비밀번호 포함)을 즉시 비운다 */
+}
+/* v35: 내 주문 조회 세션 비우기 — lookupAuth(비밀번호 포함)·결과·열린 양식 모두 메모리에서 제거. localStorage/sessionStorage에 저장하지 않는다. */
+function clearLookupSession(){
+  lookupAuth = null; lookupOrders = [];
+  reqOpen = null; reviewOpen = null; reviewDraft = null; cancelArm = null; pwChangeOpen = false;
+  const res = document.getElementById('lookresults'); if(res) res.innerHTML = '';
+  const lp = document.getElementById('l_pw');
+  if(lp){ lp.value = ''; lp.type = 'password'; }
+  const tog = document.getElementById('l_pw_tog');
+  if(tog){ tog.textContent = '👁 보기'; tog.setAttribute('aria-pressed','false'); tog.setAttribute('aria-label','비밀번호 보기'); }
+  const le = document.getElementById('l_err'); if(le){ le.style.display = 'none'; le.textContent = ''; }
+}
+/* v35: 주문 수정 모드에서는 주문 비밀번호 입력 칸을 숨긴다 — 비밀번호는 조회 세션 메모리의 값을 그대로 보낸다(변경 안 함) */
+function setEditPwMode(on){
+  const wrap = document.getElementById('f_pw_wrap');
+  const el = document.getElementById('f_pw');
+  if(el){ el.disabled = !!on; el.style.display = on ? 'none' : ''; if(on) el.classList.remove('bad'); }
+  if(wrap) wrap.style.display = on ? 'none' : '';
 }
 
 /* ============ 전화번호 · 사업자번호 자동 하이픈 & 형식 검증 ============ */
@@ -3326,6 +3366,11 @@ function openLookup(){
   if(!document.getElementById('modal').classList.contains('on')) openModal('lookup');
   else showStep('lookup');
   const err = document.getElementById('l_err'); if(err){ err.style.display='none'; err.textContent=''; }
+  /* v35: 비밀번호 칸은 열 때마다 비운다(이전 입력이 남은 채 열리지 않게) */
+  const lp = document.getElementById('l_pw');
+  if(lp){ lp.value = ''; lp.type = 'password'; }
+  const lt = document.getElementById('l_pw_tog');
+  if(lt){ lt.textContent = '👁 보기'; lt.setAttribute('aria-pressed','false'); lt.setAttribute('aria-label','비밀번호 보기'); }
   setTimeout(()=>{ const n = document.getElementById('l_name'); if(n && !n.value) n.focus(); }, 80);
 }
 function closeLookup(){ showStep('step1'); renderCart(); }
@@ -3342,33 +3387,43 @@ async function postJson(payload){
 async function doLookup(){
   const name = document.getElementById('l_name').value.trim();
   const phone = document.getElementById('l_phone').value.trim();
+  const pwEl = document.getElementById('l_pw');
+  const pw = pwEl ? pwEl.value.trim() : '';
   const box = document.getElementById('lookresults');
   if(!name){ lErr('주문자명을 적어 주세요.'); return; }
   const lPhoneEl = document.getElementById('l_phone');
   if(!phone){ lErr('연락처를 적어 주세요.'); lPhoneEl.classList.remove('bad'); try{ lPhoneEl.focus(); }catch(e){} return; }
   if(!isValidPhone(phone)){ lErr('연락처를 010-1234-5678 형식으로 정확히 입력해 주세요'); markPhoneBad('l_phone'); return; }
+  if(!pw){ lErr('주문 비밀번호를 적어 주세요.'); if(pwEl){ pwEl.classList.add('bad'); try{ pwEl.focus(); }catch(e){} } return; }
+  if(pw.length < 4 || pw.length > 20){ lErr('주문 비밀번호는 4~20자예요.'); if(pwEl){ pwEl.classList.add('bad'); try{ pwEl.focus(); }catch(e){} } return; }
+  if(pwEl) pwEl.classList.remove('bad');
   lPhoneEl.classList.remove('bad'); updatePhoneHint('l_phone', false);
   document.getElementById('l_err').style.display = 'none';
   const btn = document.getElementById('l_btn');
   if(btn){ btn.disabled = true; btn.textContent = '🔍 주문 찾는 중…'; }
   box.innerHTML = '<div class="lnote">조회 중…</div>';
   let data = null;
-  /* 이름·연락처가 URL(접속 기록)에 남지 않도록 POST 로 조회 */
-  data = await postJson({ type:'lookup', name, phone });
+  /* v35: 이름·연락처·주문 비밀번호가 모두 맞아야 조회 — 모두 POST 본문으로만 보낸다(URL에 남지 않음) */
+  data = await postJson({ type:'lookup', name, phone, password: pw });
   if(btn){ btn.disabled = false; btn.textContent = '🔍 주문 찾기'; }
   if(!data){ box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">조회에 실패했어요. 잠시 후 다시 시도해 주세요.</div>'; return; }
   if(!data.ok){
-    /* v24(#11): 레이트리밋·서버 오류는 서버 안내를 그대로 보여 준다 — '이름·연락처 확인'으로 오안내해 재시도를 부추기지 않는다 */
-    const serverMsg = (data.error === 'rate_limited' || data.error === 'server_error') ? String(data.message || '').trim() : '';
-    box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">' + escHtml(serverMsg || '조회할 수 없어요. 주문자명과 연락처를 확인해 주세요.') + '</div>';
+    /* v35: 서버 안내(비밀번호 불일치·레이트리밋·서버 오류)를 그대로 보여 준다 — 1~11차 안내가 있으면 한 줄 더 붙인다 */
+    const msgMap = { rate_limited: String(data.message || '').trim(), server_error: String(data.message || '').trim(),
+      bad_password: '이름, 전화번호 또는 비밀번호가 일치하지 않아요.' };
+    const mainMsg = String(msgMap[data.error] || data.message || '조회할 수 없어요. 주문자명·연락처·주문 비밀번호를 확인해 주세요.').trim();
+    let extra = '';
+    if(data.oldRoundNotice) extra = '<div class="lnote" style="margin-top:6px;color:#92400e;font-weight:700">🔑 1~11차 이전 회차 주문은 비밀번호가 없어요. 확인이 필요하면 <a href="#inquiry" onclick="closeModal();return openInq(&quot;new&quot;)">💬 문의 · AS</a>로 남겨 주세요.</div>';
+    box.innerHTML = '<div class="lnote" style="color:#b91c1c;font-weight:700">' + escHtml(mainMsg) + '</div>' + extra;
     return;
   }
   lookupOrders = data.orders || [];
-  lookupAuth = { name, phone, returnAddr: String(data.returnAddr || '') };
+  lookupAuth = { name, phone, password: pw, returnAddr: String(data.returnAddr || '') };   /* v35: 비밀번호는 메모리에만 — 스토리지 저장 안 함 */
   reqOpen = null;
   reviewOpen = null; reviewDraft = null;
   cancelArm = null;
-  if(!lookupOrders.length){ box.innerHTML = '<div class="lnote">일치하는 주문을 찾지 못했어요. 주문할 때 적은 <b>주문자명</b>과 <b>연락처</b>를 그대로 적어 주세요.</div>'; return; }
+  pwChangeOpen = false;
+  if(!lookupOrders.length){ box.innerHTML = '<div class="lnote">일치하는 주문을 찾지 못했어요. 주문할 때 적은 <b>주문자명</b>·<b>연락처</b>·<b>주문 비밀번호</b>를 그대로 적어 주세요.</div>'; return; }
   renderLookupResults();
 }
 function statusLabelOf(o){
@@ -3736,11 +3791,52 @@ function homeCardHtml(o, i){
   html += '</div>';
   return html;
 }
+/* v35: 내 주문 조회 성공 화면 상단 — 🔑 비번 변경(인라인 1칸 + 👁 보기 토글 + 변경) */
+function pwChangeBoxHtml(){
+  if(!lookupAuth || !lookupAuth.password) return '';
+  if(!pwChangeOpen){
+    return `<div class="pwchg-open"><button type="button" class="btn" id="pwchg_open_btn" onclick="togglePwChange()">🔑 비번 변경</button></div>`;
+  }
+  return `<div class="pwchg" id="pwchg_box">
+    <div class="pwtit">🔑 주문 비밀번호 변경</div>
+    <div class="pwwrap"><input id="pwchg_new" type="password" maxlength="20" placeholder="새 비밀번호 (4~20자)" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPwChange();}"><button type="button" class="pwtog" id="pwchg_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('pwchg_new', this)">👁 보기</button></div>
+    <div class="pwhint">지금 쓰는 비밀번호를 새 비밀번호(4~20자)로 바꿔요. 바꾸면 이 조회 화면의 수정·취소·후기도 새 비밀번호로 이어져요.</div>
+    <div class="pwerr" id="pwchg_err" role="alert"></div>
+    <div class="pwchgacts"><button type="button" class="btn" id="pwchg_submit" onclick="submitPwChange()">변경</button><button type="button" class="btn close" onclick="togglePwChange()">닫기</button></div>
+  </div>`;
+}
+function togglePwChange(){
+  pwChangeOpen = !pwChangeOpen;
+  renderLookupResults();
+  if(pwChangeOpen){ setTimeout(()=>{ const el = document.getElementById('pwchg_new'); if(el) el.focus(); }, 60); }
+}
+async function submitPwChange(){
+  if(!lookupAuth || !lookupAuth.password){ toast('다시 조회한 뒤 시도해 주세요.'); return; }
+  const el = document.getElementById('pwchg_new');
+  const err = document.getElementById('pwchg_err');
+  const newPw = el ? el.value.trim() : '';
+  const fail = m => { if(err){ err.textContent = m; err.style.display = 'block'; } };
+  if(newPw.length < 4 || newPw.length > 20){ fail('새 비밀번호는 4~20자로 정해 주세요.'); try{ if(el) el.focus(); }catch(e){} return; }
+  if(newPw === lookupAuth.password){ fail('지금 쓰는 비밀번호와 다른 새 비밀번호를 정해 주세요.'); return; }
+  const btn = document.getElementById('pwchg_submit');
+  if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+  const j = await postJson({ type:'change_order_password', name: lookupAuth.name, phone: lookupAuth.phone, currentPassword: lookupAuth.password, newPassword: newPw });
+  if(btn){ btn.disabled = false; btn.textContent = '변경'; }
+  if(!j || !j.ok){
+    const map = { bad_password:'이름, 전화번호 또는 현재 비밀번호가 일치하지 않아요. 다시 조회한 뒤 시도해 주세요.', rate_limited: String((j && j.message) || '요청이 너무 많아요. 잠시 후 다시 시도해 주세요.'), same_password:'지금 쓰는 비밀번호와 다른 새 비밀번호를 정해 주세요.' };
+    fail((j && (map[j.error] || j.message)) || '비밀번호를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  lookupAuth.password = newPw;   /* 세션 메모리의 비밀번호도 새 값으로 교체 — 이후 수정·취소·후기 흐름 그대로 */
+  pwChangeOpen = false;
+  renderLookupResults();
+  toast('🔑 ' + (j.message || '주문 비밀번호가 변경되었어요.'));
+}
 function renderLookupResults(){
   const box = document.getElementById('lookresults');
   const home = lookupOrders.filter(o=>!o.old).length, old = lookupOrders.length - home;
   const head = `<div class="lnote" style="margin-top:12px">총 <b>${lookupOrders.length}건</b>${home ? ` · 12차 ${home}건` : ''}${old ? ` · 지난 회차 ${old}건` : ''}</div>`;
-  box.innerHTML = head + lookupOrders.map((o, i)=> o.old ? oldCardHtml(o, i) : homeCardHtml(o, i)).join('');
+  box.innerHTML = pwChangeBoxHtml() + head + lookupOrders.map((o, i)=> o.old ? oldCardHtml(o, i) : homeCardHtml(o, i)).join('');
 }
 /* ============ ⭐ 후기 쓰기 (내 주문 조회 · 배송완료 주문) ============ */
 const REVIEW_PHOTO_MAX = 3;
@@ -3949,6 +4045,7 @@ async function submitReview(i){
   const payload = {
     type: isEdit ? 'update_review' : 'submit_review', orderNo: o.orderNo,
     authName: (lookupAuth && lookupAuth.name) || '', authPhone: (lookupAuth && lookupAuth.phone) || '',
+    password: (lookupAuth && lookupAuth.password) || '',
     text: text, insta: instaRaw,
     photos: newPhotos.map(p => p.data)
   };
@@ -3965,6 +4062,7 @@ async function submitReview(i){
       bad_insta:'인스타그램 링크는 https://www.instagram.com/... 주소만 넣을 수 있어요.',
       bad_photo:'JPG · PNG · WebP 사진만 첨부할 수 있어요.', photo_too_large:'사진 한 장은 압축 후 400KB 이하로 첨부해 주세요.',
       too_many_photos:'사진은 최대 3장까지 첨부할 수 있어요.', rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',
+      bad_password:'주문 비밀번호가 일치하지 않아요. 다시 조회한 뒤 시도해 주세요.',
       upload_failed:'사진 저장에 실패했어요. 잠시 후 다시 시도해 주세요.' };
     if(j && j.error === 'review_locked'){
       const msg = map[j.error] || j.message || '수정할 수 없어요.';
@@ -4004,11 +4102,11 @@ async function submitReview(i){
 /* v30: 후기 수정·삭제 뒤 조회 결과를 서버에서 다시 받아 화면을 맞춘다(숨김·삭제된 뒤처럼 화면과 서버가 어긋났을 때) */
 async function reloadLookupOrders(){
   if(!lookupAuth) return;
-  const name = lookupAuth.name, phone = lookupAuth.phone;
-  const data = await postJson({ type:'lookup', name, phone });
+  const name = lookupAuth.name, phone = lookupAuth.phone, password = lookupAuth.password;
+  const data = await postJson({ type:'lookup', name, phone, password });
   if(data && data.ok && Array.isArray(data.orders)){
     lookupOrders = data.orders;
-    lookupAuth = { name, phone, returnAddr: String(data.returnAddr || lookupAuth.returnAddr || '') };
+    lookupAuth = { name, phone, password, returnAddr: String(data.returnAddr || lookupAuth.returnAddr || '') };
     renderLookupResults();
   }
 }
@@ -4038,11 +4136,13 @@ async function confirmReviewDelete(){
   const btn = document.getElementById('rdmodal_ok');
   if(btn){ btn.disabled = true; btn.textContent = '삭제 중…'; }
   const payload = { type:'delete_review', orderNo: o.orderNo,
-    authName: (lookupAuth && lookupAuth.name) || '', authPhone: (lookupAuth && lookupAuth.phone) || '' };
+    authName: (lookupAuth && lookupAuth.name) || '', authPhone: (lookupAuth && lookupAuth.phone) || '',
+    password: (lookupAuth && lookupAuth.password) || '' };
   const j = await postJson(payload);
   if(!j || !j.ok){
     if(btn){ btn.disabled = false; btn.textContent = '🗑️ 삭제하기'; }
     const map = { not_found:'이 주문의 후기를 찾지 못했어요. 다시 조회해 주세요.', forbidden:'주문자 정보가 일치하지 않아요.',
+      bad_password:'주문 비밀번호가 일치하지 않아요. 다시 조회한 뒤 시도해 주세요.',
       review_locked:'이미 숨김·삭제 처리된 후기는 삭제할 수 없어요.',
       coupon_already_used:'이미 쿠폰을 사용하셔서 삭제할 수 없어요. 내용 수정만 가능합니다.',
       rate_limited:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.' };
@@ -4116,10 +4216,12 @@ function rqSetAct(i, v){
 async function sendRequest(idx, extra){
   const o = lookupOrders[idx]; if(!o) return false;
   const payload = Object.assign({ type:'request', orderNo:o.orderNo,
-    authName:(lookupAuth && lookupAuth.name) || o.name, authPhone:(lookupAuth && lookupAuth.phone) || o.phone }, extra);
+    authName:(lookupAuth && lookupAuth.name) || o.name, authPhone:(lookupAuth && lookupAuth.phone) || o.phone,
+    password:(lookupAuth && lookupAuth.password) || '' }, extra);
   const j = await postJson(payload);
   if(!j || !j.ok){
     const map = { closed:'판매 오픈 전에는 요청할 수 없어요.', already:'이미 요청이 접수된 주문이에요.', not_cancelable:'미입금 상태일 때만 바로 취소할 수 있어요.',
+      bad_password:'주문 비밀번호가 일치하지 않아요. 다시 조회한 뒤 시도해 주세요.',
       not_refundable:'입금완료 상태에서만 취소·환불을 요청할 수 있어요.', shipped:'이미 배송완료된 주문은 반품·교환으로 요청해 주세요.',
       not_shipped:'아직 배송 전이에요. 취소·환불 요청을 이용해 주세요.', period_over:'배송완료 7일이 지나 요청할 수 없어요.' };
     toast('⚠️ ' + ((j && (map[j.error] || j.message || j.error)) || '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.'));
@@ -4308,6 +4410,7 @@ function startEdit(o){
   fp.classList.remove('bad');
   document.getElementById('f_insta').value = o.insta || '';
   setEditEmailMode(true);   /* v22: 수정 모드에서는 이메일 칸을 숨기고 안내로 바꾼다 */
+  setEditPwMode(true);      /* v35: 수정 모드에서는 주문 비밀번호 입력 칸을 숨긴다 — 조회 때 메모리에 둔 비밀번호를 그대로 보낸다 */
   const fa = document.getElementById('f_addr'); fa.value = o.addrBase || ''; fa.readOnly = true; fa.classList.remove('manual');
   document.getElementById('f_addr_detail').value = o.addrDetail || '';
   document.getElementById('f_memo').value = o.memo || '';
@@ -4333,6 +4436,7 @@ function cancelEdit(){
   couponReset();
   setEditEmailMode(false);
   setEditNameMode(false);
+  setEditPwMode(false);
   document.getElementById('editbar').style.display = 'none';
   applyOrderLock();
   cart = {};
@@ -4381,11 +4485,13 @@ function orderPayload(){
     return {id:i.p.id, name:i.p.name, option:i.opt?optLabel(i.opt):null, qty:cart[k], unitPrice:i.unit, amount:i.unit*cart[k]};
   });
   const r = document.getElementById('f_receipt').value;
+  const pwEl = document.getElementById('f_pw');
   const gross = grossTotal(), disc = setDiscountTotal(), gt = goodsTotal(), sf = shipFee();
   const cd = couponDiscount();
   const o = {
     name: document.getElementById('f_name').value.trim(),
     phone: document.getElementById('f_phone').value.trim(),
+    password: pwEl ? String(pwEl.value || '').trim() : '',
     email: document.getElementById('f_email').value.trim(),
     insta: document.getElementById('f_insta').value.trim(),
     addrBase: addrBase(), addrDetail: addrDetail(), address: fullAddress(), jeju: isJeju(),
@@ -4599,6 +4705,16 @@ async function confirmOrder(){
   if(nErr){ err.textContent = nErr; err.style.display = 'block'; return; }
   if(!validateOrderContact(o)) return;
   if(!validateOrderEmail()) return;
+  /* v35: 주문 비밀번호(4~20자) 필수 — 확인 칸 없이 보기 토글만 */
+  const pwVal = String(o.password || '');
+  const fPwEl = document.getElementById('f_pw');
+  if(fPwEl) fPwEl.classList.remove('bad');
+  if(pwVal.length < 4 || pwVal.length > 20){
+    err.textContent = '주문 비밀번호는 4~20자로 정해 주세요.';
+    err.style.display = 'block';
+    if(fPwEl){ fPwEl.classList.add('bad'); try{ fPwEl.scrollIntoView({ block:'center', behavior:'smooth' }); fPwEl.focus(); }catch(e){} }
+    return;
+  }
   /* 제출 직전 품절 재확인 — 장바구니에 남아 있는 품절 상품(세트 구성품 포함)은 접수하지 않는다 */
   const soldKeys = cartSoldOutKeys();
   if(soldKeys.length){
@@ -4638,6 +4754,8 @@ async function confirmOrder(){
   }
   if(accepted){
     /* v22: 주문 접수 성공 후 장바구니를 비운다 — 완료 화면 스냅샷(o)·영수증은 그대로 두고 중복 주문을 막는다 (submitUpdate 와 동일) */
+    delete o.password;   /* v35: 완료 화면·복사·문의·AS 본문에 비밀번호가 남지 않게 스냅샷에서도 지운다 */
+    const fPwEl = document.getElementById('f_pw'); if(fPwEl){ fPwEl.value = ''; fPwEl.classList.remove('bad'); }
     cart = {};
     saveCartSession();
     try{ renderCart(); }catch(e){}
@@ -4697,6 +4815,7 @@ async function submitUpdate(){
   }
   o.orderNo = editingOrder.orderNo;
   o.authName = editingAuth.name; o.authPhone = editingAuth.phone;
+  o.password = (editingAuth && editingAuth.password) || '';   /* v35: 조회 세션 메모리의 주문 비밀번호 */
   const btn = document.getElementById('order_main_btn');
   if(btn){ btn.disabled = true; btn.textContent = '수정 저장 중…'; }
   const payload = Object.assign({ type:'update' }, o);
@@ -4705,14 +4824,14 @@ async function submitUpdate(){
     try{ await fetch(ORDER_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) }); }catch(e){}
     await new Promise(r=>setTimeout(r, 1500));
     try{
-      const d = await postJson({ type:'lookup', name:o.authName, phone:o.authPhone });
+      const d = await postJson({ type:'lookup', name:o.authName, phone:o.authPhone, password:o.password });
       /* v36: 총액만이 아니라 주소·품목·연락처·현금영수증·요청사항까지 모두 일치할 때만 수정 성공으로 본다 */
       if(d){ const hit = (d.orders || []).find(x=>x.orderNo===o.orderNo); if(hit && orderMatchesLookup(o, hit)) j = { ok:true, updated:true, orderNo:o.orderNo }; }
     }catch(e){}
   }
   if(btn){ btn.disabled = false; btn.textContent = '💾 수정 저장'; }
   if(!j || !j.ok){
-    const map = { closed:'판매 오픈 전에는 주문을 수정할 수 없어요.', locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'할인 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
+    const map = { closed:'판매 오픈 전에는 주문을 수정할 수 없어요.', locked:'이미 입금완료되었거나 취소·요청된 주문은 수정할 수 없어요. 변경이 필요하면 문자로 연락 주세요.', forbidden:'주문자명/연락처가 원래 주문과 달라 수정할 수 없어요.', not_found:'주문을 찾지 못했어요. 다시 조회해 주세요.', bad_password:'주문 비밀번호가 일치하지 않아요. 다시 조회한 뒤 시도해 주세요.', coupon_used:'이미 사용한 쿠폰입니다. 쿠폰은 전화번호당 1회 사용할 수 있습니다.', coupon_not_eligible:'쿠폰을 사용할 수 없어요. 쿠폰을 해제하고 다시 저장해 주세요.', coupon_min:'할인 쿠폰은 상품 금액 30,000원 이상일 때 사용할 수 있습니다.' };
     err.textContent = (j && (map[j.error] || j.message || j.error)) || '수정 저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
     err.style.display = 'block';
     return;
@@ -4722,6 +4841,7 @@ async function submitUpdate(){
   editingOrder = null; editingAuth = null;
   setEditEmailMode(false);
   setEditNameMode(false);   /* v37: 수정 종료 — 주문자명 칸 잠금 해제 */
+  setEditPwMode(false);     /* v35: 수정 종료 — 주문 비밀번호 입력 칸 다시 표시 */
   couponReset();
   if(o.couponDiscount > 0 && couponPhoneValid()){ couponState.status = 'loading'; couponScheduleCheck(120); }
   document.getElementById('editbar').style.display = 'none';
@@ -4896,9 +5016,9 @@ const POLICY_HTML = {
 <p>입금 확인 후 발송 전에는 취소·환불을 요청할 수 있으며, 확인 후 안내드린 계좌로 환불합니다.</p>
 <div class="meta">시행일 2026년 12월 19일 · 준크래프트(대표 허준) · 사업자등록번호 782-65-00737</div>`,
   privacy: `<h4>수집하는 개인정보 항목</h4>
-<p>주문자명, 연락처, 이메일(선택), 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역, 고객 후기 내용·첨부 사진·인스타그램 링크(선택)</p>
+<p>주문자명, 연락처, 이메일(선택), 배송지 주소, 인스타그램 ID(선택), 현금영수증 정보(선택), 요청사항, 주문 내역, 주문 비밀번호(복원 불가 암호화 해시로 저장), 고객 후기 내용·첨부 사진·인스타그램 링크(선택)</p>
 <h4>수집 · 이용 목적</h4>
-<p>주문 접수·입금 확인, 주문 확인·입금 계좌 안내 메일 발송(이메일을 적은 경우), 제작·배송, A/S 및 반품·교환·환불 처리, 고객 문의 응대, 고객 후기 게시(작성 즉시 공개)</p>
+<p>주문 접수·입금 확인, 주문 확인·입금 계좌 안내 메일 발송(이메일을 적은 경우), 주문 조회·수정·취소 본인 확인, 제작·배송, A/S 및 반품·교환·환불 처리, 고객 문의 응대, 고객 후기 게시(작성 즉시 공개)</p>
 <h4>보유 · 이용 기간</h4>
 <p>주문 처리(배송·A/S 포함) 완료 후 1년까지 보관하고 지체 없이 파기합니다. 다만 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 아래 기록은 법정 기간 동안 보관합니다.</p>
 <p>· 계약·청약철회 기록: <b>5년</b><br>· 대금결제·재화 공급 기록: <b>5년</b><br>· 소비자 불만·분쟁 처리 기록: <b>3년</b></p>
