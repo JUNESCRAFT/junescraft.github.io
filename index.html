@@ -1349,8 +1349,8 @@ header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30
           <div class="f"><label>연락처</label><input id="f_phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678"><div class="phone-hint" id="f_phone_hint"></div></div>
           <div class="f" id="f_pw_wrap"><label for="f_pw">주문 비밀번호 (6~20자)</label><div class="pwwrap"><input id="f_pw" type="password" maxlength="20" placeholder="조회·수정에 쓸 비밀번호 (6~20자)" autocomplete="new-password"><button type="button" class="pwtog" id="f_pw_tog" aria-label="비밀번호 보기" aria-pressed="false" onclick="togglePw('f_pw', this)">👁 보기</button></div><div class="email-hint" id="f_pw_hint">주문 조회·수정·취소·후기 작성에 필요해요. 잊으시면 조회 화면의 '비밀번호를 잊으셨나요?'로 재설정할 수 있어요.</div></div>
           <div class="f" id="f_email_wrap"><label id="f_email_label">이메일 (선택)</label><input id="f_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: name@example.com"><div class="email-hint" id="f_email_hint">이메일을 적으시면 주문 내역과 입금 계좌를 바로 보내 드려요 (선택).</div></div>
-          <div class="f"><label>인스타그램 ID <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" placeholder="@junescraft (없으면 비워 두세요)" autocomplete="off">
-            <div class="help" id="h_insta">인스타그램으로 주문 확인이나 배송 안내를 받으실 때 적어 주세요. 없으면 비워 두셔도 됩니다.</div>
+          <div class="f"><label for="f_insta">인스타그램 아이디 (선택) <span class="q" onclick="toggleHelp('h_insta')">?</span></label><input id="f_insta" maxlength="60" placeholder="@junescraft 또는 아이디" autocomplete="off" autocapitalize="off" spellcheck="false" onblur="formatInstaField()">
+            <div class="help" id="h_insta">인스타그램을 쓰시면 아이디를 적어 주세요. 주문 확인과 이벤트 안내에 참고해요. 필수가 아니라서 비워 두셔도 주문됩니다.</div>
           </div>
 
           <div class="f">
@@ -1418,6 +1418,7 @@ header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30
         <div class="acct">
           <div class="row"><span>입금 계좌</span><span class="acctval"><b>카카오뱅크 3333-37-0702785 (허준)</b><button type="button" class="acct-copy" id="acct_copy" onclick="copyAccount()">계좌 복사</button></span></div>
           <div class="row"><span>주문자</span><span id="d_name"></span></div>
+          <div class="row" id="d_insta_row" style="display:none"><span>인스타그램 아이디</span><span id="d_insta"></span></div>
           <div class="row"><span>상품 정가</span><span id="d_goods"></span></div>
           <div class="row disc" id="d_disc_row" style="display:none"><span>세트 할인 (약 10%)</span><span id="d_disc"></span></div>
           <div class="row disc" id="d_coupon_row" style="display:none"><span>🎟️ 쿠폰 할인</span><span id="d_coupon"></span></div>
@@ -3682,6 +3683,28 @@ function validateOrderEmail(){
   if(hint) hint.classList.remove('bad');
   return true;
 }
+/* v43: 인스타그램 아이디(선택) 입력 정리 — 앞뒤 공백 제거 · 인스타 주소를 붙여넣으면 아이디만 뽑음 ·
+   앞의 @ 는 하나만 남김(@@ → @) · 공백 제거 · 최대 30자(인스타 아이디 상한, 앞 @ 포함 31자). 빈칸은 그대로 ''. */
+const INSTA_ID_MAX = 30;
+function normalizeInstaId(v){
+  let s = String(v == null ? '' : v).trim();
+  if(!s) return '';
+  s = s.replace(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\//i, '');
+  s = s.replace(/[?#].*$/, '').split('/')[0];
+  s = s.replace(/\s+/g, '');
+  s = s.replace(/^@+/, '@');
+  if(s === '@') return '';
+  const hasAt = s.charAt(0) === '@';
+  let body = (hasAt ? s.slice(1) : s).slice(0, INSTA_ID_MAX);
+  if(!body) return '';
+  return (hasAt ? '@' : '') + body;
+}
+function formatInstaField(){
+  const el = document.getElementById('f_insta');
+  if(!el) return;
+  const n = normalizeInstaId(el.value);
+  if(el.value !== n) el.value = n;
+}
 /* 주문서 공통 입력 검증: 연락처 → 주소 → 현금영수증 */
 function validateOrderContact(o){
   const err = document.getElementById('f_err');
@@ -4061,6 +4084,7 @@ function homeCardHtml(o, i){
   let html = `<div class="lcard">
     <div class="lhead"><b>접수번호 ${escHtml(o.orderNo)}</b>${b.join('')}</div>
     <div class="lmeta">12차 신년특별판매 · ${meta}</div>
+    ${o.insta ? `<div class="lmeta">📸 인스타그램 아이디 <b style="color:#be185d">${escHtml(o.insta)}</b></div>` : ''}
     <div class="litems">${escHtml(normalizedSummary(o.summary))}</div>
     ${lookupReceiptHtml(o)}
     <div class="ltotal"><span>총 결제금액 · ${Number(o.qty)||0}개</span><b>${won(Number(o.total)||0)}</b></div>
@@ -4757,7 +4781,7 @@ function startEdit(o){
   const fp = document.getElementById('f_phone');
   fp.value = formatPhoneInput(o.phone || '');
   fp.classList.remove('bad');
-  document.getElementById('f_insta').value = o.insta || '';
+  document.getElementById('f_insta').value = normalizeInstaId(o.insta || '');
   setEditEmailMode(true);   /* v22: 수정 모드에서는 이메일 칸을 숨기고 안내로 바꾼다 */
   setEditPwMode(true);      /* v35: 수정 모드에서는 주문 비밀번호 입력 칸을 숨긴다 — 조회 때 메모리에 둔 비밀번호를 그대로 보낸다 */
   const fa = document.getElementById('f_addr'); fa.value = o.addrBase || ''; fa.readOnly = true; fa.classList.remove('manual');
@@ -4842,7 +4866,7 @@ function orderPayload(){
     phone: document.getElementById('f_phone').value.trim(),
     password: pwEl ? String(pwEl.value || '').trim() : '',
     email: document.getElementById('f_email').value.trim(),
-    insta: document.getElementById('f_insta').value.trim(),
+    insta: normalizeInstaId(document.getElementById('f_insta').value),
     addrBase: addrBase(), addrDetail: addrDetail(), address: fullAddress(), jeju: isJeju(),
     receipt: r, receiptValue: r==='none' ? '' : document.getElementById('f_receipt_val').value.trim(),
     memo: document.getElementById('f_memo').value.trim(),
@@ -4979,6 +5003,8 @@ function showDone(o, stateHtml, stateClass, status){
   const retryBtn = document.getElementById('done_retry_btn');
   if(retryBtn) retryBtn.style.display = (status === 'sent') ? '' : 'none';
   document.getElementById('d_name').textContent = o.name;
+  const diRow = document.getElementById('d_insta_row'), diVal = document.getElementById('d_insta');
+  if(diRow && diVal){ const ig = normalizeInstaId(o.insta || ''); diVal.textContent = ig; diRow.style.display = ig ? '' : 'none'; }
   document.getElementById('d_goods').textContent = won(o.goodsRegular);
   document.getElementById('d_disc_row').style.display = o.setDiscount ? '' : 'none';
   document.getElementById('d_disc').textContent = '−' + won(o.setDiscount);
