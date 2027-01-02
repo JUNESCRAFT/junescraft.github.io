@@ -1043,6 +1043,19 @@ header .sns{margin-top:14px}
 header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30)}
 /* v42b (2027-01-01) — 아이폰·브라우저 다크모드 강제 반전 방지: 이 페이지는 항상 라이트 모드로만 렌더 */
 :root, html, body { color-scheme: light only !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   v44 (2027-01-02) — 푸터 바로 위 '품수노트 · 현장 정산 무료 앱' 1줄 체험 배너
+   승인 시안(work/junescraft-pumsu-mockup) 1:1 · .wrap 열 안 footer 바로 위 · 로직 무변경
+   ═══════════════════════════════════════════════════════════════ */
+.pumsu-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;min-height:64px;padding:12px 14px 12px 15px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px rgba(59,40,28,.07);font-family:inherit;font-size:16px;font-weight:400;line-height:normal;color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pumsu-banner .pb-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pumsu-banner .pb-title{font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.03em;color:var(--text);white-space:nowrap}
+.pumsu-banner .pb-sub{font-size:11.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--muted);white-space:nowrap}
+.pumsu-banner .pb-go{flex:0 0 auto;font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--amber);white-space:nowrap}
+.pumsu-banner:active{background:var(--bg2)}
+@media(hover:hover){.pumsu-banner:hover{border-color:var(--amber-line);background:var(--bg2)}}
+@media(max-width:360px){.pumsu-banner .pb-title{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1242,6 +1255,9 @@ header .sns a{background:rgba(255,255,255,.10);border-color:rgba(255,246,230,.30
       <div style="background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;color:#6b4a22"><b>⚖️ 주문제작 청약철회 안내</b> — 입금 확인 후 제작 착수 시 단순 변심 취소 제한 · 불량·파손·오배송은 착불 교환/환불</div>
     </div>
   </section>
+
+  <!-- v44: 품수노트 체험 배너 — 푸터 바로 위, 승인 시안 1:1 -->
+  <a class="pumsu-banner" id="pumsuBanner" href="https://pickle.com/s/eUcUBk2HerXUuVxTEifn4w/run" target="_blank" rel="noopener noreferrer" aria-label="품수노트 · 현장 정산 무료 앱 — 가상 예시 체험해 보기"><span class="pb-txt"><span class="pb-title">품수노트 · 현장 정산 무료 앱</span><span class="pb-sub">가상 예시 체험 · 저장 안 됨</span></span><span class="pb-go">체험 →</span></a>
 
   <footer>
     <div class="footwarn">🔒 입금 계좌는 카카오뱅크 허준(3333-37-0702785) 하나뿐입니다. 다른 계좌·문자는 사칭입니다.</div>
